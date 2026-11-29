@@ -141,6 +141,10 @@ Impostazioni del progetto Pages (una sola volta, in Cloudflare → Workers & Pag
 
 Dominio (zona `danamus.com` su Cloudflare): `danamus.com` aggiunto come Custom domain del progetto, record `www` proxato con la regola "Redirect from WWW to root", e "Always Use HTTPS" attivo.
 
+### Statistiche di visita
+
+Le visite si contano con Cloudflare Web Analytics (Analytics & Logs → Web Analytics, sito `danamus.com`, modalità "Enable with JS Snippet installation", quindi senza inserimento automatico). Lo snippet è in `src/layouts/Base.astro` e compare solo quando la build gira con `CF_PAGES_BRANCH=main`, cioè nella produzione di Cloudflare Pages: le anteprime e le build locali non mandano nulla. Il token pubblico è `webAnalyticsToken` in `src/site.config.ts`.
+
 ### Redirect
 
 I redirect HTTP si dichiarano in `public/_redirects` (una regola per riga: `<da> <a> [301|302]`), copiato nella build e applicato da Cloudflare al deploy successivo. Servirà per i link di download dell'app (per esempio `/download/mac`).

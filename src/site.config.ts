@@ -79,6 +79,12 @@ export const site = {
     vat: "",
     updated: "29 novembre 2026",
   },
+  /**
+   * Cloudflare Web Analytics (site-analytics). The token is public by design:
+   * it appears in every page. The beacon is rendered only on the production
+   * build of `main` (CF_PAGES_BRANCH, set by the Cloudflare Pages build).
+   */
+  webAnalyticsToken: "42c845172d314104a051ad6fcebc5bfb",
 } as const;
 
 /** Price in euro, formatted the Italian way ("5 €", "0 €"). */
