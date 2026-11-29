@@ -6,15 +6,15 @@ Defines the pricing page: which plans Danamus offers, what each plan includes, h
 ## Requirements
 
 ### Requirement: The pricing page shows the Free and Pro plans
-The site SHALL have a pricing page at `/prezzi`, in Italian, showing two plans side by side: Free at €0 and Pro at €5 per month. Each plan SHALL show its name, price and the list of what it includes. Plan names, prices and features SHALL come from one site configuration.
+The site SHALL have a pricing page at `/prezzi`, in Italian, showing two plans side by side: Free at €0 and Pro, whose price is not announced yet. Each plan SHALL show its name, its price (a plan with no price shows no amount, only its "In arrivo" label), and the list of what it includes. Plan names, prices and features SHALL come from one site configuration.
 
 #### Scenario: Plans shown
 - **WHEN** a visitor opens `/prezzi`
-- **THEN** the page shows the Free plan at €0 and the Pro plan at €5 per month, each with its feature list
+- **THEN** the page shows the Free plan at €0 with its feature list, and the Pro plan with its "In arrivo" label, no amount, and its feature list
 
 #### Scenario: Price changes
-- **WHEN** the Pro price is changed in the site configuration
-- **THEN** the pricing page shows the new price without changes to the page code
+- **WHEN** a price is set for the Pro plan in the site configuration
+- **THEN** the pricing page shows that price without changes to the page code
 
 ### Requirement: The Free plan includes analysis, editor and full export
 The Free plan SHALL list on-device analysis, the editor for refining the rallies, and export of the full cut video.
