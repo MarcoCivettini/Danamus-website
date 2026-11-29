@@ -15,7 +15,7 @@ const { controller, address, email, vat } = site.legal;
 
   <h2>Chi fornisce il servizio</h2>
   <p>
-    Danamus è fornito da {controller}, {address}.{vat && ` ${vat}.`} Contatti: <a href={`mailto:${email}`}>{email}</a>.
+    Danamus è fornito da {[controller, address].filter(Boolean).join(", ")}.{vat && ` ${vat}.`} Contatti: <a href={`mailto:${email}`}>{email}</a>.
   </p>
 
   <h2>Cosa fa Danamus</h2>

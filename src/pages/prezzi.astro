@@ -6,7 +6,7 @@ import { site, formatPrice, withBase } from "../site.config";
 ---
 <Base
   title="Prezzi · Danamus"
-  description="Danamus è gratis: analisi, editor ed export del video completo. Il piano Pro da 5 € al mese è in arrivo."
+  description="Danamus è gratis: analisi, editor ed export del video completo. Il piano Pro è in arrivo."
 >
   <Nav />
   <main id="main" class="pt-28 sm:pt-36">
@@ -31,10 +31,12 @@ import { site, formatPrice, withBase } from "../site.config";
                 </span>
               )}
             </div>
-            <p class="mt-4">
-              <span class="text-section tabular">{formatPrice(plan.price)}</span>
-              {plan.period && <span class="text-soft ml-2">{plan.period}</span>}
-            </p>
+            {plan.price !== null && (
+              <p class="mt-4">
+                <span class="text-section tabular">{formatPrice(plan.price)}</span>
+                {plan.period && <span class="text-soft ml-2">{plan.period}</span>}
+              </p>
+            )}
             {plan.intro && <p class="text-soft mt-6">{plan.intro}</p>}
             <ul class:list={["grid gap-3", plan.intro ? "mt-3" : "mt-6"]} role="list">
               {plan.features.map((f) => (

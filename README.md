@@ -15,7 +15,7 @@ pnpm check:media-rights  # fallisce se ci sono riprese non autorizzate
 pnpm check:legal         # avvisa se privacy e termini sono bozze; fallisce se draft è false ma mancano dati
 ```
 
-Per provare la build come su GitHub Pages:
+Per provare la build sotto un sotto-percorso (per un hosting diverso da danamus.com):
 
 ```bash
 SITE_BASE=/Danamus-website/ pnpm build
@@ -121,15 +121,29 @@ Quando arriva una cattura reale: sovrascrivi il file, togli `placeholder: true`,
 
 Le catture mostrano una trasmissione ITTF/WTT (Doha 2025). Il 12 nov 2026 il proprietario del sito ha deciso di pubblicarle, quindi sono `cleared: true`. Se una ripresa non può andare online, mettila a `cleared: false`: il deploy pubblico si ferma (`pnpm check:media-rights`) finché non la sostituisci.
 
-## Pubblicazione su GitHub Pages
+## Pubblicazione su Cloudflare Pages
 
-Il workflow `.github/workflows/deploy.yml` pubblica a ogni push su `main`. Una sola volta:
+Il sito è su `https://danamus.com/`, pubblicato da Cloudflare Pages collegato a questo repository:
 
-1. **Settings → General → Danger Zone → Change repository visibility → Public** (sul piano gratuito Pages richiede un repo pubblico).
-2. **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-3. Fai push su `main`, oppure avvia il workflow da **Actions → Deploy to GitHub Pages → Run workflow**.
+- ogni push su `main` va in produzione su `danamus.com`;
+- ogni pull request ha un'anteprima con il suo link (lo posta Cloudflare sulla PR), visibile solo al proprietario dopo il login con Cloudflare Access;
+- se la build o un controllo fallisce, resta online la versione precedente.
 
-Il sito sarà su `https://marcocivettini.github.io/Danamus-website/`. Se una build fallisce, resta online la versione precedente.
+Impostazioni del progetto Pages (una sola volta, in Cloudflare → Workers & Pages):
+
+| Impostazione | Valore |
+|---|---|
+| Branch di produzione | `main` |
+| Comando di build | `pnpm check:media-rights && pnpm check:legal && pnpm build` |
+| Cartella di output | `dist` |
+| Variabili | `SITE_BASE=/`, `SITE_URL=https://danamus.com`, `NODE_VERSION=22` |
+| Anteprime | Settings → "Enable access policy" sulle preview, solo la tua email |
+
+Dominio (zona `danamus.com` su Cloudflare): `danamus.com` aggiunto come Custom domain del progetto, record `www` proxato con la regola "Redirect from WWW to root", e "Always Use HTTPS" attivo.
+
+### Redirect
+
+I redirect HTTP si dichiarano in `public/_redirects` (una regola per riga: `<da> <a> [301|302]`), copiato nella build e applicato da Cloudflare al deploy successivo. Servirà per i link di download dell'app (per esempio `/download/mac`).
 
 ## Sviluppo
 

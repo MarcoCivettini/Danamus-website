@@ -16,8 +16,8 @@ export interface PlatformCta {
 export interface Plan {
   id: string;
   name: string;
-  /** Monthly price in euro, VAT included. */
-  price: number;
+  /** Monthly price in euro, VAT included; null when not announced yet (no amount shown). */
+  price: number | null;
   period: string | null;
   status: "available" | "soon";
   intro: string | null;
@@ -54,8 +54,8 @@ export const site = {
     {
       id: "pro",
       name: "Pro",
-      price: 5,
-      period: "al mese",
+      price: null,
+      period: null,
       status: "soon",
       intro: "Tutto quello che c'è in Free, più:",
       features: [
@@ -69,15 +69,15 @@ export const site = {
   /**
    * Details shown on /privacy and /termini. Values in [brackets] are placeholders:
    * the public deploy fails (scripts/check-legal.mjs) until they are filled in
-   * and `draft` is false. Leave `vat` as "" if it does not apply.
+   * and `draft` is false. Leave `address` and `vat` as "" if they do not apply.
    */
   legal: {
-    draft: true,
-    controller: "[Nome e cognome o ragione sociale]",
-    address: "[Indirizzo]",
-    email: "[email di contatto]",
-    vat: "[Partita IVA, se presente]",
-    updated: "[data ultimo aggiornamento]",
+    draft: false,
+    controller: "Marco Civettini",
+    address: "",
+    email: "privacy@danamus.com",
+    vat: "",
+    updated: "29 novembre 2026",
   },
 } as const;
 

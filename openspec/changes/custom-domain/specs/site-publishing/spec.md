@@ -1,0 +1,63 @@
+## ADDED Requirements
+
+### Requirement: The public site is served at danamus.com
+The deployed site SHALL be served at `https://danamus.com/`, at the domain root, over HTTPS with a valid certificate. Requests to `http://danamus.com` and to `www.danamus.com` SHALL redirect to the matching page on `https://danamus.com/`. Absolute URLs in the pages (canonical link, Open Graph URL and image) SHALL use `https://danamus.com`.
+
+#### Scenario: Visiting the domain
+- **WHEN** a visitor opens `https://danamus.com/`
+- **THEN** the landing page loads with a valid HTTPS certificate and all styles, fonts and media load without 404 errors
+
+#### Scenario: Visiting www or plain HTTP
+- **WHEN** a visitor opens `http://www.danamus.com/prezzi/`
+- **THEN** the browser ends on `https://danamus.com/prezzi/`
+
+#### Scenario: Shared link preview
+- **WHEN** the pricing page is shared in a chat app
+- **THEN** its canonical and Open Graph URLs start with `https://danamus.com/`
+
+### Requirement: Redirects are declared in the repository
+The site SHALL support HTTP redirects (status 301 or 302) from a path on `danamus.com` to another path or to an external URL, declared in a versioned file of the repository and applied by the host on the next deployment.
+
+#### Scenario: Adding a redirect
+- **WHEN** a redirect from `/prova-redirect` to `https://danamus.com/prezzi/` is declared in that file and deployed
+- **THEN** a request to `https://danamus.com/prova-redirect` answers with an HTTP redirect to `https://danamus.com/prezzi/`
+
+## RENAMED Requirements
+
+- FROM: `### Requirement: Main is deployed to GitHub Pages automatically`
+- TO: `### Requirement: Main is deployed to production automatically`
+
+## MODIFIED Requirements
+
+### Requirement: The site works under a sub-path
+The build SHALL work both at a domain root and under a sub-path such as `/Danamus-website/`, with the base path set in one configuration value. The public deployment SHALL build for the domain root; a sub-path build is used only for other hosts.
+
+#### Scenario: Domain root build
+- **WHEN** the site is built with the base path set to `/` and served at `https://danamus.com/`
+- **THEN** all links, styles, fonts and media resolve without 404 errors
+
+#### Scenario: GitHub Pages project URL
+- **WHEN** the site is built with the base path `/Danamus-website/` and served under that path
+- **THEN** all links, styles, fonts and media resolve without 404 errors
+
+### Requirement: Main is deployed to production automatically
+A push to the `main` branch SHALL build the site and deploy it to Cloudflare Pages as the production deployment at `https://danamus.com/`. The build SHALL run the media-rights and legal checks first. A failed build or check SHALL NOT replace the deployed site.
+
+#### Scenario: Push to main
+- **WHEN** a commit is pushed to `main` and the build succeeds
+- **THEN** the new build is published at `https://danamus.com/`
+
+#### Scenario: Broken build
+- **WHEN** a commit is pushed to `main` and the build fails
+- **THEN** the previously deployed site stays online
+
+### Requirement: A private preview is available before going public
+Each pull request SHALL get a preview deployment of its built site at its own URL, updated on every push to the pull request. Preview deployments SHALL be reachable only by the owner after signing in, and SHALL NOT be indexed by search engines.
+
+#### Scenario: Review before publishing
+- **WHEN** a pull request that changes the site is opened
+- **THEN** the pull request shows a link to its preview deployment, and the owner can open it after signing in
+
+#### Scenario: Stranger opens a preview link
+- **WHEN** someone who is not the owner opens a preview deployment URL
+- **THEN** they see a sign-in page and not the site
