@@ -8,7 +8,7 @@ The site moves to `danamus.com` (change `custom-domain`) and the user wants it p
 
 - Legal pages: controller "Marco Civettini", contact `privacy@danamus.com`, no address and no VAT number, last update 29 novembre 2026, draft flag cleared (no "Bozza" notice).
 - The postal address becomes optional in the site configuration, like the VAT number: when empty, the pages show name and email only, and the legal check accepts it.
-- Pricing page: a plan without a price shows "In arrivo" instead of an amount. The Pro plan has no price; its features stay listed. The meta description no longer mentions 5 €.
+- Pricing page: a plan without a price shows no amount, only its "In arrivo" label. The Pro plan has no price; its features stay listed. The meta description no longer mentions 5 €.
 
 ## Capabilities
 

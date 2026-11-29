@@ -3,7 +3,7 @@
 //
 // - draft: true  → the drafts are published: one warning per placeholder
 //                  field (GitHub Actions annotation), exit 0.
-// - draft: false → strict: any placeholder or empty field (vat may be empty)
+// - draft: false → strict: any placeholder or empty field (address and vat may be empty)
 //                  fails the deployment, exit 1.
 // Private previews (pnpm build:preview) do not run it.
 import { readFileSync } from "node:fs";
@@ -19,8 +19,8 @@ const draft = /\bdraft:\s*true\b/.test(block);
 const missing = [];
 for (const [, key, value] of block.matchAll(/^\s*(\w+):\s*"([^"]*)"/gm)) {
   const v = value.trim();
-  // vat may be left empty when it does not apply; every other field is required.
-  if (/^\[.*\]$/.test(v) || (v === "" && key !== "vat")) missing.push(`${key} is still a placeholder (${value || "empty"})`);
+  // address and vat may be left empty when they do not apply; every other field is required.
+  if (/^\[.*\]$/.test(v) || (v === "" && key !== "vat" && key !== "address")) missing.push(`${key} is still a placeholder (${value || "empty"})`);
 }
 
 if (draft) {

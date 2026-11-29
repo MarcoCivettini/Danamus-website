@@ -25,7 +25,7 @@ const cloudflareGdpr = "https://www.cloudflare.com/trust-hub/gdpr/";
 
   <h2>Titolare del trattamento</h2>
   <p>
-    {controller}, {address}.{vat && ` ${vat}.`}<br />
+    {[controller, address].filter(Boolean).join(", ")}.{vat && ` ${vat}.`}<br />
     Per qualsiasi domanda sulla privacy puoi scrivere a <a href={`mailto:${email}`}>{email}</a>.
   </p>
 
