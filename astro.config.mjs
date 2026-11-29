@@ -2,9 +2,9 @@
 import { defineConfig } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 
-// Base path: "/" by default, "/Danamus-website/" on GitHub Pages (set by the deploy workflow).
+// Base path: "/" by default (danamus.com on Cloudflare Pages); a sub-path such as "/Danamus-website/" for other hosts.
 const base = process.env.SITE_BASE ?? "/";
-const site = process.env.SITE_URL ?? "https://marcocivettini.github.io";
+const site = process.env.SITE_URL ?? "https://danamus.com";
 
 export default defineConfig({
   site,
