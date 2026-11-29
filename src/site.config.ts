@@ -75,7 +75,7 @@ export const site = {
     draft: true,
     controller: "[Nome e cognome o ragione sociale]",
     address: "[Indirizzo]",
-    email: "[email di contatto]",
+    email: "privacy@danamus.com",
     vat: "[Partita IVA, se presente]",
     updated: "[data ultimo aggiornamento]",
   },
