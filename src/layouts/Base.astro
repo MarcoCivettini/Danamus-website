@@ -19,6 +19,8 @@ const ogImage =
   (await getImage({ src: getStill("ios-fullscreen").image, width: 1200, height: 630, fit: "cover", format: "jpg" })).src;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogUrl = new URL(ogImage, Astro.site).href;
+// Cloudflare Web Analytics only on the production build of main (site-analytics).
+const isProductionBuild = process.env.CF_PAGES_BRANCH === "main";
 ---
 <!doctype html>
 <html lang="it" class="no-js">
@@ -62,6 +64,15 @@ const ogUrl = new URL(ogImage, Astro.site).href;
         }
       })();
     </script>
+
+    {isProductionBuild && (
+      <script
+        is:inline
+        type="module"
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={JSON.stringify({ token: site.webAnalyticsToken })}
+      ></script>
+    )}
   </head>
   <body>
     <div class="cursor-glow" aria-hidden="true"></div>
