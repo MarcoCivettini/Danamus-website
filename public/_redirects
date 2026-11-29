@@ -2,4 +2,3 @@
 # One rule per line: <from path> <to path or URL> [status]   (status 301 or 302, default 302)
 # Example: /download/mac https://example.com/Danamus.dmg 302
 # Docs: https://developers.cloudflare.com/pages/configuration/redirects/
-/prova-redirect /prezzi/ 302

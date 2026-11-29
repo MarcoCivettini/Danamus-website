@@ -20,11 +20,11 @@ The privacy notice SHALL state: the controller's identity and contact; for each 
 - **THEN** it has sections for controller, data and purposes, lawful basis, retention, recipients and transfers, rights, complaint, and last update date
 
 ### Requirement: The privacy notice describes the website's processing
-For the website, the privacy notice SHALL say that the site sets no cookies and uses no analytics or tracking, and that the hosting provider (GitHub Pages) processes visitors' IP addresses and request data in its server logs to deliver and secure the site, with the provider named as recipient and the transfer to the United States and its safeguard stated.
+For the website, the privacy notice SHALL say that the site sets no cookies and uses no analytics or tracking, and that the hosting provider (Cloudflare Pages, by Cloudflare, Inc.) processes visitors' IP addresses and request data in its server logs to deliver and secure the site, with the provider named as recipient and the transfer to the United States and its safeguard stated.
 
 #### Scenario: Website section
 - **WHEN** a reviewer reads the website part of the privacy notice
-- **THEN** it says there are no cookies and no analytics, names GitHub as hosting provider, and explains the server logs and the transfer to the United States
+- **THEN** it says there are no cookies and no analytics, names Cloudflare as hosting provider, and explains the server logs and the transfer to the United States
 
 ### Requirement: The privacy notice describes the app's processing
 For the app, the privacy notice SHALL say that videos and analysis results are processed and stored only on the user's device and are not sent to the controller, and that the app sends no usage data or telemetry. It SHALL say that the notice will be updated before features that send data (accounts, payments, YouTube upload, automatic updates) are released.

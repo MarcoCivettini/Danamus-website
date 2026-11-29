@@ -17,9 +17,9 @@
 ## 3. Switch to danamus.com (user, after merge)
 
 - [x] 3.1 (User) In the Pages project → Custom domains add `danamus.com`; in the zone add a proxied `www` record and the "Redirect from WWW to root" rule; turn on "Always Use HTTPS". Verify: `https://danamus.com/` serves the site with a valid certificate and `http://www.danamus.com/prezzi/` ends on `https://danamus.com/prezzi/`.
-- [ ] 3.2 Verify the redirect file: deploy a temporary line `/prova-redirect /prezzi/ 302`, check `curl -sI https://danamus.com/prova-redirect` answers 302 with `location: /prezzi/`, then remove the line.
+- [x] 3.2 Verify the redirect file: deploy a temporary line `/prova-redirect /prezzi/ 302`, check `curl -sI https://danamus.com/prova-redirect` answers 302 with `location: /prezzi/`, then remove the line.
 
 ## 4. Retire GitHub Pages
 
 - [x] 4.1 Delete `.github/workflows/deploy.yml` once 3.1 passes. Verify: no workflow deploys to Pages on the next push to `main`, and `danamus.com` still updates from Cloudflare.
-- [ ] 4.2 (User) In the repository Settings → Pages, unpublish the site. Verify: `https://marcocivettini.github.io/Danamus-website/` answers 404.
+- [x] 4.2 (User) In the repository Settings → Pages, unpublish the site. Verify: `https://marcocivettini.github.io/Danamus-website/` answers 404.
