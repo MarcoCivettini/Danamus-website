@@ -2,17 +2,19 @@
 
 ## Why
 
-The user bought `danamus.com` on Cloudflare (29 Nov 2026). The site is published at `https://marcocivettini.github.io/Danamus-website/`, an address that is hard to share and that cannot be printed on the app stores, in the legal pages or in the desktop app. The domain is also the stable address the desktop app will use for downloads and update checks, so the site has to answer there before the desktop launch.
+The user bought `danamus.com` on Cloudflare (29 Nov 2026) and chose to move the site from GitHub Pages to Cloudflare Pages. The site is published at `https://marcocivettini.github.io/Danamus-website/`, an address that cannot be printed on the app stores, in the legal pages or in the desktop app. The desktop launch needs a stable domain with real HTTP redirects (fixed download links that point to the latest release) and a per-PR preview, which GitHub Pages does not offer. GitHub Pages' terms also exclude use as hosting for a commercial business, and subscriptions are coming.
 
 ## What Changes
 
-- The public site is served at `https://danamus.com/` (domain root), over HTTPS. `www.danamus.com` and the old `marcocivettini.github.io/Danamus-website/` address redirect to it.
-- The deploy workflow builds for the domain root (`SITE_BASE=/`, `SITE_URL=https://danamus.com`), so canonical links, Open Graph URLs and the share image point to `danamus.com`.
-- The default `site` in `astro.config.mjs` becomes `https://danamus.com`, so a local build produces the same absolute URLs as the deploy.
-- README: the GitHub Pages section documents the custom domain, the DNS records on Cloudflare and the one-time GitHub settings.
-- The build keeps working under a sub-path (needed by the private preview and by any future move), but that is no longer the published address.
+- **BREAKING (site-publishing)**: the site is built and served by Cloudflare Pages at `https://danamus.com/` (domain root, HTTPS). `www.danamus.com` and plain HTTP redirect to it. GitHub Pages is switched off and the old `marcocivettini.github.io/Danamus-website/` address is retired (the site is not launched, so no inbound links need keeping).
+- Cloudflare Pages builds from the GitHub repository: every push to `main` deploys production, every pull request gets its own preview deployment, reachable only by the owner. A failed build (including the media-rights and legal checks) leaves the previous deployment online.
+- The GitHub Actions workflow `deploy.yml` is removed; the checks move into the Cloudflare build command.
+- The site can declare HTTP redirects in a versioned file in the repository, ready for the download links and the desktop update file of later changes (no redirects are added in this change besides what hosting needs).
+- The default `site` in `astro.config.mjs` becomes `https://danamus.com`.
+- Privacy notice: the hosting provider becomes Cloudflare, Inc., with its server logs and the transfer to the United States.
+- README: the publishing section describes Cloudflare Pages, the one-time setup and the preview links.
 
-Out of scope: the email addresses on the domain, the contact details in the legal pages (still drafts), the download links and the update file for the desktop app. Those arrive with later changes.
+Out of scope: email on the domain, the controller details in the legal pages (still drafts), the download links and the update file for the desktop app.
 
 ## Capabilities
 
@@ -20,10 +22,11 @@ Out of scope: the email addresses on the domain, the contact details in the lega
 - none
 
 ### Modified Capabilities
-- `site-publishing`: the published address becomes `https://danamus.com/` at the domain root, with HTTPS and redirects from `www` and from the old GitHub Pages address; the sub-path requirement stays as a build capability but no longer describes the public URL.
+- `site-publishing`: deployment moves from GitHub Pages to Cloudflare Pages at `https://danamus.com/`, with HTTPS, `www` redirect, a versioned redirect file, and per-PR previews protected so only the owner can open them.
+- `legal-pages`: the website section of the privacy notice names Cloudflare instead of GitHub as hosting provider.
 
 ## Impact
 
-- `.github/workflows/deploy.yml` (build env), `astro.config.mjs` (default `site`), README.
-- Outside the repository, done by the user once: Cloudflare DNS records, domain verification in the GitHub account, custom domain and "Enforce HTTPS" in the repository's Pages settings.
-- Search engines and anyone with the old link are redirected by GitHub Pages; no content changes.
+- Removed: `.github/workflows/deploy.yml`. Changed: `astro.config.mjs`, `src/pages/privacy.astro`, README. Added: `public/_redirects` (initially only comments).
+- Outside the repository, done by the user once: Cloudflare Pages project connected to the GitHub repository, custom domain, `www` redirect rule, Cloudflare Access on preview deployments, GitHub Pages switched off.
+- No new npm dependencies.
