@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Defines how the website is built and published: a static build with no runtime backend, automatic deployment to GitHub Pages from the main branch, and a private preview for review before anything is public.
+Defines how the website is built and published: a static build with no runtime backend, automatic deployment to Cloudflare Pages at danamus.com from the main branch, and a private preview for review before anything is public.
 
 ## Requirements
 
