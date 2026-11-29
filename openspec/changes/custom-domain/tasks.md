@@ -2,7 +2,7 @@
 
 ## 1. Cloudflare project (user, outside the repository)
 
-- [ ] 1.1 (User) In Cloudflare → Workers & Pages → Create → Pages → Connect to Git, authorize the Cloudflare GitHub app on `MarcoCivettini/Danamus-website` only, production branch `main`, build command `pnpm check:media-rights && pnpm check:legal && pnpm build`, output `dist`, env `SITE_BASE=/`, `SITE_URL=https://danamus.com`, `NODE_VERSION=22`. Verify: the first build of `main` succeeds and the `*.pages.dev` URL shows the site with styles and media.
+- [x] 1.1 (User) In Cloudflare → Workers & Pages → Create → Pages → Connect to Git, authorize the Cloudflare GitHub app on `MarcoCivettini/Danamus-website` only, production branch `main`, build command `pnpm check:media-rights && pnpm check:legal && pnpm build`, output `dist`, env `SITE_BASE=/`, `SITE_URL=https://danamus.com`, `NODE_VERSION=22`. Verify: the first build of `main` succeeds and the `*.pages.dev` URL shows the site with styles and media.
 - [ ] 1.2 (User) In the Pages project → Settings → enable the access policy for preview deployments, allowing only your email. Verify: opening a preview URL in a private window shows the Cloudflare Access sign-in.
 
 ## 2. Repository changes
