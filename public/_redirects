@@ -6,5 +6,4 @@
 # Desktop beta (beta-downloads): stable links to the latest installers on R2.
 # 302 so browsers do not cache them; a new release needs no site change.
 /download/macos-arm64 https://downloads.danamus.com/desktop/latest/Danamus-macos-arm64.dmg 302
-/download/macos-x64 https://downloads.danamus.com/desktop/latest/Danamus-macos-x64.dmg 302
 /download/windows-x64 https://downloads.danamus.com/desktop/latest/Danamus-windows-x64-setup.exe 302

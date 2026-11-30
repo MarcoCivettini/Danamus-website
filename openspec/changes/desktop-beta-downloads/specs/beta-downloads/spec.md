@@ -20,11 +20,15 @@ The download button SHALL recommend the installer that matches the visitor's ope
 - **THEN** the page lists the Mac and Windows downloads without a recommended one, and iPhone reads "In arrivo"
 
 ### Requirement: Every version is reachable from a dropdown
-Next to the primary button a dropdown SHALL list all desktop versions: "macOS (Apple silicon)", "macOS (Intel)" and "Windows". It SHALL open with a click or the keyboard, close with Escape or a click outside, and be announced as a menu to screen readers. Without JavaScript the three links SHALL be visible as plain links.
+Next to the primary button a dropdown SHALL list all desktop versions: "macOS (Apple silicon)" and "Windows". It SHALL open with a click or the keyboard, close with Escape or a click outside, and be announced as a menu to screen readers. Without JavaScript the links SHALL be visible as plain links. While there is no Intel Mac build, "Mac Intel" SHALL read "In arrivo" and SHALL NOT be a link.
+
+#### Scenario: Windows from a Mac
+- **WHEN** a visitor on a Mac opens the dropdown and picks "Windows"
+- **THEN** the Windows installer downloads
 
 #### Scenario: Intel Mac
-- **WHEN** a visitor on a Mac opens the dropdown and picks "macOS (Intel)"
-- **THEN** the Intel installer downloads
+- **WHEN** a visitor looks for the Intel Mac version
+- **THEN** "Mac Intel" reads "In arrivo" next to iPhone
 
 #### Scenario: Keyboard
 - **WHEN** a keyboard user focuses the dropdown toggle and presses Enter, then Escape
@@ -32,10 +36,10 @@ Next to the primary button a dropdown SHALL list all desktop versions: "macOS (A
 
 #### Scenario: No JavaScript
 - **WHEN** the page loads with JavaScript disabled
-- **THEN** the three download links are visible and work
+- **THEN** the download links are visible and work
 
 ### Requirement: Download links are stable across releases
-Download buttons SHALL link to `/download/macos-arm64`, `/download/macos-x64` and `/download/windows-x64` on the site, which SHALL redirect (HTTP 302) to the latest installers on `downloads.danamus.com`. Publishing a new app version SHALL NOT require a change to the site.
+Download buttons SHALL link to `/download/macos-arm64` and `/download/windows-x64` on the site, which SHALL redirect (HTTP 302) to the latest installers on `downloads.danamus.com`. Publishing a new app version SHALL NOT require a change to the site.
 
 #### Scenario: Redirect
 - **WHEN** a visitor requests `https://danamus.com/download/windows-x64`

@@ -3,7 +3,7 @@
  * set `href` to a URL when a platform has a real download channel;
  * `null` renders the non-clickable "In arrivo" state.
  */
-export type Platform = "macos" | "windows" | "ios";
+export type Platform = "macos-intel" | "ios";
 
 export interface PlatformCta {
   platform: Platform;
@@ -15,7 +15,7 @@ export interface PlatformCta {
 
 /** One desktop installer of the beta (beta-downloads). */
 export interface DesktopDownload {
-  id: "macos-arm64" | "macos-x64" | "windows-x64";
+  id: "macos-arm64" | "windows-x64";
   /** Name in the list of versions. */
   name: string;
   /** Label of the primary button when this is the visitor's system; null: never recommended. */
@@ -42,22 +42,23 @@ export const site = {
     "Registri la partita con il telefono, Danamus trova gli scambi e taglia le pause. L'analisi avviene sul tuo dispositivo. Beta gratuita per Mac e Windows, iPhone in arrivo.",
   locale: "it_IT",
   comingSoonLabel: "In arrivo",
-  /** Platforms without the desktop download button (iOS: still "In arrivo"). */
+  /** Platforms without a download yet ("In arrivo"). */
   platforms: [
+    { platform: "macos-intel", name: "Mac Intel", label: "Scarica per Mac Intel", href: null },
     { platform: "ios", name: "iPhone", label: "Scarica per iPhone", href: null },
   ] satisfies PlatformCta[],
   /**
    * Desktop beta downloads (beta-downloads). `beta` shows the "Beta" labels;
    * `signed: false` shows how to open the app the first time (set it to true
    * once the installers are signed). Apple silicon is the Mac recommendation:
-   * browsers cannot tell Intel Macs apart.
+   * browsers cannot tell Intel Macs apart. There is no Intel build yet: Mac
+   * Intel shows "In arrivo" with iPhone.
    */
   downloads: {
     beta: true,
     signed: false,
     desktop: [
       { id: "macos-arm64", name: "macOS (Apple silicon)", label: "Scarica per Mac", href: "/download/macos-arm64" },
-      { id: "macos-x64", name: "macOS (Intel)", label: null, href: "/download/macos-x64" },
       { id: "windows-x64", name: "Windows", label: "Scarica per Windows", href: "/download/windows-x64" },
     ] satisfies DesktopDownload[],
   },

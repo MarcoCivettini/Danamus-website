@@ -12,7 +12,7 @@
 ## Decisions
 
 ### Detection in the browser, links in HTML
-The button is rendered with all three links in the HTML (works without JS). A small inline script picks the recommendation: `navigator.userAgentData?.platform` when available, else `navigator.userAgent` (`Mac` without touch → macOS; `Windows` → Windows; iPhone/iPad, including iPadOS reporting "Macintosh" with `maxTouchPoints > 1`, → no recommendation). Apple silicon is the default on Mac because browsers cannot reliably tell Intel apart (Safari reports "Intel" on every Mac); Intel is one click away in the dropdown.
+The button is rendered with both links in the HTML (works without JS). A small inline script picks the recommendation: `navigator.userAgentData?.platform` when available, else `navigator.userAgent` (`Mac` without touch → macOS; `Windows` → Windows; iPhone/iPad, including iPadOS reporting "Macintosh" with `maxTouchPoints > 1`, → no recommendation). Apple silicon is the only Mac build for now (the app has no Intel build: ONNX Runtime ships no prebuilt binaries for Intel Macs), so "Mac Intel" shows "In arrivo" next to iPhone.
 Alternative: server-side detection (Pages Functions) — adds runtime code for no gain.
 
 ### Dropdown as a disclosure menu
@@ -21,7 +21,6 @@ A split button: primary link + toggle `button` with `aria-haspopup="menu"`, `ari
 ### Redirects
 ```
 /download/macos-arm64  https://downloads.danamus.com/desktop/latest/Danamus-macos-arm64.dmg  302
-/download/macos-x64    https://downloads.danamus.com/desktop/latest/Danamus-macos-x64.dmg    302
 /download/windows-x64  https://downloads.danamus.com/desktop/latest/Danamus-windows-x64-setup.exe  302
 ```
 302 (not 301) so browsers do not cache a redirect that may change.
