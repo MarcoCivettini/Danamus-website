@@ -23,6 +23,6 @@ The app is getting an anonymous in-app feedback bar (Good / Fine / Bad with an o
 
 ## Impact
 
-- New `functions/api/feedback.ts` and `db/feedback.sql`; no new runtime dependency (types only, `@cloudflare/workers-types` as dev dependency).
+- New `functions/api/feedback.ts` and `db/feedback.sql`; no new dependency (the few D1 types are declared in the function).
 - Cloudflare setup by the owner: D1 database, binding `FEEDBACK_DB` on the Pages project, rate limiting rule.
 - `src/pages/privacy.astro` and README.

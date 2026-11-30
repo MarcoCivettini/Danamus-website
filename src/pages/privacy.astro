@@ -17,6 +17,8 @@ const cloudflareGdpr = "https://www.cloudflare.com/trust-hub/gdpr/";
 //   memory for country/region and a daily pseudonymous identifier (salt rotated every 24 hours), events kept
 //   up to 5 years: https://aptabase.com/legal/dpa https://aptabase.com/legal/privacy
 const cloudflareAnalytics = "https://developers.cloudflare.com/web-analytics/about/";
+// - Cloudflare D1 (app feedback): Cloudflare acts as processor for customer content under its DPA,
+//   same transfer safeguards as above: https://www.cloudflare.com/trust-hub/gdpr/
 const aptabasePrivacy = "https://aptabase.com/legal/privacy";
 ---
 <TextPage
@@ -28,7 +30,7 @@ const aptabasePrivacy = "https://aptabase.com/legal/privacy";
     Questa informativa spiega quali dati personali trattiamo quando visiti questo sito e quando usi l'app Danamus, e quali diritti hai. È resa ai sensi degli articoli 13 e 14 del Regolamento (UE) 2016/679 (GDPR).
   </p>
   <p>
-    In breve: il sito non usa cookie e conta le visite solo in forma aggregata e anonima. L'app elabora i tuoi video solo sul tuo dispositivo e, se lo permetti, invia statistiche d'uso anonime: mai i tuoi video o i loro contenuti.
+    In breve: il sito non usa cookie e conta le visite solo in forma aggregata e anonima. L'app elabora i tuoi video solo sul tuo dispositivo e, se lo permetti, invia statistiche d'uso anonime e i feedback che scegli di lasciare: mai i tuoi video o i loro contenuti.
   </p>
 
   <h2>Titolare del trattamento</h2>
@@ -78,6 +80,19 @@ const aptabasePrivacy = "https://aptabase.com/legal/privacy";
     <li><strong>Finalità:</strong> sapere quante persone usano l'app e quali schermate, per migliorarla.</li>
     <li><strong>Base giuridica:</strong> il tuo consenso (art. 6, par. 1, lett. a GDPR), che puoi revocare in ogni momento dal menu del logo.</li>
     <li><strong>Conservazione:</strong> fino a 5 anni, in forma che non ti identifica.</li>
+  </ul>
+  <h3>Feedback dall'app (facoltativo)</h3>
+  <p>
+    Ogni tanto, mentre modifichi un video o dopo un'esportazione, l'app ti chiede com'è andata la sessione. Rispondere è facoltativo: se chiudi la domanda non viene inviato nulla.
+  </p>
+  <ul>
+    <li><strong>Cosa inviamo:</strong> la risposta (Bene, Così così o Male), il commento che scrivi se ne scrivi uno, il momento in cui è comparsa la domanda (dopo la prima analisi, dopo un'esportazione o durante la modifica), la versione dell'app e il sistema operativo.</li>
+    <li><strong>Cosa non inviamo mai:</strong> video, immagini, nomi dei file, progetti, risultati dell'analisi o identificativi del dispositivo. Non salviamo il tuo indirizzo IP, quindi i feedback non sono collegati a te. Ti chiediamo di non scrivere dati personali nel commento.</li>
+    <li><strong>Chi li tratta:</strong> i feedback sono salvati su Cloudflare D1, un servizio di Cloudflare, Inc. (Stati Uniti), che li tratta per nostro conto come responsabile del trattamento, come per l'hosting del sito. Al momento dell'invio Cloudflare riceve il tuo indirizzo IP per consegnare la richiesta e proteggerla da abusi, come descritto per i log del sito.</li>
+    <li><strong>Finalità:</strong> capire come va l'uso dell'app per migliorarla.</li>
+    <li><strong>Base giuridica:</strong> il tuo consenso, espresso inviando il feedback (art. 6, par. 1, lett. a GDPR).</li>
+    <li><strong>Conservazione:</strong> fino a 24 mesi.</li>
+    <li><strong>Trasferimento extra UE:</strong> come per l'hosting, Cloudflare aderisce all'EU-U.S. Data Privacy Framework e, in mancanza, usa le clausole contrattuali standard.</li>
   </ul>
   <h3>Download e aggiornamenti (Mac e Windows)</h3>
   <p>

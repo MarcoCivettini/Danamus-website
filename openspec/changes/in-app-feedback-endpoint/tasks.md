@@ -8,12 +8,12 @@
 
 ## 2. Endpoint
 
-- [ ] 2.1 Add `db/feedback.sql` and `functions/api/feedback.ts` (POST + OPTIONS, CORS for the app origins, validation, insert, 204/400/405/503), and `@cloudflare/workers-types` as dev dependency. Verify: `pnpm build` passes and `npx wrangler pages dev dist --d1 FEEDBACK_DB` answers 204 to a valid body, 400 to an unknown field, 405 to GET.
-- [ ] 2.2 Document in the README the setup of group 1, the `curl` check and the reading queries. Verify: after deploy, the README `curl` returns 204 and the row appears in Explore data.
+- [x] 2.1 Add `db/feedback.sql` and `functions/api/feedback.ts` (POST + OPTIONS, CORS for the app origins, validation, insert, 204/400/405/503). Verify: `pnpm build` passes and `npx wrangler pages dev dist --d1 FEEDBACK_DB` answers 204 to a valid body, 400 to an unknown field, 405 to GET.
+- [x] 2.2 Document in the README the setup of group 1, the `curl` check and the reading queries. Verify: after deploy, the README `curl` returns 204 and the row appears in Explore data.
 
 ## 3. Privacy notice
 
-- [ ] 3.1 Add the "Feedback dall'app" paragraph to `src/pages/privacy.astro` (what, what not, Cloudflare D1, consent, 24 months, no personal data in comments) and update the date. Verify: `pnpm check:legal` and `pnpm build` pass and the paragraph reads correctly on the page.
+- [x] 3.1 Add the "Feedback dall'app" paragraph to `src/pages/privacy.astro` (what, what not, Cloudflare D1, consent, 24 months, no personal data in comments) and update the date. Verify: `pnpm check:legal` and `pnpm build` pass and the paragraph reads correctly on the page.
 
 ## Workflow follow-up
 
