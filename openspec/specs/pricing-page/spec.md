@@ -17,11 +17,11 @@ The site SHALL have a pricing page at `/prezzi`, in Italian, showing two plans s
 - **THEN** the pricing page shows that price without changes to the page code
 
 ### Requirement: The Free plan includes analysis, editor and full export
-The Free plan SHALL list on-device analysis, the editor for refining the rallies, and export of the full cut video.
+The Free plan SHALL list, first, unlimited analyses, then on-device analysis, the editor for refining the rallies, and export of the full cut video.
 
 #### Scenario: Free plan contents
 - **WHEN** a visitor reads the Free plan
-- **THEN** it lists analysis, the editor and export of the full video
+- **THEN** it lists "Analisi illimitate" first, then analysis, the editor and export of the full video
 
 ### Requirement: The Pro plan lists its extra features
 The Pro plan SHALL list, in addition to everything in Free: export of single rallies as separate clips, a more precise analysis, an analysis queue that processes several videos automatically, and automatic upload to YouTube.
