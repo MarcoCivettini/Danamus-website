@@ -1,0 +1,69 @@
+---
+import { site } from "../../site.config";
+
+// landing-faq: native disclosures, they open without JavaScript.
+const times = site.analysisTimes.map((t) => `${t.device}: ${t.time}`).join("; ");
+const faqs = [
+  {
+    q: "Quanto costa Danamus?",
+    a: "Danamus è gratis, con analisi illimitate: puoi analizzare, rifinire ed esportare tutte le partite che vuoi. In futuro arriverà un piano Pro con funzioni in più, il piano gratuito resta.",
+  },
+  {
+    q: "Quanto dura l'analisi?",
+    a: `L'analisi avviene sul tuo dispositivo, quindi la velocità dipende dalla sua potenza. Tempi indicativi: ${times}.`,
+  },
+  {
+    q: "Al primo avvio l'app non si apre: cosa faccio?",
+    a: "Danamus è in beta e non è ancora firmato da Apple e Microsoft, quindi il sistema mostra un avviso. Sul Mac trascina Danamus in Applicazioni, aprilo una volta, poi vai in Impostazioni di Sistema → Privacy e sicurezza e scegli \"Apri comunque\". Su Windows, sull'avviso \"Windows ha protetto il PC\", scegli \"Ulteriori informazioni\" e poi \"Esegui comunque\".",
+  },
+  {
+    q: "Danamus è disponibile per iPhone e Android?",
+    a: "La versione per iPhone è in arrivo. Quella per Android è prevista dopo iPhone. Per ora puoi registrare la partita con qualsiasi telefono e analizzarla su Mac o Windows.",
+  },
+];
+---
+<section id="faq" class="mt-[var(--section-gap)]" aria-labelledby="faq-title">
+  <div class="container-site">
+    <header class="text-center">
+      <p class="eyebrow" data-reveal>Domande frequenti</p>
+      <h2 id="faq-title" class="text-section-sm mx-auto mt-4 max-w-[18ch] text-balance" data-split>
+        Le risposte, in breve.
+      </h2>
+    </header>
+    <div class="faq mt-12 lg:mt-16" data-reveal style="--reveal-index:1">
+      {faqs.map((f) => (
+        <details class="faq__item">
+          <summary>
+            <span>{f.q}</span>
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" class="faq__chevron"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </summary>
+          <p class="faq__answer text-soft text-pretty">{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq { max-width: 720px; margin-inline: auto; border-top: 1px solid var(--border); }
+  .faq__item { border-bottom: 1px solid var(--border); }
+  summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    min-height: 56px; padding: 0.75rem 0.25rem; cursor: pointer; list-style: none;
+    font-weight: 600; font-size: var(--text-body);
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover { color: var(--soft); }
+  .faq__chevron { flex: none; color: var(--soft); transition: rotate var(--duration-fast) var(--ease-smooth-out); }
+  .faq__item[open] .faq__chevron { rotate: 180deg; }
+  .faq__answer { padding: 0 0.25rem 1.25rem; max-width: 62ch; }
+  /* Smooth open where supported; elsewhere it just opens. */
+  .faq__item::details-content {
+    block-size: 0; overflow: clip;
+    transition: block-size var(--duration-fast) var(--ease-smooth-out), content-visibility var(--duration-fast) allow-discrete;
+  }
+  .faq__item[open]::details-content { block-size: auto; }
+  @supports (interpolate-size: allow-keywords) {
+    .faq { interpolate-size: allow-keywords; }
+  }
+</style>

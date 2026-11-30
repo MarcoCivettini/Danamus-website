@@ -1,10 +1,11 @@
 ---
 import Icon, { type IconName } from "../Icon.astro";
+import { site } from "../../site.config";
 
 const steps: { title: string; text: string; note?: string; icon: IconName }[] = [
   { title: "Scegli il video", text: "Apri la registrazione dal telefono o dal computer. Il file resta dove si trova.", icon: "video" },
   { title: "Segna il tavolo", text: "Trascini gli angoli attorno al tavolo, così l'analisi guarda solo lì e ignora il resto della stanza.", icon: "table" },
-  { title: "Danamus trova gli scambi", text: "Il modello segue la pallina fotogramma per fotogramma e separa il gioco dalle pause. Intanto puoi lavorare su altri progetti.", note: "La durata dell'analisi dipende molto dal dispositivo.", icon: "analysis" },
+  { title: "Danamus trova gli scambi", text: "Il modello segue la pallina fotogramma per fotogramma e separa il gioco dalle pause. Intanto puoi lavorare su altri progetti.", note: "L'analisi avviene sul tuo dispositivo: la velocità dipende dalla sua potenza.", icon: "analysis" },
   { title: "Rifinisci a mano", text: "Ogni scambio è un segmento sulla timeline. Lo allunghi se è stato tagliato presto, lo scarti se è una pausa. L'editor è pensato per le partite di ping pong.", icon: "segments" },
   { title: "Esporta", text: "Salvi un video con solo gli scambi, nel Rullino o sul disco, pronto da rivedere o da mandare agli amici.", icon: "download" },
 ];
@@ -31,15 +32,48 @@ const steps: { title: string; text: string; note?: string; icon: IconName }[] = 
             <p class="text-caption tabular text-accent font-semibold">0{i + 1}</p>
             <h3 class="text-lead mt-2 font-semibold">{s.title}</h3>
             <p class="text-soft mt-2">{s.text}</p>
-            {s.note && <p class="text-caption text-muted mt-3">{s.note}</p>}
+            {s.note && (
+              <p class="text-caption text-muted mt-3">
+                {s.note}
+                {/* landing-page: indicative times in a native popover. */}
+                <button type="button" class="times-btn" popovertarget="analysis-times" aria-label="Tempi di analisi indicativi">
+                  <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 7.2v3.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="8" cy="5" r="0.9" fill="currentColor"/></svg>
+                </button>
+              </p>
+            )}
           </div>
         </li>
       ))}
     </ol>
   </div>
+  <div id="analysis-times" popover class="times-pop" role="dialog" aria-labelledby="analysis-times-title">
+    <p id="analysis-times-title" class="font-semibold">Quanto dura l'analisi</p>
+    <dl class="mt-3 grid gap-2.5">
+      {site.analysisTimes.map((t) => (
+        <div>
+          <dt class="text-fg font-medium">{t.device}</dt>
+          <dd class="text-soft">{t.time}</dd>
+        </div>
+      ))}
+    </dl>
+    <p class="mt-3 text-muted">Tempi indicativi: dipendono anche dalla durata e dalla risoluzione del video.</p>
+  </div>
 </section>
 
 <style>
+  .times-btn {
+    display: inline-grid; place-items: center; width: 24px; height: 24px; margin-left: 4px;
+    vertical-align: middle; border-radius: 999px; color: var(--soft); cursor: pointer;
+    transition: color var(--duration-quick) var(--ease-smooth-out), background-color var(--duration-quick) var(--ease-smooth-out);
+  }
+  .times-btn:hover { color: var(--fg); background: rgb(255 255 255 / 0.06); }
+  .times-pop {
+    width: min(20rem, calc(100vw - 2rem)); margin: auto; padding: 1.25rem;
+    border: 0; border-radius: var(--radius-xl); background: var(--surface-2); color: var(--fg);
+    font-size: var(--text-caption); line-height: 1.45;
+    box-shadow: inset 0 0 0 1px var(--border), 0 20px 50px rgb(0 0 0 / 0.5);
+  }
+  .times-pop::backdrop { background: rgb(0 0 0 / 0.35); }
   /* Mobile: vertical list, a hairline links the icons on the left. */
   .steps { display: grid; gap: 40px; position: relative; max-width: 560px; margin-inline: auto; }
   .steps::before {

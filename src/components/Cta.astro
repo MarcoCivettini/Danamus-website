@@ -2,12 +2,12 @@
 import { site, withBase } from "../site.config";
 
 interface Props {
-  /** Show the first-launch help while the installers are unsigned. */
-  note?: boolean;
   class?: string;
 }
-const { note = false, class: className } = Astro.props;
-const { desktop, signed } = site.downloads;
+const { class: className } = Astro.props;
+const { desktop } = site.downloads;
+// First-launch steps per system, shown by DownloadDialog when a link is clicked.
+const osOf = (id: string) => (id.startsWith("macos") ? "macos" : "windows");
 const menuId = `dl-menu-${Math.random().toString(36).slice(2, 8)}`;
 ---
 <div class:list={["flex flex-col items-center gap-4", className]}>
@@ -17,7 +17,7 @@ const menuId = `dl-menu-${Math.random().toString(36).slice(2, 8)}`;
         button and the list opens from the toggle as a menu. */}
     <div class="dl relative" data-download>
       <div class="dl-split" data-dl-split hidden>
-        <a class="btn-primary dl-main" data-dl-main href={withBase(desktop[0].href)}>{desktop[0].label}</a>
+        <a class="btn-primary dl-main" data-dl-main data-dl-os={osOf(desktop[0].id)} href={withBase(desktop[0].href)}>{desktop[0].label}</a>
         <button
           type="button"
           class="btn-primary dl-toggle"
@@ -35,7 +35,7 @@ const menuId = `dl-menu-${Math.random().toString(36).slice(2, 8)}`;
       <ul id={menuId} class="dl-list" data-dl-list role="list">
         {desktop.map((d) => (
           <li role="none">
-            <a class="btn-soon dl-item" href={withBase(d.href)} data-dl-id={d.id} data-dl-label={d.label ?? ""}>
+            <a class="btn-soon dl-item" href={withBase(d.href)} data-dl-id={d.id} data-dl-os={osOf(d.id)} data-dl-label={d.label ?? ""}>
               <span class="text-fg font-medium">{d.name}</span>
             </a>
           </li>
@@ -50,18 +50,6 @@ const menuId = `dl-menu-${Math.random().toString(36).slice(2, 8)}`;
       </span>
     ))}
   </div>
-  {note && !signed && (
-    <div class="max-w-[46ch] text-caption text-muted text-pretty">
-      <p class="font-medium text-soft">Primo avvio della beta</p>
-      <p class="mt-1">
-        <span class="text-soft">Mac:</span> se il Mac blocca l'app, apri Impostazioni di Sistema → Privacy e sicurezza e
-        scegli "Apri comunque".
-      </p>
-      <p class="mt-1">
-        <span class="text-soft">Windows:</span> sull'avviso di SmartScreen scegli "Ulteriori informazioni" → "Esegui comunque".
-      </p>
-    </div>
-  )}
 </div>
 
 <script is:inline>
@@ -89,6 +77,7 @@ const menuId = `dl-menu-${Math.random().toString(36).slice(2, 8)}`;
       var list = root.querySelector("[data-dl-list]");
       var items = Array.prototype.slice.call(list.querySelectorAll("a"));
       main.href = pick.href;
+      main.setAttribute("data-dl-os", pick.getAttribute("data-dl-os"));
       main.textContent = pick.getAttribute("data-dl-label");
       split.hidden = false;
       root.setAttribute("data-menu", "");
@@ -117,6 +106,9 @@ const menuId = `dl-menu-${Math.random().toString(36).slice(2, 8)}`;
           e.preventDefault();
           setOpen(true, false);
         }
+      });
+      list.addEventListener("click", function () {
+        setOpen(false, false);
       });
       list.addEventListener("keydown", function (e) {
         var i = items.indexOf(document.activeElement);

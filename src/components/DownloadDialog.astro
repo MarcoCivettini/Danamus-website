@@ -1,0 +1,106 @@
+---
+import { site } from "../site.config";
+
+// beta-downloads: while the installers are unsigned, a click on a download
+// link lets the download start and opens this dialog with the first-launch
+// steps for that system. Without JavaScript nothing opens: the FAQ covers it.
+const { signed } = site.downloads;
+---
+{!signed && (
+  <dialog id="download-dialog" class="dl-dialog" aria-labelledby="dl-dialog-title">
+    <form method="dialog" class="flex flex-col gap-5">
+      <div>
+        <p class="badge-beta">Beta</p>
+        <h2 id="dl-dialog-title" class="mt-3 text-lead font-semibold">Il download è partito</h2>
+        <p class="mt-2 text-soft text-pretty">
+          Danamus è in beta e non è ancora firmato da Apple e Microsoft, quindi al primo avvio il sistema mostra un avviso.
+          Si apre così, una volta sola:
+        </p>
+      </div>
+      <ol class="dl-steps" data-dl-steps="macos" hidden>
+        <li>Apri il file scaricato e trascina Danamus nella cartella Applicazioni.</li>
+        <li>Apri Danamus dalla cartella Applicazioni. Se il Mac dice che non può verificare l'app, scegli "Fine".</li>
+        <li>Apri Impostazioni di Sistema → Privacy e sicurezza, scorri in fondo e scegli "Apri comunque".</li>
+      </ol>
+      <ol class="dl-steps" data-dl-steps="windows" hidden>
+        <li>Apri il file scaricato.</li>
+        <li>Se compare "Windows ha protetto il PC", scegli "Ulteriori informazioni".</li>
+        <li>Scegli "Esegui comunque" e segui l'installazione.</li>
+      </ol>
+      <div class="flex justify-end">
+        <button type="submit" class="btn-primary" autofocus>Ho capito</button>
+      </div>
+    </form>
+  </dialog>
+)}
+
+<script>
+  const dialog = document.getElementById("download-dialog") as HTMLDialogElement | null;
+  let opener: HTMLElement | null = null;
+  if (dialog && typeof dialog.showModal === "function") {
+    document.addEventListener("click", (e) => {
+      const link = (e.target as Element | null)?.closest<HTMLAnchorElement>("a[data-dl-os]");
+      if (!link || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      const os = link.dataset.dlOs;
+      dialog.querySelectorAll<HTMLElement>("[data-dl-steps]").forEach((el) => {
+        el.hidden = el.dataset.dlSteps !== os;
+      });
+      opener = link;
+      // The navigation (the download) goes on; the dialog opens over the page.
+      setTimeout(() => dialog.showModal(), 0);
+    });
+    dialog.addEventListener("close", () => opener?.focus());
+    // A click on the backdrop closes it too.
+    dialog.addEventListener("click", (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+  }
+</script>
+
+<style>
+  .dl-dialog {
+    width: min(30rem, calc(100vw - 2rem));
+    margin: auto;
+    padding: 1.5rem;
+    border: 0;
+    border-radius: var(--radius-2xl);
+    background: var(--surface);
+    color: var(--fg);
+    box-shadow: inset 0 0 0 1px var(--border), 0 24px 60px rgb(0 0 0 / 0.5);
+    opacity: 0;
+    translate: 0 8px;
+    transition:
+      opacity var(--duration-fast) var(--ease-smooth-out),
+      translate var(--duration-fast) var(--ease-smooth-out),
+      overlay var(--duration-fast) allow-discrete,
+      display var(--duration-fast) allow-discrete;
+  }
+  .dl-dialog[open] {
+    opacity: 1;
+    translate: 0 0;
+  }
+  @starting-style {
+    .dl-dialog[open] {
+      opacity: 0;
+      translate: 0 8px;
+    }
+  }
+  .dl-dialog::backdrop {
+    background: rgb(0 0 0 / 0.6);
+  }
+  .dl-steps {
+    display: grid;
+    gap: 0.625rem;
+    padding-left: 1.25rem;
+    list-style: decimal;
+    color: var(--soft);
+  }
+  .dl-steps::marker,
+  .dl-steps li::marker {
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .dl-steps[hidden] {
+    display: none;
+  }
+</style>

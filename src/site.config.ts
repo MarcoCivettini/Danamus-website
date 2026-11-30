@@ -3,7 +3,7 @@
  * set `href` to a URL when a platform has a real download channel;
  * `null` renders the non-clickable "In arrivo" state.
  */
-export type Platform = "macos-intel" | "ios";
+export type Platform = "ios";
 
 export interface PlatformCta {
   platform: Platform;
@@ -44,15 +44,22 @@ export const site = {
   comingSoonLabel: "In arrivo",
   /** Platforms without a download yet ("In arrivo"). */
   platforms: [
-    { platform: "macos-intel", name: "Mac Intel", label: "Scarica per Mac Intel", href: null },
     { platform: "ios", name: "iPhone", label: "Scarica per iPhone", href: null },
   ] satisfies PlatformCta[],
+  /**
+   * Indicative analysis times (landing-page), as a share of the video length.
+   * Shown in the popover next to the analysis note.
+   */
+  analysisTimes: [
+    { device: "iPhone 13", time: "circa metà della durata del video" },
+    { device: "Mac mini M4", time: "circa un terzo della durata del video" },
+    { device: "PC Windows con NVIDIA GTX 1660 Super", time: "meno della metà della durata del video" },
+  ],
   /**
    * Desktop beta downloads (beta-downloads). `beta` shows the "Beta" labels;
    * `signed: false` shows how to open the app the first time (set it to true
    * once the installers are signed). Apple silicon is the Mac recommendation:
-   * browsers cannot tell Intel Macs apart. There is no Intel build yet: Mac
-   * Intel shows "In arrivo" with iPhone.
+   * there is no Intel Mac build.
    */
   downloads: {
     beta: true,
@@ -72,6 +79,7 @@ export const site = {
       status: "available",
       intro: null,
       features: [
+        "Analisi illimitate",
         "Analisi automatica degli scambi",
         "Editor per rifinire ogni scambio",
         "Esportazione del video con tutti gli scambi",
