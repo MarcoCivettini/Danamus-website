@@ -119,6 +119,20 @@
   .btn-primary:active {
     transform: scale(0.97);
   }
+  /* "Beta" label (landing-page), shown while site.downloads.beta is true. */
+  .badge-beta {
+    display: inline-flex;
+    align-items: center;
+    min-height: 20px;
+    padding: 0 0.5rem;
+    border-radius: 999px;
+    background: color-mix(in oklch, var(--accent) 14%, transparent);
+    color: var(--accent-soft);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
   .btn-soon {
     display: inline-flex;
     align-items: center;

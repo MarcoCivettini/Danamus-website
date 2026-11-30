@@ -3,7 +3,7 @@
  * set `href` to a URL when a platform has a real download channel;
  * `null` renders the non-clickable "In arrivo" state.
  */
-export type Platform = "macos" | "windows" | "ios";
+export type Platform = "macos-intel" | "ios";
 
 export interface PlatformCta {
   platform: Platform;
@@ -11,6 +11,17 @@ export interface PlatformCta {
   /** Label shown when a link exists. */
   label: string;
   href: string | null;
+}
+
+/** One desktop installer of the beta (beta-downloads). */
+export interface DesktopDownload {
+  id: "macos-arm64" | "windows-x64";
+  /** Name in the list of versions. */
+  name: string;
+  /** Label of the primary button when this is the visitor's system; null: never recommended. */
+  label: string | null;
+  /** Stable path on the site, redirected to the latest installer (public/_redirects). */
+  href: string;
 }
 
 export interface Plan {
@@ -28,14 +39,29 @@ export const site = {
   name: "Danamus",
   title: "Danamus · Rivedi solo il gioco delle tue partite di ping pong",
   description:
-    "Registri la partita con il telefono, Danamus trova gli scambi e taglia le pause. L'analisi avviene sul tuo dispositivo. Gratis per iPhone, Mac e Windows.",
+    "Registri la partita con il telefono, Danamus trova gli scambi e taglia le pause. L'analisi avviene sul tuo dispositivo. Beta gratuita per Mac e Windows, iPhone in arrivo.",
   locale: "it_IT",
   comingSoonLabel: "In arrivo",
+  /** Platforms without a download yet ("In arrivo"). */
   platforms: [
-    { platform: "macos", name: "macOS", label: "Scarica per Mac", href: null },
-    { platform: "windows", name: "Windows", label: "Scarica per Windows", href: null },
-    { platform: "ios", name: "iOS", label: "Scarica per iPhone", href: null },
+    { platform: "macos-intel", name: "Mac Intel", label: "Scarica per Mac Intel", href: null },
+    { platform: "ios", name: "iPhone", label: "Scarica per iPhone", href: null },
   ] satisfies PlatformCta[],
+  /**
+   * Desktop beta downloads (beta-downloads). `beta` shows the "Beta" labels;
+   * `signed: false` shows how to open the app the first time (set it to true
+   * once the installers are signed). Apple silicon is the Mac recommendation:
+   * browsers cannot tell Intel Macs apart. There is no Intel build yet: Mac
+   * Intel shows "In arrivo" with iPhone.
+   */
+  downloads: {
+    beta: true,
+    signed: false,
+    desktop: [
+      { id: "macos-arm64", name: "macOS (Apple silicon)", label: "Scarica per Mac", href: "/download/macos-arm64" },
+      { id: "windows-x64", name: "Windows", label: "Scarica per Windows", href: "/download/windows-x64" },
+    ] satisfies DesktopDownload[],
+  },
   /** Plans shown on /prezzi. `status: "soon"` shows "In arrivo" and no purchase action. */
   plans: [
     {
@@ -77,7 +103,7 @@ export const site = {
     address: "",
     email: "privacy@danamus.com",
     vat: "",
-    updated: "29 novembre 2026",
+    updated: "30 novembre 2026",
   },
   /**
    * Cloudflare Web Analytics (site-analytics). The token is public by design:
