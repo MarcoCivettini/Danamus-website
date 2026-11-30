@@ -81,7 +81,7 @@ The phone-and-computer section SHALL state that Danamus works on both a phone an
 - **THEN** both devices stay visible and legible without horizontal scrolling
 
 ### Requirement: Calls to action read their targets from one configuration
-The hero and final calls to action SHALL take their link targets and labels from a single site configuration. A platform without a configured link SHALL show a non-clickable "In arrivo" state instead of a broken link.
+The hero and final calls to action SHALL take their link targets and labels from a single site configuration. For macOS and Windows they SHALL use the beta download button (recommended system plus the list of versions). A platform without a configured link SHALL show a non-clickable "In arrivo" state instead of a broken link.
 
 #### Scenario: No download link configured
 - **WHEN** the configuration has no link for iOS
@@ -89,7 +89,7 @@ The hero and final calls to action SHALL take their link targets and labels from
 
 #### Scenario: Link configured
 - **WHEN** the configuration sets a download link for macOS
-- **THEN** the macOS call to action links to that URL
+- **THEN** the macOS entry of the download button links to that URL
 
 ### Requirement: The page has sharing and search metadata
 Every page SHALL provide its own title, meta description and canonical URL, Open Graph and Twitter card tags with a preview image, and the Danamus favicon set and web manifest. The title and description SHALL NOT mention subscriptions.
@@ -185,3 +185,10 @@ The landing page SHALL show at most three device frames: one in the hero and at 
 #### Scenario: Counting device frames
 - **WHEN** the landing page markup is inspected at any viewport
 - **THEN** it contains at most three device frames, located in the hero and the phone-and-computer section
+
+### Requirement: The page says the app is a beta
+The navigation, the hero and the download section SHALL show a "Beta" label, and the hero caption SHALL read "Beta gratuita per Mac e Windows. iPhone in arrivo."
+
+#### Scenario: Hero
+- **WHEN** a visitor opens the home page
+- **THEN** the hero shows the "Beta" label and the caption "Beta gratuita per Mac e Windows. iPhone in arrivo."
