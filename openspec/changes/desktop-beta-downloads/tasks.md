@@ -2,21 +2,21 @@
 
 ## 1. Configuration and redirects
 
-- [ ] 1.1 Add `site.downloads` (beta, signed, the three desktop entries) and keep iOS as "In arrivo". Verify: `pnpm build` passes and the config has the three `/download/*` hrefs.
-- [ ] 1.2 Add the three 302 rules to `public/_redirects`. Verify: `dist/_redirects` has them; after deploy, `curl -sI https://danamus.com/download/windows-x64` answers 302 to the R2 URL.
+- [x] 1.1 Add `site.downloads` (beta, signed, the three desktop entries) and keep iOS as "In arrivo". Verify: `pnpm build` passes and the config has the three `/download/*` hrefs.
+- [x] 1.2 Add the three 302 rules to `public/_redirects`. Verify: `dist/_redirects` has them; after deploy, `curl -sI https://danamus.com/download/windows-x64` answers 302 to the R2 URL.
 
 ## 2. Download button
 
-- [ ] 2.1 Rework `Cta.astro` into the split button with dropdown (all links in HTML, menu semantics, Escape/outside click, focus return) and the inline OS detection script. Verify (preview): on a Mac the button reads "Scarica per Mac", on Windows "Scarica per Windows", on an iPhone the list shows without a recommendation; keyboard open/close works; with JS disabled the three links show.
-- [ ] 2.2 Add the first-launch note under the buttons, shown while `signed` is false. Verify: the note is in the built page, and disappears with `signed: true`.
+- [x] 2.1 Rework `Cta.astro` into the split button with dropdown (all links in HTML, menu semantics, Escape/outside click, focus return) and the inline OS detection script. Verify (preview): on a Mac the button reads "Scarica per Mac", on Windows "Scarica per Windows", on an iPhone the list shows without a recommendation; keyboard open/close works; with JS disabled the three links show.
+- [x] 2.2 Add the first-launch note under the buttons, shown while `signed` is false. Verify: the note is in the built page, and disappears with `signed: true`.
 
 ## 3. Beta label and copy
 
-- [ ] 3.1 Add the "Beta" badge to the nav, the hero and the download section, and change the hero caption. Verify: the built home page has the badge three times and the new caption.
+- [x] 3.1 Add the "Beta" badge to the nav, the hero and the download section, and change the hero caption. Verify: the built home page has the badge three times and the new caption.
 
 ## 4. Privacy notice
 
-- [ ] 4.1 Describe the update check in the app section of `privacy.astro` (Cloudflare, IP/version/OS, purpose, legal basis, no video data), update the "funzioni in arrivo" paragraph and the date. Verify: the built `/privacy/` names the update check and `downloads.danamus.com`.
+- [x] 4.1 Describe the update check in the app section of `privacy.astro` (Cloudflare, IP/version/OS, purpose, legal basis, no video data), update the "funzioni in arrivo" paragraph and the date. Verify: the built `/privacy/` names the update check and `downloads.danamus.com`.
 
 ## 5. Release
 

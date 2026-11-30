@@ -13,6 +13,17 @@ export interface PlatformCta {
   href: string | null;
 }
 
+/** One desktop installer of the beta (beta-downloads). */
+export interface DesktopDownload {
+  id: "macos-arm64" | "macos-x64" | "windows-x64";
+  /** Name in the list of versions. */
+  name: string;
+  /** Label of the primary button when this is the visitor's system; null: never recommended. */
+  label: string | null;
+  /** Stable path on the site, redirected to the latest installer (public/_redirects). */
+  href: string;
+}
+
 export interface Plan {
   id: string;
   name: string;
@@ -28,14 +39,28 @@ export const site = {
   name: "Danamus",
   title: "Danamus · Rivedi solo il gioco delle tue partite di ping pong",
   description:
-    "Registri la partita con il telefono, Danamus trova gli scambi e taglia le pause. L'analisi avviene sul tuo dispositivo. Gratis per iPhone, Mac e Windows.",
+    "Registri la partita con il telefono, Danamus trova gli scambi e taglia le pause. L'analisi avviene sul tuo dispositivo. Beta gratuita per Mac e Windows, iPhone in arrivo.",
   locale: "it_IT",
   comingSoonLabel: "In arrivo",
+  /** Platforms without the desktop download button (iOS: still "In arrivo"). */
   platforms: [
-    { platform: "macos", name: "macOS", label: "Scarica per Mac", href: null },
-    { platform: "windows", name: "Windows", label: "Scarica per Windows", href: null },
-    { platform: "ios", name: "iOS", label: "Scarica per iPhone", href: null },
+    { platform: "ios", name: "iPhone", label: "Scarica per iPhone", href: null },
   ] satisfies PlatformCta[],
+  /**
+   * Desktop beta downloads (beta-downloads). `beta` shows the "Beta" labels;
+   * `signed: false` shows how to open the app the first time (set it to true
+   * once the installers are signed). Apple silicon is the Mac recommendation:
+   * browsers cannot tell Intel Macs apart.
+   */
+  downloads: {
+    beta: true,
+    signed: false,
+    desktop: [
+      { id: "macos-arm64", name: "macOS (Apple silicon)", label: "Scarica per Mac", href: "/download/macos-arm64" },
+      { id: "macos-x64", name: "macOS (Intel)", label: null, href: "/download/macos-x64" },
+      { id: "windows-x64", name: "Windows", label: "Scarica per Windows", href: "/download/windows-x64" },
+    ] satisfies DesktopDownload[],
+  },
   /** Plans shown on /prezzi. `status: "soon"` shows "In arrivo" and no purchase action. */
   plans: [
     {
@@ -77,7 +102,7 @@ export const site = {
     address: "",
     email: "privacy@danamus.com",
     vat: "",
-    updated: "29 novembre 2026",
+    updated: "30 novembre 2026",
   },
   /**
    * Cloudflare Web Analytics (site-analytics). The token is public by design:
