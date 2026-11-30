@@ -20,4 +20,4 @@
 
 ## 5. Release
 
-- [ ] 5.1 (User) After the app's 0.1.0 is on `downloads.danamus.com`, merge and check the two links from the live site. Verify: each downloads the right installer.
+- [x] 5.1 (User) After the app's 0.1.0 is on `downloads.danamus.com`, merge and check the two links from the live site. Verify: each downloads the right installer.

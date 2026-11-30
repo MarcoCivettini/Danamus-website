@@ -1,0 +1,71 @@
+---
+// landing-comparison: Danamus against online analysis services, as a
+// category (no product or company is named).
+const rows = [
+  { label: "Analisi", danamus: "Illimitate e gratis", others: "A pagamento, in base ai minuti di video" },
+  { label: "Caricamento", danamus: "Nessuno: il video resta sul dispositivo", others: "Devi caricare tutto il video" },
+  { label: "Dove avviene l'analisi", danamus: "Sul tuo telefono o computer", others: "Sui loro server" },
+  { label: "Attesa", danamus: "Parte subito", others: "Prima il caricamento, poi la coda" },
+  { label: "Editor", danamus: "Integrato, pensato per il ping pong", others: "Generico o assente" },
+];
+---
+<section id="confronto" class="mt-[var(--section-gap)]" aria-labelledby="compare-title">
+  <div class="container-site">
+    <header class="text-center">
+      <p class="eyebrow" data-reveal>Confronto</p>
+      <h2 id="compare-title" class="text-section-sm mx-auto mt-4 max-w-[18ch] text-balance" data-split>
+        Perché analizzare sul tuo dispositivo.
+      </h2>
+    </header>
+    <div class="compare mt-12 lg:mt-16" data-reveal style="--reveal-index:1">
+      <table>
+        <caption class="sr-only">Danamus a confronto con i servizi di analisi online</caption>
+        <thead>
+          <tr>
+            <td></td>
+            <th scope="col" class="compare__us">Danamus</th>
+            <th scope="col">Servizi di analisi online</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr>
+              <th scope="row">{r.label}</th>
+              <td class="compare__us">
+                <span class="compare__check" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" width="14" height="14"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                {r.danamus}
+              </td>
+              <td>{r.others}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<style>
+  .compare { max-width: 880px; margin-inline: auto; }
+  table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+  th, td { padding: 1rem 0.75rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+  thead th { font-size: var(--text-caption); font-weight: 600; color: var(--soft); text-transform: uppercase; letter-spacing: 0.04em; }
+  thead .compare__us { color: var(--accent); }
+  tbody th { font-weight: 600; color: var(--fg); }
+  tbody td { color: var(--muted); }
+  tbody td.compare__us { color: var(--fg); background: color-mix(in oklch, var(--accent) 6%, transparent); }
+  thead .compare__us { background: color-mix(in oklch, var(--accent) 6%, transparent); border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+  .compare__check { display: inline-grid; place-items: center; width: 18px; height: 18px; margin-right: 6px; vertical-align: -3px; border-radius: 999px; color: var(--bg); background: var(--accent); }
+  /* Phone: the criterion goes above its two values, so three narrow columns
+     never need a horizontal scroll. */
+  @media (max-width: 639px) {
+    table, tbody, tr { display: block; }
+    thead { display: block; }
+    thead tr { display: grid; grid-template-columns: 1fr 1fr; }
+    thead td { display: none; }
+    tbody tr { display: grid; grid-template-columns: 1fr 1fr; }
+    tbody th { grid-column: 1 / -1; padding-bottom: 0.25rem; border-bottom: 0; font-size: var(--text-caption); color: var(--soft); }
+    th, td { padding: 0.75rem 0.625rem; font-size: var(--text-caption); }
+  }
+</style>
