@@ -6,7 +6,7 @@ interface Props {
 }
 const { class: className } = Astro.props;
 const { desktop } = site.downloads;
-// First-launch steps per system, shown by DownloadDialog when a link is clicked.
+// System of each download, used to pick the recommended one.
 const osOf = (id: string) => (id.startsWith("macos") ? "macos" : "windows");
 const menuId = `dl-menu-${Math.random().toString(36).slice(2, 8)}`;
 ---
