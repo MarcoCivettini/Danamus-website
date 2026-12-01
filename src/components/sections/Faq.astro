@@ -1,33 +1,17 @@
 ---
-import { site } from "../../site.config";
+import { localeOf, messages } from "../../i18n";
 
 // landing-faq: native disclosures, they open without JavaScript.
-const times = site.analysisTimes.map((t) => `${t.device}: ${t.time}`).join("; ");
-const faqs = [
-  {
-    q: "Quanto costa Danamus?",
-    a: "Danamus è gratis, con analisi illimitate: puoi analizzare, rifinire ed esportare tutte le partite che vuoi. In futuro arriverà un piano Pro con funzioni in più, il piano gratuito resta.",
-  },
-  {
-    q: "Quanto dura l'analisi?",
-    a: `L'analisi avviene sul tuo dispositivo, quindi la velocità dipende dalla sua potenza. Tempi indicativi: ${times}.`,
-  },
-  {
-    q: "Al primo avvio l'app non si apre: cosa faccio?",
-    a: "Danamus è in beta e non è ancora firmato da Apple e Microsoft, quindi il sistema mostra un avviso. Sul Mac trascina Danamus in Applicazioni, aprilo una volta, poi vai in Impostazioni di Sistema → Privacy e sicurezza e scegli \"Apri comunque\". Su Windows, sull'avviso \"Windows ha protetto il PC\", scegli \"Ulteriori informazioni\" e poi \"Esegui comunque\".",
-  },
-  {
-    q: "Danamus è disponibile per iPhone e Android?",
-    a: "La versione per iPhone è in arrivo. Quella per Android è prevista dopo iPhone. Per ora puoi registrare la partita con qualsiasi telefono e analizzarla su Mac o Windows.",
-  },
-];
+const m = messages(localeOf(Astro.url));
+const times = m.analysisTimes.map((t) => `${t.device}: ${t.time}`).join("; ");
+const faqs = m.faq.items(times);
 ---
 <section id="faq" class="mt-[var(--section-gap)]" aria-labelledby="faq-title">
   <div class="container-site">
     <header class="text-center">
-      <p class="eyebrow" data-reveal>Domande frequenti</p>
+      <p class="eyebrow" data-reveal>{m.faq.eyebrow}</p>
       <h2 id="faq-title" class="text-section-sm mx-auto mt-4 max-w-[18ch] text-balance" data-split>
-        Le risposte, in breve.
+        {m.faq.title}
       </h2>
     </header>
     <div class="faq mt-12 lg:mt-16" data-reveal style="--reveal-index:1">

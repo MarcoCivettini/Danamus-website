@@ -1,0 +1,17 @@
+---
+// legal-pages: one text per language; the Italian one prevails.
+import { localeOf } from "../i18n";
+import it from "../legal/privacy/it.astro";
+import en from "../legal/privacy/en.astro";
+import de from "../legal/privacy/de.astro";
+import fr from "../legal/privacy/fr.astro";
+import es from "../legal/privacy/es.astro";
+import pt from "../legal/privacy/pt.astro";
+import pl from "../legal/privacy/pl.astro";
+import ja from "../legal/privacy/ja.astro";
+import ko from "../legal/privacy/ko.astro";
+import zh from "../legal/privacy/zh.astro";
+
+const Text = { it, en, de, fr, es, pt, pl, ja, ko, zh }[localeOf(Astro.url)];
+---
+<Text />

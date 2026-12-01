@@ -1,0 +1,74 @@
+---
+// Translation of legal/terms/it.astro, which prevails (legal-pages).
+import TextPage from "../../layouts/TextPage.astro";
+import { site } from "../../site.config";
+import { localePath, messages } from "../../i18n";
+
+const locale = "pl";
+const t = messages(locale).legal;
+const { controller, address, email, vat } = site.legal;
+---
+<TextPage title={t.termsTitle} description={t.termsDescription} heading={t.termsHeading}>
+  <p>
+    Niniejszy regulamin określa zasady korzystania ze strony i aplikacji Danamus. Korzystając z aplikacji, akceptujesz te warunki. Jeśli ich nie akceptujesz, nie korzystaj z aplikacji.
+  </p>
+
+  <h2>Kto świadczy usługę</h2>
+  <p>
+    Danamus jest udostępniany przez {[controller, address].filter(Boolean).join(", ")}.{vat && ` ${vat}.`} Kontakt: <a href={`mailto:${email}`}>{email}</a>.
+  </p>
+
+  <h2>Co robi Danamus</h2>
+  <p>
+    Danamus analizuje nagrania meczów tenisa stołowego na twoim urządzeniu, znajduje wymiany i pozwala dopracować je w edytorze oraz wyeksportować nagranie z samą grą.
+  </p>
+
+  <h2>Licencja</h2>
+  <p>
+    Udzielamy ci osobistej, niewyłącznej, niezbywalnej i odwołalnej licencji na instalowanie i używanie Danamus na twoich urządzeniach, zgodnie z niniejszym regulaminem. Aplikacja, jej kod oraz znak towarowy i logo Danamus pozostają własnością dostawcy.
+  </p>
+
+  <h2>Dozwolone korzystanie</h2>
+  <p>Korzystając z Danamus, zobowiązujesz się nie:</p>
+  <ul>
+    <li>używać go w celach niezgodnych z prawem ani do naruszania praw innych osób;</li>
+    <li>dekompilować go, modyfikować ani obchodzić jego zabezpieczeń, z wyjątkiem przypadków dozwolonych przez prawo;</li>
+    <li>odsprzedawać ani rozpowszechniać go bez naszej zgody.</li>
+  </ul>
+
+  <h2>Twoje nagrania</h2>
+  <p>
+    Nagrania, które tworzysz i przetwarzasz w Danamus, pozostają twoje: nie nabywamy do nich żadnych praw i ich nie otrzymujemy, ponieważ analiza odbywa się na twoim urządzeniu (zobacz <a href={localePath(locale, "/privacy/")}>politykę prywatności</a>).
+  </p>
+  <p>
+    Odpowiadasz za to, co nagrywasz i udostępniasz. W szczególności przed opublikowaniem nagrania musisz mieć zgodę rozpoznawalnych osób, które się w nim pojawiają, oraz prawa do tego, co pokazujesz, na przykład gdy wrzucasz je na YouTube lub do mediów społecznościowych.
+  </p>
+
+  <h2>Wyniki analizy</h2>
+  <p>
+    Analiza jest automatyczna i może się mylić: może uciąć wymianę za wcześnie albo zostawić przerwę. Dlatego każdy wynik można poprawić ręcznie w edytorze. Czas analizy zależy od urządzenia, którego używasz.
+  </p>
+
+  <h2>Plany płatne</h2>
+  <p>
+    Plan Free jest bezpłatny. Plan Pro, opisany na stronie <a href={localePath(locale, "/prezzi/")}>Cennik</a>, nie jest jeszcze dostępny. Gdy będzie, cena, odnowienie, sposób rezygnacji i prawo odstąpienia od umowy zostaną podane przed zakupem w osobnych warunkach.
+  </p>
+
+  <h2>Dostępność i odpowiedzialność</h2>
+  <p>
+    Pracujemy nad tym, aby Danamus działał dobrze, ale nie możemy zagwarantować, że zawsze będzie wolny od błędów ani zgodny z każdym urządzeniem i formatem wideo. Zalecamy zachowanie oryginalnych nagrań.
+  </p>
+  <p>
+    W granicach dozwolonych przez prawo nie odpowiadamy za szkody pośrednie ani utratę danych wynikające z korzystania z aplikacji. Nie narusza to praw, które przysługują ci z mocy prawa jako konsumentowi, ani odpowiedzialności za winę umyślną lub rażące niedbalstwo, której nie można wyłączyć.
+  </p>
+
+  <h2>Zmiany regulaminu</h2>
+  <p>
+    Możemy aktualizować ten regulamin, na przykład gdy wprowadzamy nowe funkcje. O istotnych zmianach poinformujemy cię, zanim wejdą w życie. Data ostatniej aktualizacji znajduje się na górze strony.
+  </p>
+
+  <h2>Prawo właściwe</h2>
+  <p>
+    Niniejszy regulamin podlega prawu włoskiemu. Jeśli jesteś konsumentem, sądem właściwym dla sporów jest sąd miejsca twojego zamieszkania, zgodnie z włoskim kodeksem konsumenckim (Codice del Consumo), a korzystniejsze przepisy ochronne prawa kraju twojego zamieszkania pozostają w mocy.
+  </p>
+</TextPage>

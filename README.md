@@ -25,17 +25,28 @@ SITE_BASE=/Danamus-website/ pnpm build
 
 | Cosa | Dove |
 |---|---|
-| Testi delle sezioni | `src/components/sections/` |
+| Testi del sito, per lingua | `src/i18n/messages/<lingua>.ts` (l'italiano `it.ts` è la fonte) |
+| Struttura delle sezioni | `src/components/sections/` |
 | Link di download per piattaforma (`href: null` → "In arrivo") | `src/site.config.ts` |
 | Piani e prezzi della pagina `/prezzi` | `src/site.config.ts` (`plans`) |
 | Dati del titolare per privacy e termini | `src/site.config.ts` (`legal`) |
-| Informativa privacy e termini di servizio | `src/pages/privacy.astro`, `src/pages/termini.astro` |
+| Informativa privacy e termini di servizio, per lingua | `src/legal/privacy/<lingua>.astro`, `src/legal/terms/<lingua>.astro` |
 | Token di colore, spaziature, movimento | `src/styles/tokens.css` (copiati dall'app) |
 | Logo e favicon (kit ufficiale, non modificare) | `public/brand/`, `public/` |
 | Elenco di screenshot e video | `src/data/media.ts` |
 | Screenshot (PNG originali, ottimizzati in build) | `src/assets/media/<piattaforma>/` |
 | Video (MP4 già codificati) | `public/media/` |
 | Animazioni (GSAP, ScrollTrigger, SplitText, scroll fluido Lenis) | `src/scripts/motion.ts`; stati iniziali in `src/styles/global.css` |
+
+## Lingue
+
+Il sito è in italiano, inglese (US), tedesco, francese, spagnolo, portoghese (Brasile), polacco, giapponese, coreano e cinese semplificato. L'italiano resta agli indirizzi di sempre (`/`, `/prezzi/`), le altre lingue hanno gli stessi percorsi sotto un prefisso (`/en/`, `/de/prezzi/`, `/zh/privacy/`). L'elenco delle lingue è in `src/i18n/locales.ts`.
+
+- **Prima visita**: chi arriva su una pagina italiana viene portato alla sua lingua in base alla lingua del browser (inglese se la sua non c'è). Non succede se arriva da un'altra pagina del sito, se è un motore di ricerca, o se ha già scelto una lingua. Le pagine con prefisso non reindirizzano mai.
+- **Scelta manuale**: il menu lingua nel footer porta alla stessa pagina nell'altra lingua e ricorda la scelta nel browser (`localStorage`, chiave `danamus.locale`).
+- **Aggiungere o cambiare un testo**: si modifica `src/i18n/messages/it.ts` e la stessa chiave in tutte le altre lingue. Se una lingua non ha la chiave, la build si ferma con "Incomplete translations" e l'elenco delle chiavi mancanti.
+- **Privacy e termini** hanno un file per lingua in `src/legal/`. Le traduzioni dicono in cima che prevale la versione italiana: quando cambi `it.astro`, aggiorna anche le altre.
+- **Conteggio dei download**: ogni lingua ha la sua pagina di download, quindi Web Analytics conta separatamente `/download/<id>/` e `/<lingua>/download/<id>/`. Per il totale filtra i percorsi che finiscono con `/download/<id>/`. I link `/download/<id>/file` restano unici.
 
 ## Privacy e termini
 

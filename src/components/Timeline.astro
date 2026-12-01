@@ -8,6 +8,9 @@
  * close up, the full length stays as a dashed outline (spec: landing-page).
  */
 import demo from "../data/demo-project.json";
+import { localeOf, messages } from "../i18n";
+
+const m = messages(localeOf(Astro.url)).timeline;
 
 const total = demo.duration;
 type Segment = { kind: "rally" | "pause"; grow: number };
@@ -28,26 +31,26 @@ const mss = (s: number) => {
   return `${Math.floor(r / 60)}:${String(r % 60).padStart(2, "0")}`;
 };
 const words = (s: number) => {
-  const m = Math.floor(s / 60);
+  const min = Math.floor(s / 60);
   const sec = Math.round(s % 60);
-  return `${m} ${m === 1 ? "minuto" : "minuti"} e ${sec} secondi`;
+  return m.duration(min, sec);
 };
 const rallies = segments.filter((s) => s.kind === "rally");
 ---
-<div class="timeline" data-timeline data-total={total} data-play={play} style={`--play-share: ${share.toFixed(2)}%`}>
+<div class="timeline" data-timeline data-label-recording={m.recording} data-label-play={m.playOnly} data-total={total} data-play={play} style={`--play-share: ${share.toFixed(2)}%`}>
   <figure
     class="timeline__figure"
     role="img"
-    aria-label={`Una partita vera, ${demo.match}: ${words(total)} di video, ${words(play)} di gioco. Il resto sono pause.`}
+    aria-label={m.figure(demo.match, words(total), words(play))}
   >
     <div class="timeline__row">
       <div class="timeline__meta">
-        <span data-timeline-name>La registrazione</span>
+        <span data-timeline-name>{m.recording}</span>
         <span class="timeline__value tabular" data-timeline-value>{mss(total)}</span>
       </div>
       <div class="timeline__lane">
         <div class="timeline__ghost" data-timeline-ghost>
-          <span class="timeline__removed" data-timeline-removed>−{mss(Math.round(total) - Math.round(play))} di pause</span>
+          <span class="timeline__removed" data-timeline-removed>{m.removed(mss(Math.round(total) - Math.round(play)))}</span>
         </div>
         <div class="timeline__track" data-timeline-track>
           {segments.map((s) => (
@@ -59,7 +62,7 @@ const rallies = segments.filter((s) => s.kind === "rally");
     </div>
     <div class="timeline__row timeline__row--after">
       <div class="timeline__meta">
-        <span>Solo il gioco</span>
+        <span>{m.playOnly}</span>
         <span class="timeline__value tabular">{mss(play)}</span>
       </div>
       <div class="timeline__track timeline__track--play">
@@ -71,16 +74,16 @@ const rallies = segments.filter((s) => s.kind === "rally");
   </figure>
   <div class="timeline__foot">
     <div class="timeline__legend" aria-hidden="true">
-      <span><i class="timeline__dot timeline__dot--rally"></i>Scambi</span>
-      <span><i class="timeline__dot timeline__dot--pause"></i>Pause</span>
+      <span><i class="timeline__dot timeline__dot--rally"></i>{m.rallies}</span>
+      <span><i class="timeline__dot timeline__dot--pause"></i>{m.pauses}</span>
     </div>
     <button type="button" class="timeline__replay" data-timeline-replay hidden>
       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
-      Rivedi
+      {m.replay}
     </button>
   </div>
   <p class="timeline__caption">
-    Una partita vera: {demo.match}. Il gioco è circa un quarto del video, come in una partita tipica.
+    {m.caption(demo.match)}
   </p>
 </div>
 

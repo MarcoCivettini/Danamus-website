@@ -1,0 +1,138 @@
+---
+// Translation of legal/privacy/it.astro, which prevails (legal-pages). Sources are listed there.
+import TextPage from "../../layouts/TextPage.astro";
+import { site } from "../../site.config";
+import { localePath, messages } from "../../i18n";
+
+const locale = "es";
+const t = messages(locale).legal;
+const { controller, address, email, vat } = site.legal;
+const cloudflarePrivacy = "https://www.cloudflare.com/privacypolicy/";
+const cloudflareGdpr = "https://www.cloudflare.com/trust-hub/gdpr/";
+const cloudflareAnalytics = "https://developers.cloudflare.com/web-analytics/about/";
+const aptabasePrivacy = "https://aptabase.com/legal/privacy";
+---
+<TextPage title={t.privacyTitle} description={t.privacyDescription} heading={t.privacyHeading}>
+  <p>
+    Esta política explica qué datos personales tratamos cuando visitas este sitio y cuando usas la app Danamus, y qué derechos tienes. Se facilita conforme a los artículos 13 y 14 del Reglamento (UE) 2016/679 (RGPD).
+  </p>
+  <p>
+    En resumen: el sitio no usa cookies y cuenta las visitas solo de forma agregada y anónima. La app procesa tus vídeos solo en tu dispositivo y, si lo permites, envía estadísticas de uso anónimas y las opiniones que decidas dejar: nunca tus vídeos ni su contenido.
+  </p>
+
+  <h2>Responsable del tratamiento</h2>
+  <p>
+    {[controller, address].filter(Boolean).join(", ")}.{vat && ` ${vat}.`}<br />
+    Para cualquier pregunta sobre privacidad puedes escribir a <a href={`mailto:${email}`}>{email}</a>.
+  </p>
+
+  <h2>El sitio</h2>
+  <h3>Cookies y herramientas de seguimiento</h3>
+  <p>
+    El sitio no instala cookies ni usa píxeles, herramientas de seguimiento o contenidos de terceros. Las fuentes, imágenes y vídeos se sirven desde el mismo dominio del sitio. El único script externo es el de las estadísticas de visitas que se describen a continuación. Por eso no te pedimos ningún consentimiento.
+  </p>
+  <h3>Idioma del sitio</h3>
+  <p>
+    Si eliges un idioma en el menú al final de la página, el sitio lo guarda en el almacenamiento local de tu navegador (localStorage), para mostrarte las páginas en ese idioma en tu próxima visita. Solo se guarda el código del idioma (por ejemplo "de"): no es una cookie, no se envía a nosotros ni a nadie más y no sirve para reconocerte. Puedes eliminarlo en cualquier momento borrando los datos del sitio en tu navegador. Solo sirve para ofrecerte el sitio en el idioma que has pedido, por lo que no requiere consentimiento.
+  </p>
+  <h3>Estadísticas de visitas</h3>
+  <p>
+    Para saber cuántas personas visitan el sitio y qué páginas leen usamos <a href={cloudflareAnalytics} rel="noopener">Cloudflare Web Analytics</a>, un servicio de Cloudflare, Inc. (Estados Unidos), que actúa por cuenta nuestra como encargado del tratamiento. No usa cookies, no guarda nada en tu navegador, no te identifica y no te sigue en otros sitios: solo vemos cifras agregadas, como las visitas y las páginas vistas por día, el país y el tipo de navegador.
+  </p>
+  <ul>
+    <li><strong>Finalidad:</strong> entender cómo se usa el sitio para mejorarlo.</li>
+    <li><strong>Base jurídica:</strong> el interés legítimo en conocer el uso del sitio de forma agregada (art. 6.1.f RGPD).</li>
+    <li><strong>Transferencia fuera de la UE:</strong> como en el alojamiento, Cloudflare está adherida al EU-U.S. Data Privacy Framework y, en su defecto, usa las cláusulas contractuales tipo.</li>
+  </ul>
+  <h3>Alojamiento y registros del servidor</h3>
+  <p>
+    El sitio está alojado en Cloudflare Pages, un servicio de Cloudflare, Inc. (Estados Unidos), que trata estos datos por cuenta nuestra como encargado del tratamiento. Cuando visitas una página, Cloudflare registra tu dirección IP y los datos técnicos de la solicitud (fecha y hora, página solicitada, navegador) <a href={cloudflareGdpr} rel="noopener">para entregar la página y proteger el sitio</a>.
+  </p>
+  <ul>
+    <li><strong>Finalidad:</strong> entregar las páginas del sitio y protegerlo de abusos y ataques.</li>
+    <li><strong>Base jurídica:</strong> el interés legítimo en ofrecer el sitio de forma segura (art. 6.1.f RGPD).</li>
+    <li><strong>Conservación:</strong> durante un periodo limitado, fijado por Cloudflare según su propia <a href={cloudflarePrivacy} rel="noopener">política de privacidad</a>, que no indica una duración precisa para estos registros. Nosotros no consultamos estos registros.</li>
+    <li><strong>Transferencia fuera de la UE:</strong> los datos pueden tratarse en los centros de datos de Cloudflare en Estados Unidos. Cloudflare declara estar adherida al EU-U.S. Data Privacy Framework y, en su defecto, usar las cláusulas contractuales tipo aprobadas por la Comisión Europea.</li>
+  </ul>
+
+  <h2>La app Danamus</h2>
+  <h3>Vídeos y análisis</h3>
+  <p>
+    Los vídeos que abres en Danamus, las zonas de juego que marcas, los resultados del análisis y los proyectos se quedan en tu dispositivo. El análisis se hace en el dispositivo y los vídeos no se envían ni a nosotros ni a terceros. Si exportas un vídeo y lo compartes, por ejemplo en redes sociales o en un chat, ese tratamiento se hace con el servicio que tú eliges y según sus condiciones.
+  </p>
+  <h3>Estadísticas de uso (opcionales)</h3>
+  <p>
+    La primera vez que abres la app te pregunta si quieres enviar estadísticas de uso anónimas. Si respondes que no, o no respondes, no se envía nada. Puedes cambiar de opinión en cualquier momento con la opción "Estadísticas de uso anónimas" del menú que se abre al tocar el logo de Danamus. La app no requiere una cuenta.
+  </p>
+  <ul>
+    <li><strong>Qué enviamos:</strong> la primera apertura y cada inicio de la app, las pantallas abiertas y el tiempo pasado en cada una, el inicio y el final de cada análisis (motor usado, duración del vídeo, tiempo empleado) y, si el análisis falla, el tipo de error con su mensaje, del que quitamos rutas y nombres de archivo, las exportaciones (número de peloteos y duración del vídeo exportado), la versión de la app, el sistema operativo y el idioma.</li>
+    <li><strong>Qué no enviamos nunca:</strong> vídeos, imágenes, nombres de archivo, proyectos, resultados del análisis, textos que escribes o identificadores del dispositivo. La app no usa cookies.</li>
+    <li><strong>Quién las trata:</strong> Aptabase, un servicio de Technov Solutions SRL (Rumanía), en servidores de la Unión Europea, como encargado del tratamiento. Tu dirección IP se usa solo en el momento del envío, sin guardarse, para obtener el país y un código seudónimo que cambia cada día, de modo que se pueden contar los usuarios diarios sin poder reconocerte los días siguientes (<a href={aptabasePrivacy} rel="noopener">política de privacidad de Aptabase</a>).</li>
+    <li><strong>Finalidad:</strong> saber cuántas personas usan la app y qué pantallas, para mejorarla.</li>
+    <li><strong>Base jurídica:</strong> tu consentimiento (art. 6.1.a RGPD), que puedes retirar en cualquier momento desde el menú del logo.</li>
+    <li><strong>Conservación:</strong> hasta 5 años, de forma que no te identifica.</li>
+  </ul>
+  <h3>Opiniones desde la app (opcionales)</h3>
+  <p>
+    De vez en cuando, mientras editas un vídeo o después de una exportación, la app te pregunta qué tal ha ido la sesión. Responder es opcional: si cierras la pregunta no se envía nada.
+  </p>
+  <ul>
+    <li><strong>Qué enviamos:</strong> la respuesta (Bien, Regular o Mal), el comentario que escribas si escribes uno, el momento en que apareció la pregunta (después del primer análisis, después de una exportación o durante la edición), la versión de la app y el sistema operativo.</li>
+    <li><strong>Qué no enviamos nunca:</strong> vídeos, imágenes, nombres de archivo, proyectos, resultados del análisis o identificadores del dispositivo. No guardamos tu dirección IP, así que las opiniones no están vinculadas a ti. Te pedimos que no escribas datos personales en el comentario.</li>
+    <li><strong>Quién las trata:</strong> las opiniones se guardan en Cloudflare D1, un servicio de Cloudflare, Inc. (Estados Unidos), que las trata por cuenta nuestra como encargado del tratamiento, igual que el alojamiento del sitio. En el momento del envío, Cloudflare recibe tu dirección IP para entregar la solicitud y protegerla de abusos, como se describe para los registros del sitio.</li>
+    <li><strong>Finalidad:</strong> entender cómo va el uso de la app para mejorarla.</li>
+    <li><strong>Base jurídica:</strong> tu consentimiento, expresado al enviar la opinión (art. 6.1.a RGPD).</li>
+    <li><strong>Conservación:</strong> hasta 24 meses.</li>
+    <li><strong>Transferencia fuera de la UE:</strong> como en el alojamiento, Cloudflare está adherida al EU-U.S. Data Privacy Framework y, en su defecto, usa las cláusulas contractuales tipo.</li>
+  </ul>
+  <h3>Descargas y actualizaciones (Mac y Windows)</h3>
+  <p>
+    Las versiones para Mac y Windows se descargan de <code>downloads.danamus.com</code>. La app instalada comprueba por sí sola, al iniciarse y luego cada 4 horas, si hay una versión más reciente en esta dirección, y la descarga en segundo plano: el botón "Actualizar" solo la instala cuando tú lo eliges.
+  </p>
+  <ul>
+    <li><strong>Qué se trata:</strong> en cada comprobación y cada descarga, Cloudflare recibe tu dirección IP y los datos técnicos de la solicitud: fecha y hora, archivo solicitado, versión de la app, sistema operativo y arquitectura del procesador. No se envían vídeos, proyectos, resultados del análisis ni identificadores del dispositivo.</li>
+    <li><strong>Quién los trata:</strong> los archivos están en Cloudflare R2, un servicio de Cloudflare, Inc. (Estados Unidos), que trata estos datos por cuenta nuestra como encargado del tratamiento, igual que el alojamiento del sitio.</li>
+    <li><strong>Finalidad:</strong> entregar la app y sus actualizaciones y mantener segura y en funcionamiento la versión instalada.</li>
+    <li><strong>Base jurídica:</strong> el interés legítimo en distribuir el software y mantenerlo seguro y actualizado (art. 6.1.f RGPD).</li>
+    <li><strong>Conservación y transferencia fuera de la UE:</strong> como para los registros del sitio, descritos más arriba. Nosotros no consultamos estos registros.</li>
+  </ul>
+  <h3>Tiendas de distribución</h3>
+  <p>
+    Si descargas Danamus desde una tienda (por ejemplo la App Store de Apple), la tienda trata los datos de la descarga y de las posibles compras como responsable independiente, según su propia política de privacidad.
+  </p>
+  <h3>Funciones futuras</h3>
+  <p>
+    Otras funciones previstas, como el plan Pro de pago y la subida automática a YouTube, requerirán el envío de algunos datos. Antes de que estén disponibles actualizaremos esta política indicando qué datos se envían, a quién y por qué.
+  </p>
+
+  <h2>Si nos escribes</h2>
+  <p>
+    Si nos contactas por correo electrónico, usamos tu dirección y el contenido del mensaje solo para responderte (art. 6.1.b o f RGPD) y los conservamos el tiempo necesario para gestionar la solicitud.
+  </p>
+
+  <h2>Tus derechos</h2>
+  <p>Puedes solicitar en cualquier momento, escribiendo a <a href={`mailto:${email}`}>{email}</a>:</p>
+  <ul>
+    <li>el acceso a los datos que te conciernen y una copia de ellos (art. 15);</li>
+    <li>la rectificación de los datos inexactos (art. 16);</li>
+    <li>la supresión (art. 17) o la limitación del tratamiento (art. 18);</li>
+    <li>la portabilidad de los datos en un formato legible por máquina (art. 20);</li>
+    <li>oponerte al tratamiento basado en el interés legítimo (art. 21).</li>
+  </ul>
+  <p>
+    Puedes retirar en cualquier momento el consentimiento a las estadísticas de la app desde el menú del logo, sin consecuencias para el uso de la app. Las estadísticas ya enviadas no están vinculadas a ti, así que no podemos encontrarlas para borrarlas.
+  </p>
+  <p>
+    Respondemos en el plazo de un mes desde la solicitud. Para los datos de los registros del sitio puedes dirigirte a nosotros: los gestionamos junto con Cloudflare, que los trata por cuenta nuestra.
+  </p>
+
+  <h2>Reclamación</h2>
+  <p>
+    Si consideras que el tratamiento de tus datos infringe el RGPD, puedes presentar una reclamación ante la autoridad italiana de protección de datos (Garante per la protezione dei dati personali, <a href="https://www.garanteprivacy.it" rel="noopener">garanteprivacy.it</a>) o ante la autoridad del país donde vives o trabajas.
+  </p>
+
+  <h2>Cambios</h2>
+  <p>
+    Actualizaremos esta política cuando cambie la forma en que tratamos los datos. La fecha de la última actualización está al principio de la página. Consulta también los <a href={localePath(locale, "/termini/")}>términos del servicio</a>.
+  </p>
+</TextPage>

@@ -1,0 +1,74 @@
+---
+// Translation of legal/terms/it.astro, which prevails (legal-pages).
+import TextPage from "../../layouts/TextPage.astro";
+import { site } from "../../site.config";
+import { localePath, messages } from "../../i18n";
+
+const locale = "fr";
+const t = messages(locale).legal;
+const { controller, address, email, vat } = site.legal;
+---
+<TextPage title={t.termsTitle} description={t.termsDescription} heading={t.termsHeading}>
+  <p>
+    Ces conditions régissent l'utilisation du site et de l'app Danamus. En utilisant l'app, vous acceptez ces conditions. Si vous ne les acceptez pas, n'utilisez pas l'app.
+  </p>
+
+  <h2>Qui fournit le service</h2>
+  <p>
+    Danamus est fourni par {[controller, address].filter(Boolean).join(", ")}.{vat && ` ${vat}.`} Contact : <a href={`mailto:${email}`}>{email}</a>.
+  </p>
+
+  <h2>Ce que fait Danamus</h2>
+  <p>
+    Danamus analyse les vidéos de matchs de tennis de table sur votre appareil, trouve les échanges et vous permet de les peaufiner dans un éditeur et d'exporter une vidéo avec seulement le jeu.
+  </p>
+
+  <h2>Licence d'utilisation</h2>
+  <p>
+    Nous vous accordons une licence personnelle, non exclusive, non transférable et révocable pour installer et utiliser Danamus sur vos appareils, selon ces conditions. L'app, son code, la marque et le logo Danamus restent la propriété du fournisseur.
+  </p>
+
+  <h2>Utilisation autorisée</h2>
+  <p>En utilisant Danamus, vous vous engagez à ne pas :</p>
+  <ul>
+    <li>l'utiliser à des fins illicites ou pour porter atteinte aux droits d'autrui ;</li>
+    <li>le décompiler, le modifier ou contourner ses protections, sauf dans les cas où la loi le permet ;</li>
+    <li>le revendre ou le distribuer sans notre autorisation.</li>
+  </ul>
+
+  <h2>Vos vidéos</h2>
+  <p>
+    Les vidéos que vous enregistrez et traitez avec Danamus restent à vous : nous n'acquérons aucun droit sur elles et ne les recevons pas, car l'analyse se fait sur votre appareil (voir la <a href={localePath(locale, "/privacy/")}>politique de confidentialité</a>).
+  </p>
+  <p>
+    Vous êtes responsable de ce que vous enregistrez et partagez. En particulier, avant de publier une vidéo, vous devez avoir le consentement des personnes reconnaissables qui y apparaissent et les droits sur ce que vous montrez, par exemple lorsque vous la publiez sur YouTube ou sur les réseaux sociaux.
+  </p>
+
+  <h2>Résultats de l'analyse</h2>
+  <p>
+    L'analyse est automatique et peut se tromper : elle peut couper un échange trop tôt ou garder une pause. C'est pourquoi chaque résultat peut être corrigé à la main dans l'éditeur. La durée de l'analyse dépend de l'appareil utilisé.
+  </p>
+
+  <h2>Offres payantes</h2>
+  <p>
+    L'offre Free est gratuite. L'offre Pro, décrite sur la page <a href={localePath(locale, "/prezzi/")}>Tarifs</a>, n'est pas encore disponible. Lorsqu'elle le sera, le prix, le renouvellement, les modalités de résiliation et le droit de rétractation seront indiqués avant l'achat, dans des conditions dédiées.
+  </p>
+
+  <h2>Disponibilité et responsabilité</h2>
+  <p>
+    Nous travaillons pour que Danamus fonctionne bien, mais nous ne pouvons pas garantir qu'il soit toujours exempt d'erreurs ou compatible avec tous les appareils et formats vidéo. Nous vous conseillons de conserver les vidéos originales.
+  </p>
+  <p>
+    Dans les limites permises par la loi, nous ne sommes pas responsables des dommages indirects ou de la perte de données résultant de l'utilisation de l'app. Restent réservés les droits que la loi vous reconnaît en tant que consommateur et la responsabilité pour faute intentionnelle ou faute lourde, qui ne peut être exclue.
+  </p>
+
+  <h2>Modification des conditions</h2>
+  <p>
+    Nous pouvons mettre à jour ces conditions, par exemple lorsque nous introduisons de nouvelles fonctions. Si les modifications sont importantes, nous vous le signalerons avant leur entrée en vigueur. La date de la dernière mise à jour figure en haut de la page.
+  </p>
+
+  <h2>Droit applicable</h2>
+  <p>
+    Ces conditions sont régies par le droit italien. Si vous êtes un consommateur, le tribunal compétent pour les litiges est celui du lieu où vous résidez, comme le prévoit le Code de la consommation italien, et les protections plus favorables prévues par la loi de votre pays de résidence restent applicables.
+  </p>
+</TextPage>

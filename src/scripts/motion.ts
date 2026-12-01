@@ -215,7 +215,7 @@ function setupTimeline() {
       .call(() => {
         clock.v = total;
         value.textContent = mss(total);
-        name.textContent = "La registrazione";
+        name.textContent = root.dataset.labelRecording ?? "";
       });
     // 1. Sweep: the playhead runs the bar, rallies flash as it reaches them.
     tl.to(head, { left: "100%", duration: SWEEP, ease: "none" }, 0);
@@ -240,7 +240,7 @@ function setupTimeline() {
       onUpdate: () => (value.textContent = mss(clock.v)),
       onComplete: () => (value.textContent = mss(play)),
     }, SWEEP + 0.9)
-      .call(() => (name.textContent = "Solo il gioco"), [], SWEEP + 1.4)
+      .call(() => (name.textContent = root.dataset.labelPlay ?? ""), [], SWEEP + 1.4)
       .to(removed, { opacity: 1, duration: 0.4 }, SWEEP + 1.4);
 
     ScrollTrigger.create({ trigger: root, start: "top 70%", once: true, onEnter: () => tl.play(0) });

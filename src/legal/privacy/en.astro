@@ -1,0 +1,138 @@
+---
+// Translation of legal/privacy/it.astro, which prevails (legal-pages). Sources are listed there.
+import TextPage from "../../layouts/TextPage.astro";
+import { site } from "../../site.config";
+import { localePath, messages } from "../../i18n";
+
+const locale = "en";
+const t = messages(locale).legal;
+const { controller, address, email, vat } = site.legal;
+const cloudflarePrivacy = "https://www.cloudflare.com/privacypolicy/";
+const cloudflareGdpr = "https://www.cloudflare.com/trust-hub/gdpr/";
+const cloudflareAnalytics = "https://developers.cloudflare.com/web-analytics/about/";
+const aptabasePrivacy = "https://aptabase.com/legal/privacy";
+---
+<TextPage title={t.privacyTitle} description={t.privacyDescription} heading={t.privacyHeading}>
+  <p>
+    This notice explains which personal data we process when you visit this website and when you use the Danamus app, and what rights you have. It is provided under Articles 13 and 14 of Regulation (EU) 2016/679 (GDPR).
+  </p>
+  <p>
+    In short: the website uses no cookies and counts visits only in aggregate, anonymous form. The app processes your videos only on your device and, if you allow it, sends anonymous usage statistics and the feedback you choose to leave: never your videos or their content.
+  </p>
+
+  <h2>Data controller</h2>
+  <p>
+    {[controller, address].filter(Boolean).join(", ")}.{vat && ` ${vat}.`}<br />
+    For any privacy question you can write to <a href={`mailto:${email}`}>{email}</a>.
+  </p>
+
+  <h2>The website</h2>
+  <h3>Cookies and tracking tools</h3>
+  <p>
+    The website sets no cookies and uses no pixels, tracking tools or third-party content. Fonts, images and videos are served from the website's own domain. The only external script is the one for the visit statistics described below. For this reason we do not ask for any consent.
+  </p>
+  <h3>Website language</h3>
+  <p>
+    If you choose a language from the menu at the bottom of the page, the website saves it in your browser's local storage (localStorage), so that on your next visit it shows you the pages in that language. Only the language code is saved (for example "de"): it is not a cookie, it is not sent to us or anyone else and it is not used to recognize you. You can remove it at any time by clearing the website's data in your browser. It is used only to provide the website in the language you asked for, so it requires no consent.
+  </p>
+  <h3>Visit statistics</h3>
+  <p>
+    To know how many people visit the website and which pages they read, we use <a href={cloudflareAnalytics} rel="noopener">Cloudflare Web Analytics</a>, a service of Cloudflare, Inc. (United States), which acts on our behalf as data processor. It uses no cookies, stores nothing in your browser, does not identify you and does not follow you on other websites: we only see aggregate numbers, such as visits and page views per day, the country and the type of browser.
+  </p>
+  <ul>
+    <li><strong>Purpose:</strong> understanding how the website is used in order to improve it.</li>
+    <li><strong>Legal basis:</strong> our legitimate interest in knowing how the website is used in aggregate form (Art. 6(1)(f) GDPR).</li>
+    <li><strong>Transfers outside the EU:</strong> as for hosting, Cloudflare adheres to the EU-U.S. Data Privacy Framework and otherwise uses the standard contractual clauses.</li>
+  </ul>
+  <h3>Hosting and server logs</h3>
+  <p>
+    The website is hosted on Cloudflare Pages, a service of Cloudflare, Inc. (United States), which processes this data on our behalf as data processor. When you visit a page, Cloudflare records your IP address and the technical data of the request (date and time, page requested, browser) <a href={cloudflareGdpr} rel="noopener">to deliver the page and protect the website</a>.
+  </p>
+  <ul>
+    <li><strong>Purpose:</strong> delivering the website's pages and protecting it from abuse and attacks.</li>
+    <li><strong>Legal basis:</strong> our legitimate interest in making the website available securely (Art. 6(1)(f) GDPR).</li>
+    <li><strong>Retention:</strong> for a limited period, set by Cloudflare according to its own <a href={cloudflarePrivacy} rel="noopener">privacy policy</a>, which does not state a precise duration for these logs. We do not consult these logs.</li>
+    <li><strong>Transfers outside the EU:</strong> the data may be processed in Cloudflare's data centers in the United States. Cloudflare states that it adheres to the EU-U.S. Data Privacy Framework and otherwise uses the standard contractual clauses approved by the European Commission.</li>
+  </ul>
+
+  <h2>The Danamus app</h2>
+  <h3>Videos and analysis</h3>
+  <p>
+    The videos you open in Danamus, the playing areas you mark, the analysis results and the projects stay on your device. The analysis runs on the device and the videos are not sent to us or to third parties. If you export a video and share it, for example on social media or in a chat, that processing takes place with the service you choose and under its terms.
+  </p>
+  <h3>Usage statistics (optional)</h3>
+  <p>
+    At first launch the app asks whether you want to send anonymous usage statistics. If you answer no, or do not answer, nothing is sent. You can change your mind at any time with the "Anonymous usage statistics" option in the menu that opens when you tap the Danamus logo. The app does not require an account.
+  </p>
+  <ul>
+    <li><strong>What we send:</strong> the first launch and every start of the app, the screens opened and the time spent on each, the start and end of each analysis (engine used, video length, time taken) and, if the analysis fails, the type of error with its message, from which we remove file paths and names, the exports (number of rallies and length of the exported video), the app version, the operating system and the language.</li>
+    <li><strong>What we never send:</strong> videos, images, file names, projects, analysis results, texts you write or device identifiers. The app uses no cookies.</li>
+    <li><strong>Who processes them:</strong> Aptabase, a service of Technov Solutions SRL (Romania), on servers in the European Union, as our data processor. Your IP address is used only at the time of sending, without being stored, to derive the country and a pseudonymous code that changes every day, so as to count daily users without being able to recognize you on the following days (<a href={aptabasePrivacy} rel="noopener">Aptabase privacy policy</a>).</li>
+    <li><strong>Purpose:</strong> knowing how many people use the app and which screens, in order to improve it.</li>
+    <li><strong>Legal basis:</strong> your consent (Art. 6(1)(a) GDPR), which you can withdraw at any time from the logo menu.</li>
+    <li><strong>Retention:</strong> up to 5 years, in a form that does not identify you.</li>
+  </ul>
+  <h3>Feedback from the app (optional)</h3>
+  <p>
+    Every now and then, while you edit a video or after an export, the app asks how the session went. Answering is optional: if you close the question nothing is sent.
+  </p>
+  <ul>
+    <li><strong>What we send:</strong> the answer (Good, So-so or Bad), the comment you write if you write one, when the question appeared (after the first analysis, after an export or while editing), the app version and the operating system.</li>
+    <li><strong>What we never send:</strong> videos, images, file names, projects, analysis results or device identifiers. We do not store your IP address, so feedback is not linked to you. Please do not write personal data in the comment.</li>
+    <li><strong>Who processes it:</strong> feedback is stored on Cloudflare D1, a service of Cloudflare, Inc. (United States), which processes it on our behalf as data processor, as for the website hosting. When it is sent, Cloudflare receives your IP address to deliver the request and protect it from abuse, as described for the website logs.</li>
+    <li><strong>Purpose:</strong> understanding how using the app goes, in order to improve it.</li>
+    <li><strong>Legal basis:</strong> your consent, given by sending the feedback (Art. 6(1)(a) GDPR).</li>
+    <li><strong>Retention:</strong> up to 24 months.</li>
+    <li><strong>Transfers outside the EU:</strong> as for hosting, Cloudflare adheres to the EU-U.S. Data Privacy Framework and otherwise uses the standard contractual clauses.</li>
+  </ul>
+  <h3>Downloads and updates (Mac and Windows)</h3>
+  <p>
+    The Mac and Windows versions are downloaded from <code>downloads.danamus.com</code>. The installed app checks on its own, at startup and then every 4 hours, whether a newer version is available at this address, and downloads it in the background: the "Update" button installs it only when you choose to.
+  </p>
+  <ul>
+    <li><strong>What is processed:</strong> at each check and each download Cloudflare receives your IP address and the technical data of the request: date and time, file requested, app version, operating system and processor architecture. No videos, projects, analysis results or device identifiers are sent.</li>
+    <li><strong>Who processes it:</strong> the files are on Cloudflare R2, a service of Cloudflare, Inc. (United States), which processes this data on our behalf as data processor, as for the website hosting.</li>
+    <li><strong>Purpose:</strong> delivering the app and its updates and keeping the installed version secure and working.</li>
+    <li><strong>Legal basis:</strong> our legitimate interest in distributing the software and keeping it secure and up to date (Art. 6(1)(f) GDPR).</li>
+    <li><strong>Retention and transfers outside the EU:</strong> as for the website logs, described above. We do not consult these logs.</li>
+  </ul>
+  <h3>Distribution stores</h3>
+  <p>
+    If you download Danamus from a store (for example Apple's App Store), the store processes the data of the download and of any purchases as an independent controller, according to its own privacy policy.
+  </p>
+  <h3>Future features</h3>
+  <p>
+    Other upcoming features, such as the paid Pro plan and automatic upload to YouTube, will require sending some data. Before they become available we will update this notice stating which data is sent, to whom and why.
+  </p>
+
+  <h2>If you write to us</h2>
+  <p>
+    If you contact us by email, we use your address and the content of the message only to reply to you (Art. 6(1)(b) or (f) GDPR) and keep them for as long as needed to handle the request.
+  </p>
+
+  <h2>Your rights</h2>
+  <p>You can ask at any time, by writing to <a href={`mailto:${email}`}>{email}</a>, for:</p>
+  <ul>
+    <li>access to the data concerning you and a copy of it (Art. 15);</li>
+    <li>rectification of inaccurate data (Art. 16);</li>
+    <li>erasure (Art. 17) or restriction of processing (Art. 18);</li>
+    <li>portability of the data in a machine-readable format (Art. 20);</li>
+    <li>to object to processing based on legitimate interest (Art. 21).</li>
+  </ul>
+  <p>
+    You can withdraw your consent to the app statistics at any time from the logo menu, without consequences for your use of the app. Statistics already sent are not linked to you, so we cannot find them to delete them.
+  </p>
+  <p>
+    We reply within one month of the request. For data in the website logs you can contact us: we handle it together with Cloudflare, which processes it on our behalf.
+  </p>
+
+  <h2>Complaints</h2>
+  <p>
+    If you believe that the processing of your data infringes the GDPR, you can lodge a complaint with the Italian Data Protection Authority (Garante per la protezione dei dati personali, <a href="https://www.garanteprivacy.it" rel="noopener">garanteprivacy.it</a>) or with the authority of the country where you live or work.
+  </p>
+
+  <h2>Changes</h2>
+  <p>
+    We will update this notice when the way we process data changes. The date of the last update is at the top of the page. See also the <a href={localePath(locale, "/termini/")}>terms of service</a>.
+  </p>
+</TextPage>

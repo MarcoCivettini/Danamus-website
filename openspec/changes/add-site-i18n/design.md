@@ -17,15 +17,15 @@ Astro static site on Cloudflare Pages, ~2,800 lines of `.astro`/`.ts`, all copy 
 
 ## Decisions
 
-### Routing with Astro i18n, Italian unprefixed
-`astro.config.mjs` gets `i18n: { defaultLocale: "it", locales: ["it", "en", "es", "fr", "de", "pt"], routing: { prefixDefaultLocale: false } }`. URL prefixes are the bare language (`/en/`, `/pt/`), while the declared language tags are `en-US` and `pt-PT`. Each page body moves to a component in `src/views/` that takes `locale`; `src/pages/<page>.astro` renders it for `it` and `src/pages/[lang]/<page>.astro` renders it for the five others through `getStaticPaths`. `download/[id]` becomes `[lang]/download/[id]` the same way.
+### Routing by URL prefix, Italian unprefixed
+No Astro `i18n` config: the routes are explicit and the locale is read from the URL. URL prefixes are the bare language (`/en/`, `/pt/`), while the declared language tags are `en-US`, `pt-BR`, `pl-PL`, `ja-JP`, `ko-KR` and `zh-CN` (Simplified), listed in `src/i18n/locales.ts`. Each page body moves to a component in `src/views/`; `src/pages/<page>.astro` renders it for `it` and `src/pages/[lang]/<page>.astro` renders it for the nine others through `getStaticPaths`. `download/[id]` becomes `[lang]/download/[id]` the same way. Every component calls `localeOf(Astro.url)`, so the locale is not passed down as a prop.
 
-Alternative: duplicating pages per language folder. Rejected: six copies of layout code to keep in sync.
+Alternatives: Astro's built-in `i18n` routing (adds little over explicit routes here, and its helpers would still need wrapping for `withBase`); duplicating pages per language folder (ten copies of layout code to keep in sync).
 
 ### Typed catalogs
-`src/i18n/it.ts` is the source catalog (nested object, strings and small functions for interpolation); `en.ts`, `es.ts`, `fr.ts`, `de.ts`, `pt.ts` are typed `Messages`, so `astro check`/the build fails on a missing key. Short rich texts (a link inside a sentence) are split into parts in the catalog rather than raw HTML. `site.config.ts` keeps facts only (ids, hrefs, prices, legal details); its Italian labels (CTA labels, plans, analysis times, "In arrivo") move to the catalogs. `useMessages(locale)` and `localePath(locale, path)` (on top of `withBase`) are the helpers every component uses.
+`src/i18n/messages/it.ts` is the source catalog (nested object, strings and small functions for interpolation); `en.ts`, `de.ts`, `fr.ts`, `es.ts`, `pt.ts`, `pl.ts`, `ja.ts`, `ko.ts`, `zh.ts` are typed `Messages`, so the type checker flags a missing key, and `src/i18n/index.ts` compares every catalog's structure with Italian at build time and fails the build with "Incomplete translations" (a few keys, such as the hero headline words, may differ in length). Short rich texts (a link inside a sentence) are split into parts in the catalog rather than raw HTML. `site.config.ts` keeps facts only (ids, hrefs, prices, legal details); its Italian labels (CTA labels, plans, analysis times, "In arrivo") move to the catalogs. `messages(locale)`, `localeOf(url)` and `localePath(locale, path)` (on top of `withBase`) are the helpers every component uses.
 
-The privacy notice and the terms are long, structured texts: they get one content component per language (`src/views/legal/privacy.<lang>.astro`, `terms.<lang>.astro`) sharing the facts from `site.legal`, with the "translation, the Italian version prevails" notice at the top of the non-Italian ones. The legal date check (`scripts/check-legal.mjs`) keeps reading `site.legal`.
+The privacy notice and the terms are long, structured texts: they get one content component per language (`src/legal/privacy/<lang>.astro`, `src/legal/terms/<lang>.astro`) sharing the facts from `site.legal`, with the "translation, the Italian version prevails" notice at the top of the non-Italian ones. The legal date check (`scripts/check-legal.mjs`) keeps reading `site.legal`.
 
 ### First-visit redirect in an inline head script
 A small inline script at the top of `<head>`, only on Italian pages, runs before paint:
@@ -38,16 +38,19 @@ Prefixed pages never redirect, so shared links and search results in a language 
 Alternative: a Cloudflare Pages middleware reading `Accept-Language`. Rejected for now: adds a runtime function on every request, against the static-site principle, and the browser list is equally good.
 
 ### Footer switcher as plain links
-The footer shows a compact list (or a native `<details>` menu on small screens) of six links to `localePath(lang, currentPath)`, with `hreflang` and `lang` attributes and `aria-current` on the active one. A delegated click handler saves the chosen code in `localStorage["danamus.locale"]` before navigation. Plain links work without JavaScript and are crawlable; without JavaScript the choice is simply not remembered.
+The footer shows a compact list (or a native `<details>` menu on small screens) of ten links to `localePath(lang, currentPath)`, with `hreflang` and `lang` attributes and `aria-current` on the active one. A delegated click handler saves the chosen code in `localStorage["danamus.locale"]` before navigation. Plain links work without JavaScript and are crawlable; without JavaScript the choice is simply not remembered.
 
 ### Metadata
-`Base.astro` takes `locale` and the page path: `<html lang>`, `og:locale` (`it_IT`, `en_US`, `es_ES`, `fr_FR`, `de_DE`, `pt_PT`) with the others as `og:locale:alternate`, canonical of the current version, `<link rel="alternate" hreflang>` for the six plus `x-default` → Italian. The OG image stays the same (the app capture has no text to translate beyond the UI).
+`Base.astro` takes `locale` and the page path: `<html lang>`, `og:locale` (`it_IT`, `en_US`, `de_DE`, `fr_FR`, `es_ES`, `pt_BR`, `pl_PL`, `ja_JP`, `ko_KR`, `zh_CN`) with the others as `og:locale:alternate`, canonical of the current version, `<link rel="alternate" hreflang>` for the ten plus `x-default` → Italian. The OG image stays the same (the app capture has no text to translate beyond the UI).
 
 ### Formatting
-`formatPrice(euro, locale)` and dates (`site.legal.updated` becomes an ISO date formatted per locale) use `Intl` with the locale tag.
+`formatPrice(locale, euro)` and dates (`site.legal.updated` becomes an ISO date formatted per locale) use `Intl` with the locale tag.
 
 ### Download counts
 Each language has its own download page path, so Web Analytics counts `/download/<id>/` and `/<lang>/download/<id>/` separately. The README's dashboard instructions are updated to filter by path ending in `/download/<id>/`. The `/download/<id>/file` redirects in `_redirects` stay unique.
+
+### Fonts for Chinese, Japanese and Korean
+Inter covers Latin scripts only. The font stacks get system CJK fonts after Inter (`"PingFang SC", "Hiragino Sans", "Apple SD Gothic Neo", "Microsoft YaHei", "Yu Gothic", "Malgun Gothic", "Noto Sans CJK"`), and `:lang(ja)`, `:lang(ko)`, `:lang(zh)` put the right one first so shared Han characters use the regional shapes. Nothing is downloaded, so bundle size and the no-CDN rule are unchanged.
 
 ## Risks / Trade-offs
 

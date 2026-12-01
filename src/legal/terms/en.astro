@@ -1,0 +1,74 @@
+---
+// Translation of legal/terms/it.astro, which prevails (legal-pages).
+import TextPage from "../../layouts/TextPage.astro";
+import { site } from "../../site.config";
+import { localePath, messages } from "../../i18n";
+
+const locale = "en";
+const t = messages(locale).legal;
+const { controller, address, email, vat } = site.legal;
+---
+<TextPage title={t.termsTitle} description={t.termsDescription} heading={t.termsHeading}>
+  <p>
+    These terms govern the use of the Danamus website and app. By using the app you accept these conditions. If you do not accept them, do not use the app.
+  </p>
+
+  <h2>Who provides the service</h2>
+  <p>
+    Danamus is provided by {[controller, address].filter(Boolean).join(", ")}.{vat && ` ${vat}.`} Contact: <a href={`mailto:${email}`}>{email}</a>.
+  </p>
+
+  <h2>What Danamus does</h2>
+  <p>
+    Danamus analyzes videos of table tennis matches on your device, finds the rallies and lets you fine-tune them in an editor and export a video with only the play.
+  </p>
+
+  <h2>License</h2>
+  <p>
+    We grant you a personal, non-exclusive, non-transferable and revocable license to install and use Danamus on your devices, under these terms. The app, its code, and the Danamus trademark and logo remain the property of the provider.
+  </p>
+
+  <h2>Permitted use</h2>
+  <p>By using Danamus you agree not to:</p>
+  <ul>
+    <li>use it for unlawful purposes or to infringe the rights of other people;</li>
+    <li>decompile it, modify it or circumvent its protections, except where the law allows it;</li>
+    <li>resell or distribute it without our permission.</li>
+  </ul>
+
+  <h2>Your videos</h2>
+  <p>
+    The videos you record and process with Danamus remain yours: we acquire no rights over them and do not receive them, because the analysis runs on your device (see the <a href={localePath(locale, "/privacy/")}>privacy notice</a>).
+  </p>
+  <p>
+    You are responsible for what you record and share. In particular, before publishing a video you must have the consent of the recognizable people who appear in it and the rights to what you show, for example when you upload it to YouTube or social media.
+  </p>
+
+  <h2>Analysis results</h2>
+  <p>
+    The analysis is automatic and can make mistakes: it can cut a rally too early or keep a break. That is why every result can be corrected by hand in the editor. How long the analysis takes depends on the device you use.
+  </p>
+
+  <h2>Paid plans</h2>
+  <p>
+    The Free plan is free of charge. The Pro plan, described on the <a href={localePath(locale, "/prezzi/")}>Pricing</a> page, is not available yet. When it is, price, renewal, cancellation and the right of withdrawal will be stated before purchase, in dedicated terms.
+  </p>
+
+  <h2>Availability and liability</h2>
+  <p>
+    We work to make Danamus work well, but we cannot guarantee that it is always free of errors or compatible with every device and video format. We recommend that you keep your original videos.
+  </p>
+  <p>
+    To the extent permitted by law, we are not liable for indirect damages or loss of data arising from the use of the app. This does not affect the rights the law grants you as a consumer, nor liability for wilful misconduct or gross negligence, which cannot be excluded.
+  </p>
+
+  <h2>Changes to the terms</h2>
+  <p>
+    We may update these terms, for example when we introduce new features. If the changes are significant we will let you know before they take effect. The date of the last update is at the top of the page.
+  </p>
+
+  <h2>Governing law</h2>
+  <p>
+    These terms are governed by Italian law. If you are a consumer, disputes fall under the jurisdiction of the court of the place where you live, as provided by the Italian Consumer Code, and the more favorable protections provided by the law of your country of residence remain in force.
+  </p>
+</TextPage>

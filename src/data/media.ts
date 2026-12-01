@@ -10,6 +10,7 @@ import fs from "node:fs";
 import path from "node:path";
 import type { ImageMetadata } from "astro";
 import { z } from "zod";
+import { messages, type Locale } from "../i18n";
 
 const Footage = z.object({
   /** Where the match footage visible in the capture comes from. */
@@ -181,18 +182,23 @@ export function validateMedia(): void {
   validated = true;
 }
 
-const altFor = (m: MediaEntry) => (m.placeholder ? `Segnaposto, in attesa della cattura reale. ${m.alt}` : m.alt);
+/** Alternative text in the page language (site-localization); the manifest's `alt` is the Italian one. */
+const altFor = (m: MediaEntry, locale: Locale) => {
+  const t = messages(locale).media;
+  const alt = locale === "it" ? m.alt : (t.alt as Record<string, string>)[m.id] ?? m.alt;
+  return m.placeholder ? `${t.placeholder} ${alt}` : alt;
+};
 
-export function getStill(id: MediaId): StillEntry & { image: ImageMetadata } {
+export function getStill(id: MediaId, locale: Locale = "it"): StillEntry & { image: ImageMetadata } {
   validateMedia();
   const m = media.find((e) => e.id === id);
   if (!m || m.kind !== "still") throw new Error(`Media "${id}" is not a still`);
-  return { ...m, alt: altFor(m), image: stills[`../assets/media/${m.file}`]!.default };
+  return { ...m, alt: altFor(m, locale), image: stills[`../assets/media/${m.file}`]!.default };
 }
 
-export function getClip(id: MediaId): ClipEntry & { posterStill: StillEntry & { image: ImageMetadata } } {
+export function getClip(id: MediaId, locale: Locale = "it"): ClipEntry & { posterStill: StillEntry & { image: ImageMetadata } } {
   validateMedia();
   const m = media.find((e) => e.id === id);
   if (!m || m.kind !== "clip") throw new Error(`Media "${id}" is not a clip`);
-  return { ...m, alt: altFor(m), posterStill: getStill(m.poster as MediaId) };
+  return { ...m, alt: altFor(m, locale), posterStill: getStill(m.poster as MediaId, locale) };
 }

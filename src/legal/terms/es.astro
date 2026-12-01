@@ -1,0 +1,74 @@
+---
+// Translation of legal/terms/it.astro, which prevails (legal-pages).
+import TextPage from "../../layouts/TextPage.astro";
+import { site } from "../../site.config";
+import { localePath, messages } from "../../i18n";
+
+const locale = "es";
+const t = messages(locale).legal;
+const { controller, address, email, vat } = site.legal;
+---
+<TextPage title={t.termsTitle} description={t.termsDescription} heading={t.termsHeading}>
+  <p>
+    Estos términos regulan el uso del sitio y de la app Danamus. Al usar la app aceptas estas condiciones. Si no las aceptas, no uses la app.
+  </p>
+
+  <h2>Quién presta el servicio</h2>
+  <p>
+    Danamus lo presta {[controller, address].filter(Boolean).join(", ")}.{vat && ` ${vat}.`} Contacto: <a href={`mailto:${email}`}>{email}</a>.
+  </p>
+
+  <h2>Qué hace Danamus</h2>
+  <p>
+    Danamus analiza los vídeos de partidos de tenis de mesa en tu dispositivo, encuentra los peloteos y te permite retocarlos en un editor y exportar un vídeo solo con el juego.
+  </p>
+
+  <h2>Licencia de uso</h2>
+  <p>
+    Te concedemos una licencia personal, no exclusiva, intransferible y revocable para instalar y usar Danamus en tus dispositivos, según estos términos. La app, su código, la marca y el logo de Danamus siguen siendo propiedad del proveedor.
+  </p>
+
+  <h2>Uso permitido</h2>
+  <p>Al usar Danamus te comprometes a no:</p>
+  <ul>
+    <li>usarlo con fines ilícitos o para vulnerar los derechos de otras personas;</li>
+    <li>descompilarlo, modificarlo o eludir sus protecciones, salvo en los casos en que la ley lo permita;</li>
+    <li>revenderlo o distribuirlo sin nuestro permiso.</li>
+  </ul>
+
+  <h2>Tus vídeos</h2>
+  <p>
+    Los vídeos que grabas y procesas con Danamus siguen siendo tuyos: no adquirimos ningún derecho sobre ellos y no los recibimos, porque el análisis se hace en tu dispositivo (consulta la <a href={localePath(locale, "/privacy/")}>política de privacidad</a>).
+  </p>
+  <p>
+    Eres responsable de lo que grabas y compartes. En particular, antes de publicar un vídeo debes contar con el consentimiento de las personas reconocibles que aparecen en él y con los derechos sobre lo que muestras, por ejemplo cuando lo subes a YouTube o a redes sociales.
+  </p>
+
+  <h2>Resultados del análisis</h2>
+  <p>
+    El análisis es automático y puede equivocarse: puede cortar un peloteo demasiado pronto o mantener una pausa. Por eso cada resultado se puede corregir a mano en el editor. La duración del análisis depende del dispositivo que uses.
+  </p>
+
+  <h2>Planes de pago</h2>
+  <p>
+    El plan Free es gratuito. El plan Pro, descrito en la página <a href={localePath(locale, "/prezzi/")}>Precios</a>, todavía no está disponible. Cuando lo esté, el precio, la renovación, la forma de cancelación y el derecho de desistimiento se indicarán antes de la compra, en condiciones específicas.
+  </p>
+
+  <h2>Disponibilidad y responsabilidad</h2>
+  <p>
+    Trabajamos para que Danamus funcione bien, pero no podemos garantizar que esté siempre libre de errores o que sea compatible con todos los dispositivos y formatos de vídeo. Te recomendamos conservar los vídeos originales.
+  </p>
+  <p>
+    En la medida en que la ley lo permita, no respondemos de daños indirectos ni de la pérdida de datos derivados del uso de la app. Quedan a salvo los derechos que la ley te reconoce como consumidor y la responsabilidad por dolo o culpa grave, que no puede excluirse.
+  </p>
+
+  <h2>Cambios en los términos</h2>
+  <p>
+    Podemos actualizar estos términos, por ejemplo cuando introduzcamos nuevas funciones. Si los cambios son importantes te avisaremos antes de que entren en vigor. La fecha de la última actualización está al principio de la página.
+  </p>
+
+  <h2>Ley aplicable</h2>
+  <p>
+    Estos términos se rigen por la ley italiana. Si eres consumidor, para los litigios es competente el juez del lugar donde resides, según lo previsto en el Código del Consumo italiano, y se mantienen las protecciones más favorables previstas por la ley de tu país de residencia.
+  </p>
+</TextPage>

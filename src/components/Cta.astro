@@ -1,11 +1,15 @@
 ---
-import { site, withBase } from "../site.config";
+import { site } from "../site.config";
+import { localeOf, localePath, messages } from "../i18n";
 
 interface Props {
   class?: string;
 }
 const { class: className } = Astro.props;
 const { desktop } = site.downloads;
+const locale = localeOf(Astro.url);
+const m = messages(locale);
+const labelOf = (id: string) => (id.startsWith("macos") ? m.cta.mac : m.cta.windows);
 // System of each download, used to pick the recommended one.
 const osOf = (id: string) => (id.startsWith("macos") ? "macos" : "windows");
 const menuId = `dl-menu-${Math.random().toString(36).slice(2, 8)}`;
@@ -17,7 +21,7 @@ const menuId = `dl-menu-${Math.random().toString(36).slice(2, 8)}`;
         button and the list opens from the toggle as a menu. */}
     <div class="dl relative" data-download>
       <div class="dl-split" data-dl-split hidden>
-        <a class="btn-primary dl-main" data-dl-main data-dl-os={osOf(desktop[0].id)} href={withBase(desktop[0].href)}>{desktop[0].label}</a>
+        <a class="btn-primary dl-main" data-dl-main data-dl-os={osOf(desktop[0].id)} href={localePath(locale, desktop[0].href)}>{labelOf(desktop[0].id)}</a>
         <button
           type="button"
           class="btn-primary dl-toggle"
@@ -25,7 +29,8 @@ const menuId = `dl-menu-${Math.random().toString(36).slice(2, 8)}`;
           aria-haspopup="menu"
           aria-expanded="false"
           aria-controls={menuId}
-          aria-label="Altre versioni"
+          aria-label={m.cta.otherVersions}
+          data-all-label={m.cta.allVersions}
         >
           <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" class="dl-chevron">
             <path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
@@ -35,7 +40,7 @@ const menuId = `dl-menu-${Math.random().toString(36).slice(2, 8)}`;
       <ul id={menuId} class="dl-list" data-dl-list role="list">
         {desktop.map((d) => (
           <li role="none">
-            <a class="btn-soon dl-item" href={withBase(d.href)} data-dl-id={d.id} data-dl-os={osOf(d.id)} data-dl-label={d.label ?? ""}>
+            <a class="btn-soon dl-item" href={localePath(locale, d.href)} data-dl-id={d.id} data-dl-os={osOf(d.id)} data-dl-label={d.recommendable ? labelOf(d.id) : ""}>
               <span class="text-fg font-medium">{d.name}</span>
             </a>
           </li>
@@ -43,10 +48,10 @@ const menuId = `dl-menu-${Math.random().toString(36).slice(2, 8)}`;
       </ul>
     </div>
     {site.platforms.map((p) => (
-      <span class="btn-soon" aria-label={`${p.name}: ${site.comingSoonLabel}`}>
+      <span class="btn-soon" aria-label={`${p.name}: ${m.common.comingSoon}`}>
         <span class="text-fg font-medium">{p.name}</span>
         <span aria-hidden="true">·</span>
-        <span>{site.comingSoonLabel}</span>
+        <span>{m.common.comingSoon}</span>
       </span>
     ))}
   </div>
@@ -82,7 +87,7 @@ const menuId = `dl-menu-${Math.random().toString(36).slice(2, 8)}`;
       split.hidden = false;
       root.setAttribute("data-menu", "");
       list.setAttribute("role", "menu");
-      list.setAttribute("aria-label", "Tutte le versioni");
+      list.setAttribute("aria-label", toggle.getAttribute("data-all-label"));
       items.forEach(function (a) {
         a.setAttribute("role", "menuitem");
         a.tabIndex = -1;

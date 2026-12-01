@@ -2,15 +2,17 @@
 import DeviceFrame from "../DeviceFrame.astro";
 import Screenshot from "../Screenshot.astro";
 import Clip from "../Clip.astro";
+import { localeOf, messages } from "../../i18n";
+const m = messages(localeOf(Astro.url));
 ---
 <section id="piattaforme" class="mt-[var(--section-gap)]" aria-labelledby="platforms-title">
   <div class="container-site text-center">
     <p class="eyebrow" data-reveal>iPhone · Mac · Windows</p>
     <h2 id="platforms-title" class="text-section-sm mx-auto mt-4 max-w-[16ch] text-balance" data-split>
-      Sul telefono o sul computer.
+      {m.platforms.title}
     </h2>
     <p class="text-lead text-soft mx-auto mt-6 max-w-[40ch]" data-reveal style="--reveal-index:2">
-      Puoi fare tutto dal telefono, dalla registrazione all'export. Se preferisci uno schermo grande, Danamus funziona anche su Mac e Windows.
+      {m.platforms.lead}
     </p>
   </div>
   <div class="container-site mt-16 sm:mt-24">

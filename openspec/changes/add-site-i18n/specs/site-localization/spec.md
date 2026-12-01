@@ -2,12 +2,12 @@
 
 ## Purpose
 
-Serves the Danamus website in the visitor's language: six languages at stable URLs, a first-visit choice based on the browser, a language switcher in the footer and metadata that lets search engines show the right version.
+Serves the Danamus website in the visitor's language: ten languages at stable URLs, a first-visit choice based on the browser, a language switcher in the footer and metadata that lets search engines show the right version.
 
 ## ADDED Requirements
 
 ### Requirement: Supported languages and URLs
-Every page SHALL exist in Italian, English (US), Spanish, French, German and Portuguese (Portugal). Italian pages SHALL keep their current URLs; the other languages SHALL use the same page path under the prefixes `/en/`, `/es/`, `/fr/`, `/de/` and `/pt/`.
+Every page SHALL exist in Italian, English (US), German, French, Spanish, Portuguese (Brazil), Polish, Japanese, Korean and Simplified Chinese. Italian pages SHALL keep their current URLs; the other languages SHALL use the same page path under the prefixes `/en/`, `/de/`, `/fr/`, `/es/`, `/pt/`, `/pl/`, `/ja/`, `/ko/` and `/zh/`.
 
 #### Scenario: Pricing in German
 - **WHEN** a visitor opens `https://danamus.com/de/prezzi/`
@@ -32,7 +32,7 @@ On an Italian page, when the visitor has no saved language choice and comes from
 - **THEN** the Spanish home page `/es/` is shown
 
 #### Scenario: Unsupported language
-- **WHEN** a visitor whose browser prefers only Polish opens `https://danamus.com/prezzi/`
+- **WHEN** a visitor whose browser prefers only Swedish opens `https://danamus.com/prezzi/`
 - **THEN** the English pricing page `/en/prezzi/` is shown
 
 #### Scenario: Shared link in another language
@@ -44,7 +44,7 @@ On an Italian page, when the visitor has no saved language choice and comes from
 - **THEN** it is not redirected
 
 ### Requirement: Language switcher in the footer
-The footer of every page SHALL list the six languages, each written in its own language (Italiano, English, Español, Français, Deutsch, Português), mark the current one, and link each to the same page in that language. The links SHALL work without JavaScript.
+The footer of every page SHALL list the ten languages, each written in its own language (Italiano, English, Deutsch, Français, Español, Português, Polski, 日本語, 한국어, 简体中文), mark the current one, and link each to the same page in that language. The links SHALL work without JavaScript.
 
 #### Scenario: Switch from the footer
 - **WHEN** a visitor on `/en/prezzi/` selects "Deutsch" in the footer
@@ -66,7 +66,7 @@ Every page SHALL declare its language on the document and in `og:locale`, have a
 
 #### Scenario: English home metadata
 - **WHEN** `/en/` is loaded
-- **THEN** the document language is `en-US`, `og:locale` is `en_US`, the canonical URL is `https://danamus.com/en/`, and alternates point to the six language versions
+- **THEN** the document language is `en-US`, `og:locale` is `en_US`, the canonical URL is `https://danamus.com/en/`, and alternates point to the ten language versions
 
 ### Requirement: Prices and dates follow the language
 Prices and dates on the site SHALL be formatted for the page language.
