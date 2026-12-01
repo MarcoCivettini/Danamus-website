@@ -145,6 +145,39 @@ Dominio (zona `danamus.com` su Cloudflare): `danamus.com` aggiunto come Custom d
 
 Le visite si contano con Cloudflare Web Analytics (Analytics & Logs → Web Analytics, sito `danamus.com`, modalità "Enable with JS Snippet installation", quindi senza inserimento automatico). Lo snippet è in `src/layouts/Base.astro` e compare solo quando la build gira con `CF_PAGES_BRANCH=main`, cioè nella produzione di Cloudflare Pages: le anteprime e le build locali non mandano nulla. Il token pubblico è `webAnalyticsToken` in `src/site.config.ts`.
 
+### Feedback dall'app
+
+L'app Danamus chiede ogni tanto "Com'è andata questa sessione?" e manda la risposta, anonima, a `POST https://danamus.com/api/feedback`. La riceve la Pages Function `functions/api/feedback.ts`, che la salva nel database Cloudflare D1 `danamus-feedback` (tabella definita in `db/feedback.sql`). Non vengono salvati IP, user agent o identificativi.
+
+Impostazione (una sola volta):
+
+1. Cloudflare → Storage & databases → D1 → Create database: nome `danamus-feedback`, location Western Europe.
+2. Nel database appena creato apri **Console**, incolla il contenuto di `db/feedback.sql` ed esegui. In **Explore data** compare la tabella `feedback`, vuota.
+3. Workers & Pages → progetto del sito → Settings → Bindings → Add → D1 database: nome variabile `FEEDBACK_DB`, database `danamus-feedback`, solo per **Production**. Le anteprime restano senza database e rispondono 503.
+4. Zona `danamus.com` → Security → WAF → Rate limiting rules → Create rule: URI Path equals `/api/feedback`, 5 richieste ogni 10 secondi per IP, azione Block per 10 secondi.
+5. Fai un nuovo deploy (merge su `main` o "Retry deployment") perché il binding entri in funzione.
+
+Prova dopo il deploy (deve rispondere `204` e comparire una riga in Explore data, che poi puoi cancellare):
+
+```sh
+curl -i -X POST https://danamus.com/api/feedback \
+  -H 'Content-Type: application/json' \
+  -d '{"rating":"good","trigger":"editing","version":"test","os":"macos"}'
+```
+
+Per leggere i feedback: D1 → `danamus-feedback` → **Explore data** (tabella `feedback`, esportabile in CSV), oppure la **Console** con queste query:
+
+```sql
+-- Gli ultimi 50
+SELECT created_at, rating, text, trigger, version, os FROM feedback ORDER BY id DESC LIMIT 50;
+-- Solo i "Male" con un commento
+SELECT created_at, text, trigger, version, os FROM feedback WHERE rating = 'bad' AND text IS NOT NULL ORDER BY id DESC;
+-- Quanti per risposta, settimana per settimana
+SELECT strftime('%Y-%W', created_at) AS settimana, rating, COUNT(*) AS n FROM feedback GROUP BY settimana, rating ORDER BY settimana DESC;
+-- Una volta l'anno: cancella quelli più vecchi di 24 mesi (come da informativa)
+DELETE FROM feedback WHERE created_at < datetime('now', '-24 months');
+```
+
 ### Redirect
 
 I redirect HTTP si dichiarano in `public/_redirects` (una regola per riga: `<da> <a> [301|302]`), copiato nella build e applicato da Cloudflare al deploy successivo. Servirà per i link di download dell'app (per esempio `/download/mac`).
