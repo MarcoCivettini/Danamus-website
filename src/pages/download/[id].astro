@@ -5,7 +5,7 @@ import Footer from "../../components/Footer.astro";
 import { site, withBase } from "../../site.config";
 
 // beta-downloads: one page per installer. Opening it starts the download
-// through the stable /download/<id> redirect, and the page view is what Cloudflare
+// through the stable /download/<id>/file redirect, and the page view is what Cloudflare
 // Web Analytics counts as a download. While the installers are unsigned it
 // shows the first-launch steps for that system.
 export function getStaticPaths() {

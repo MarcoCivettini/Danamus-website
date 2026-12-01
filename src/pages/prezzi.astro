@@ -50,7 +50,7 @@ import { site, formatPrice, withBase } from "../site.config";
             </ul>
             <div class="mt-8">
               {plan.status === "available" ? (
-                <a href={withBase("/#scarica")} class="btn-primary">Scarica Danamus</a>
+                <a href={withBase("/#download")} class="btn-primary">Scarica Danamus</a>
               ) : (
                 <span class="btn-soon" aria-label={`${plan.name}: ${site.comingSoonLabel}`}>{site.comingSoonLabel}</span>
               )}

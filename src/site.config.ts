@@ -22,7 +22,7 @@ export interface DesktopDownload {
   label: string | null;
   /** Download page that starts the download and is counted by Web Analytics (beta-downloads). */
   href: string;
-  /** Stable path on the site, redirected to the latest installer (public/_redirects). */
+  /** Stable path of the installer on the site, redirected to the latest one on R2 (public/_redirects). */
   file: string;
 }
 
@@ -67,8 +67,8 @@ export const site = {
     beta: true,
     signed: false,
     desktop: [
-      { id: "macos-arm64", name: "macOS (Apple silicon)", label: "Scarica per Mac", href: "/scarica/macos-arm64/", file: "/download/macos-arm64" },
-      { id: "windows-x64", name: "Windows", label: "Scarica per Windows", href: "/scarica/windows-x64/", file: "/download/windows-x64" },
+      { id: "macos-arm64", name: "macOS (Apple silicon)", label: "Scarica per Mac", href: "/download/macos-arm64/", file: "/download/macos-arm64/file" },
+      { id: "windows-x64", name: "Windows", label: "Scarica per Windows", href: "/download/windows-x64/", file: "/download/windows-x64/file" },
     ] satisfies DesktopDownload[],
   },
   /** Plans shown on /prezzi. `status: "soon"` shows "In arrivo" and no purchase action. */

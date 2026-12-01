@@ -8,13 +8,13 @@ Download buttons (`Cta.astro`) link to `/download/<id>`, a 302 in `public/_redir
 
 **Goals:** downloads per platform per day in the Web Analytics dashboard, with no new provider.
 
-**Non-Goals:** counting direct hits on `/download/<id>` (shared links, the app updater), exact counts for visitors with ad blockers, server-side counting (Workers Analytics Engine: more precise but not visible in the dashboard; owner chose the dashboard).
+**Non-Goals:** counting direct hits on `/download/<id>/file`, exact counts for visitors with ad blockers, server-side counting (Workers Analytics Engine: more precise but not visible in the dashboard; owner chose the dashboard).
 
 ## Decisions
 
-- **One static page per platform.** `src/pages/scarica/[id].astro` with `getStaticPaths` over `site.downloads.desktop`, on the `TextPage`-like layout with the site nav. It holds the "Il download è partito" heading, the system's steps (moved from the dialog, shown while `signed` is false) and a manual link "Se il download non parte, scaricalo da qui".
-- **Starting the download.** An inline script sets `location.href` to `/download/<id>` after the page has rendered; a `<meta http-equiv="refresh" content="1;url=/download/<id>">` covers no-JS. A download navigation does not unload the page, so the beacon reports the view. Alternative: keep the dialog and fake a page view with `history.pushState`, rejected as fragile.
-- **Path naming.** `/scarica/<id>/` (Italian, distinct from the redirect path) so the two never collide in Pages routing.
+- **One static page per platform.** `src/pages/download/[id].astro` with `getStaticPaths` over `site.downloads.desktop`, on the `TextPage`-like layout with the site nav. It holds the "Il download è partito" heading, the system's steps (moved from the dialog, shown while `signed` is false) and a manual link "Se il download non parte, scaricalo da qui".
+- **Starting the download.** An inline script sets `location.href` to `/download/<id>/file` after the page has rendered; a `<meta http-equiv="refresh" content="1;url=/download/<id>/file">` covers no-JS. A download navigation does not unload the page, so the beacon reports the view. Alternative: keep the dialog and fake a page view with `history.pushState`, rejected as fragile.
+- **Path naming.** `/download/<id>/` (Italian, distinct from the redirect path) so the two never collide in Pages routing.
 - **Dialog removal.** `DownloadDialog.astro` and its use in `index.astro` go; the FAQ keeps the first-launch answer.
 - **noindex.** `Base.astro` gains an optional `noindex` prop rendering `<meta name="robots" content="noindex">`.
 

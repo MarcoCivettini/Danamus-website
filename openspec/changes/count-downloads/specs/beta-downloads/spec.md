@@ -1,15 +1,15 @@
 ## MODIFIED Requirements
 
 ### Requirement: Download links are stable across releases
-Download buttons SHALL link to a download page per platform on the site, `/scarica/macos-arm64/` and `/scarica/windows-x64/`. The page SHALL start the download through `/download/macos-arm64` or `/download/windows-x64`, which SHALL redirect (HTTP 302) to the latest installers on `downloads.danamus.com`. Publishing a new app version SHALL NOT require a change to the site.
+Download buttons SHALL link to a download page per platform on the site, `/download/macos-arm64/` and `/download/windows-x64/`. The page SHALL start the download through `/download/macos-arm64/file` or `/download/windows-x64/file`, which SHALL redirect (HTTP 302) to the latest installers on `downloads.danamus.com`. Publishing a new app version SHALL NOT require a change to the site.
 
 #### Scenario: Redirect
-- **WHEN** a visitor requests `https://danamus.com/download/windows-x64`
+- **WHEN** a visitor requests `https://danamus.com/download/windows-x64/file`
 - **THEN** the response is a 302 to `https://downloads.danamus.com/desktop/latest/Danamus-windows-x64-setup.exe`
 
 #### Scenario: Download from the button
 - **WHEN** a visitor on Windows clicks "Scarica per Windows"
-- **THEN** the page `/scarica/windows-x64/` opens and the Windows installer starts downloading
+- **THEN** the page `/download/windows-x64/` opens and the Windows installer starts downloading
 
 #### Scenario: No JavaScript
 - **WHEN** the download page loads with JavaScript disabled
@@ -33,7 +33,7 @@ Each download page view SHALL be recorded by the site's visit statistics (site-a
 
 #### Scenario: Count a download
 - **WHEN** a visitor downloads the Mac installer from the production site
-- **THEN** a page view of `/scarica/macos-arm64/` appears in Cloudflare Web Analytics
+- **THEN** a page view of `/download/macos-arm64/` appears in Cloudflare Web Analytics
 
 #### Scenario: Search engines
 - **WHEN** a crawler fetches a download page
