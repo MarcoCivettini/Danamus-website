@@ -2,9 +2,9 @@
 
 ## 1. Cloudflare setup (owner, guided step by step)
 
-- [ ] 1.1 (User) In Cloudflare → Storage & databases → D1 create `danamus-feedback` (location: Western Europe) and run `db/feedback.sql` in its Console. Verify: Explore data shows the empty `feedback` table.
-- [ ] 1.2 (User) In Workers & Pages → the site's project → Settings → Bindings add a D1 binding `FEEDBACK_DB` → `danamus-feedback`, for Production only. Verify: the binding is listed under Production.
-- [ ] 1.3 (User) In the `danamus.com` zone → Security → WAF → Rate limiting rules add the rule for `/api/feedback` (5 per 10 s per IP, block 10 s). Verify: the rule is listed as active.
+- [x] 1.1 (User) In Cloudflare → Storage & databases → D1 create `danamus-feedback` (location: Western Europe) and run `db/feedback.sql` in its Console. Verify: Explore data shows the empty `feedback` table.
+- [x] 1.2 (User) In Workers & Pages → the site's project → Settings → Bindings add a D1 binding `FEEDBACK_DB` → `danamus-feedback`, for Production only. Verify: the binding is listed under Production.
+- [x] 1.3 (User) In the `danamus.com` zone → Security → WAF → Rate limiting rules add the rule for `/api/feedback` (5 per 10 s per IP, block 10 s). Verify: the rule is listed as active.
 
 ## 2. Endpoint
 
