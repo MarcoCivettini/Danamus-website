@@ -14,11 +14,15 @@ The landing page SHALL show, in this order: navigation bar, hero, problem sectio
 - **THEN** the sections appear in the order navigation, hero, problem, come funziona, audience, privacy, phone and computer, pricing teaser, final call to action, footer
 
 ### Requirement: The page is written in Italian
-All visible text, the page title and the meta description SHALL be in Italian, and the document SHALL declare `lang="it"`.
+All visible text, the page title and the meta description SHALL be in the page's language (defined in the `site-localization` capability), and the document SHALL declare that language. The Italian version, at the current URLs, SHALL declare `lang="it"`. Texts quoted in this specification are the Italian version.
 
 #### Scenario: Language declared
 - **WHEN** the page is loaded
 - **THEN** the `html` element has `lang="it"` and the title and description are in Italian
+
+#### Scenario: Language declared in another language
+- **WHEN** the English page `/en/` is loaded
+- **THEN** the `html` element has `lang="en-US"` and the title and description are in English
 
 ### Requirement: The hero states what Danamus does
 The hero SHALL show a headline saying that Danamus lets the visitor rewatch only the play of a table-tennis match, a subhead naming the use case (a phone on a tripod records the match and Danamus removes the pauses automatically), a short line saying it works on phone and computer, the primary call to action, and the interactive editor demo inside a phone frame (see capability `hero-editor-demo`).
@@ -146,7 +150,7 @@ The landing page SHALL state the price only as "Gratis" and SHALL NOT mention su
 - **THEN** no match is found
 
 ### Requirement: Navigation and footer link the site's pages
-The navigation bar SHALL link to the landing page's sections and to the pricing page, and the footer SHALL link to the pricing page, the privacy notice and the terms of service. Links to landing-page sections SHALL work from every page.
+The navigation bar SHALL link to the landing page's sections and to the pricing page, and the footer SHALL link to the pricing page, the privacy notice and the terms of service, and show the language switcher (defined in the `site-localization` capability). Links to landing-page sections SHALL work from every page, and every link SHALL stay in the current page's language.
 
 #### Scenario: Section link from a sub-page
 - **WHEN** a visitor on the pricing page activates "Come funziona" in the navigation
@@ -154,7 +158,11 @@ The navigation bar SHALL link to the landing page's sections and to the pricing 
 
 #### Scenario: Footer legal links
 - **WHEN** a visitor looks at the footer on any page
-- **THEN** it shows links to Prezzi, Privacy and Termini
+- **THEN** it shows links to Prezzi, Privacy and Termini, and the language switcher
+
+#### Scenario: Links keep the language
+- **WHEN** a visitor on `/es/` activates the pricing link
+- **THEN** `/es/prezzi/` opens
 
 ### Requirement: The problem section shows the dead time as a timeline
 The problem section SHALL show a timeline drawn by the site from the rallies of a real analysed match, with a caption naming the match, as rallies separated by pauses, and SHALL show it reduced to the rallies only. With motion allowed, when the timeline comes into view it SHALL play once a short sequence: a playhead runs along the bar, the pauses fade and close up, the original length stays visible as an outline labelled with the removed time, and a counter goes from the video length to the play length. A control SHALL replay the sequence. The page SHALL NOT be locked or pinned. The timeline SHALL have a text alternative stating the numbers.
