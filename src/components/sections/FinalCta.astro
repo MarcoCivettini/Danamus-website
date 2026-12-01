@@ -1,16 +1,18 @@
 ---
 import Cta from "../Cta.astro";
 import { site, withBase } from "../../site.config";
+import { localeOf, messages } from "../../i18n";
+const m = messages(localeOf(Astro.url));
 ---
 <section id="download" class="mt-[var(--section-gap)]" aria-labelledby="cta-title">
   <div class="container-site flex flex-col items-center text-center">
     <img src={withBase("brand/danamus-symbol-reversed.svg")} alt="" width="88" height="88" class="h-[88px] w-[88px]" data-reveal />
     <h2 id="cta-title" class="text-section-sm mt-8 max-w-[18ch] text-balance" data-split>
-      La prossima partita, rivedila senza pause.
+      {m.finalCta.title}
     </h2>
     <p class="text-lead text-soft mt-6 max-w-[36ch]" data-reveal style="--reveal-index:2">
-      {site.downloads.beta && <><span class="badge-beta align-middle">Beta</span>{" "}</>}
-      Danamus per Mac e Windows, gratis. iPhone in arrivo.
+      {site.downloads.beta && <><span class="badge-beta align-middle">{m.common.beta}</span>{" "}</>}
+      {m.finalCta.lead}
     </p>
     <div class="mt-10" data-reveal style="--reveal-index:3"><Cta /></div>
   </div>

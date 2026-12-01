@@ -1,24 +1,20 @@
 ---
 import Icon, { type IconName } from "../Icon.astro";
-import { site } from "../../site.config";
+import { localeOf, messages } from "../../i18n";
 
-const steps: { title: string; text: string; note?: string; icon: IconName }[] = [
-  { title: "Scegli il video", text: "Apri la registrazione dal telefono o dal computer. Il file resta dove si trova.", icon: "video" },
-  { title: "Segna il tavolo", text: "Trascini gli angoli attorno al tavolo, così l'analisi guarda solo lì e ignora il resto della stanza.", icon: "table" },
-  { title: "Danamus trova gli scambi", text: "Il modello segue la pallina fotogramma per fotogramma e separa il gioco dalle pause. Intanto puoi lavorare su altri progetti.", note: "L'analisi avviene sul tuo dispositivo: la velocità dipende dalla sua potenza.", icon: "analysis" },
-  { title: "Rifinisci a mano", text: "Ogni scambio è un segmento sulla timeline. Lo allunghi se è stato tagliato presto, lo scarti se è una pausa. L'editor è pensato per le partite di ping pong.", icon: "segments" },
-  { title: "Esporta", text: "Salvi un video con solo gli scambi, nel Rullino o sul disco, pronto da rivedere o da mandare agli amici.", icon: "download" },
-];
+const m = messages(localeOf(Astro.url));
+const icons: IconName[] = ["video", "table", "analysis", "segments", "download"];
+const steps: { title: string; text: string; note?: string; icon: IconName }[] = m.how.steps.map((s, i) => ({ ...s, icon: icons[i] }));
 ---
 <section id="come-funziona" class="mt-[var(--section-gap)]" aria-labelledby="how-title">
   <div class="container-site">
     <header class="text-center">
-      <p class="eyebrow" data-reveal>Come funziona</p>
+      <p class="eyebrow" data-reveal>{m.how.eyebrow}</p>
       <h2 id="how-title" class="text-section-sm mx-auto mt-4 max-w-[18ch] text-balance" data-split>
-        Dal video intero al solo gioco.
+        {m.how.title}
       </h2>
       <p class="text-lead text-soft mx-auto mt-6 max-w-[40ch]" data-reveal style="--reveal-index:2">
-        Danamus fa quasi tutto da solo. Se vuoi un risultato perfetto, ritocchi i dettagli nell'editor.
+        {m.how.lead}
       </p>
     </header>
 
@@ -36,7 +32,7 @@ const steps: { title: string; text: string; note?: string; icon: IconName }[] = 
               <p class="text-caption text-muted mt-3">
                 {s.note}
                 {/* landing-page: indicative times in a native popover. */}
-                <button type="button" class="times-btn" popovertarget="analysis-times" aria-label="Tempi di analisi indicativi">
+                <button type="button" class="times-btn" popovertarget="analysis-times" aria-label={m.how.timesButton}>
                   <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 7.2v3.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="8" cy="5" r="0.9" fill="currentColor"/></svg>
                 </button>
               </p>
@@ -47,16 +43,16 @@ const steps: { title: string; text: string; note?: string; icon: IconName }[] = 
     </ol>
   </div>
   <div id="analysis-times" popover class="times-pop" role="dialog" aria-labelledby="analysis-times-title">
-    <p id="analysis-times-title" class="font-semibold">Quanto dura l'analisi</p>
+    <p id="analysis-times-title" class="font-semibold">{m.how.timesTitle}</p>
     <dl class="mt-3 grid gap-2.5">
-      {site.analysisTimes.map((t) => (
+      {m.analysisTimes.map((t) => (
         <div>
           <dt class="text-fg font-medium">{t.device}</dt>
           <dd class="text-soft">{t.time}</dd>
         </div>
       ))}
     </dl>
-    <p class="mt-3 text-muted">Tempi indicativi: dipendono anche dalla durata e dalla risoluzione del video.</p>
+    <p class="mt-3 text-muted">{m.how.timesNote}</p>
   </div>
 </section>
 

@@ -1,6 +1,7 @@
 ---
 import { Picture } from "astro:assets";
 import { getStill, type MediaId } from "../data/media";
+import { localeOf } from "../i18n";
 
 interface Props {
   id: MediaId;
@@ -11,7 +12,7 @@ interface Props {
   class?: string;
 }
 const { id, displayWidth, sizes, eager = false, class: className } = Astro.props;
-const m = getStill(id);
+const m = getStill(id, localeOf(Astro.url));
 const widths = [Math.round(displayWidth / 2), displayWidth, displayWidth * 2].filter((w) => w <= m.width);
 ---
 <Picture

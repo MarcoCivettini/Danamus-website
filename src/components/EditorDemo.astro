@@ -13,8 +13,12 @@ import { getImage } from "astro:assets";
 import demo from "../data/demo-project.json";
 import { getClip } from "../data/media";
 import { withBase } from "../site.config";
+import { fill, localeOf, messages } from "../i18n";
 
-const clip = getClip("demo-match");
+const locale = localeOf(Astro.url);
+const m = messages(locale).editorDemo;
+const clip = getClip("demo-match", locale);
+const i18n = { segment: m.segment, segmentInText: m.segmentInText, pauseInText: m.pauseInText, pause: m.pause, play: m.play, position: m.position };
 const poster = await getImage({ src: clip.posterStill.image, width: 640, format: "webp", quality: 72 });
 const length = demo.excerpt.end - demo.excerpt.start;
 const segments = demo.excerptIntervals;
@@ -31,9 +35,10 @@ const ticks = Array.from({ length: Math.floor(length / 10) + 1 }, (_, i) => i * 
   data-length={length}
   data-segments={JSON.stringify(segments)}
   data-src={withBase(`media/${clip.file}`)}
+  data-i18n={JSON.stringify(i18n)}
   style={`--t: ${startT}; --len: ${length}; --px: ${PX}em`}
   role="group"
-  aria-label="Demo dell'editor di Danamus: una partita vera con gli scambi trovati evidenziati in verde. Puoi mettere in pausa e scorrere la timeline."
+  aria-label={m.label}
 >
   <div class="ed__status" aria-hidden="true">
     <span>9:41</span>
@@ -44,7 +49,7 @@ const ticks = Array.from({ length: Math.floor(length / 10) + 1 }, (_, i) => i * 
     <svg viewBox="0 0 24 24" class="ed__icon"><path d="M3 7h16M3 12h12M3 17h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
     <div class="ed__title">
       <p class="ed__name">{demo.project}</p>
-      <p class="ed__sub">Oggi · Pronto</p>
+      <p class="ed__sub">{m.status}</p>
     </div>
     <svg viewBox="0 0 24 24" class="ed__icon" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
   </div>
@@ -54,7 +59,7 @@ const ticks = Array.from({ length: Math.floor(length / 10) + 1 }, (_, i) => i * 
       <img src={poster.src} width="640" height="360" alt={clip.posterStill.alt} fetchpriority="high" decoding="async" data-ed-poster />
       <video muted loop playsinline preload="none" width="640" height="360" aria-hidden="true" data-ed-video></video>
       <div class="ed__controls">
-        <button type="button" class="ed__play" aria-label="Riproduci" aria-pressed="false" data-ed-play>
+        <button type="button" class="ed__play" aria-label={m.play} aria-pressed="false" data-ed-play>
           <svg viewBox="0 0 24 24" class="ed__play-on" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
           <svg viewBox="0 0 24 24" class="ed__play-off" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>
         </button>
@@ -75,25 +80,25 @@ const ticks = Array.from({ length: Math.floor(length / 10) + 1 }, (_, i) => i * 
       <button type="button" tabindex="-1" aria-disabled="true" class="ed__tool"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
       <button type="button" tabindex="-1" aria-disabled="true" class="ed__tool"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 5v14M5 12h14"/></svg></button>
       <span class="ed__export">
-        <button type="button" tabindex="-1" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Esporta</button>
+        <button type="button" tabindex="-1" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>{m.export}</button>
         <button type="button" tabindex="-1" aria-disabled="true" class="ed__export-more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m6 9 6 6 6-6"/></svg></button>
       </span>
     </div>
 
     <div class="ed__info" aria-hidden="true">
       <span class="tabular" data-ed-precise>{precise(startT)}</span>
-      <span data-ed-segment>Segmento 1 di {segments.length}</span>
+      <span data-ed-segment>{fill(m.segment, { i: 1, n: segments.length })}</span>
     </div>
 
     <div
       class="ed__timeline"
       role="slider"
       tabindex="0"
-      aria-label="Timeline della partita"
+      aria-label={m.timeline}
       aria-valuemin="0"
       aria-valuemax={Math.round(length)}
       aria-valuenow={Math.round(startT)}
-      aria-valuetext={`${mmss(startT)} di ${mmss(length)}, segmento 1 di ${segments.length}`}
+      aria-valuetext={fill(m.position, { time: mmss(startT), length: mmss(length), where: fill(m.segmentInText, { i: 1, n: segments.length }) })}
       data-ed-timeline
       data-lenis-prevent-horizontal
     >
@@ -113,8 +118,8 @@ const ticks = Array.from({ length: Math.floor(length / 10) + 1 }, (_, i) => i * 
     </div>
 
     <div class="ed__actions" inert aria-hidden="true">
-      <button type="button" tabindex="-1" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5v14M20 12H9M13 8l-4 4 4 4"/></svg>Inizia qui</button>
-      <button type="button" tabindex="-1" aria-disabled="true" class="is-dim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 5v14M4 12h11M11 8l4 4-4 4"/></svg>Finisci qui</button>
+      <button type="button" tabindex="-1" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5v14M20 12H9M13 8l-4 4 4 4"/></svg>{m.startHere}</button>
+      <button type="button" tabindex="-1" aria-disabled="true" class="is-dim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 5v14M4 12h11M11 8l4 4-4 4"/></svg>{m.endHere}</button>
       <button type="button" tabindex="-1" aria-disabled="true" class="ed__square"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 21v-6l-3-3M7 15l5-5V4M14 4h6v6M20 4l-8 8"/></svg></button>
       <button type="button" tabindex="-1" aria-disabled="true" class="ed__square"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M10 11v6M14 11v6M5 7l1 13h12l1-13M9 7V4h6v3"/></svg></button>
     </div>

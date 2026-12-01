@@ -1,0 +1,74 @@
+---
+// Translation of legal/terms/it.astro, which prevails (legal-pages).
+import TextPage from "../../layouts/TextPage.astro";
+import { site } from "../../site.config";
+import { localePath, messages } from "../../i18n";
+
+const locale = "zh";
+const t = messages(locale).legal;
+const { controller, address, email, vat } = site.legal;
+---
+<TextPage title={t.termsTitle} description={t.termsDescription} heading={t.termsHeading}>
+  <p>
+    本条款规定了 Danamus 网站和应用的使用条件。使用应用即表示您接受本条款。如果您不接受，请不要使用应用。
+  </p>
+
+  <h2>服务提供者</h2>
+  <p>
+    Danamus 由 {[controller, address].filter(Boolean).join(", ")} 提供。{vat && ` ${vat}.`} 联系方式：<a href={`mailto:${email}`}>{email}</a>
+  </p>
+
+  <h2>Danamus 的功能</h2>
+  <p>
+    Danamus 在您的设备上分析乒乓球比赛的视频，找出其中的回合，让您在编辑器中进行调整，并导出只包含比赛内容的视频。
+  </p>
+
+  <h2>使用许可</h2>
+  <p>
+    我们授予您一项个人的、非独占的、不可转让且可撤销的许可，允许您按照本条款在您的设备上安装和使用 Danamus。应用及其代码、Danamus 商标和标志仍归提供者所有。
+  </p>
+
+  <h2>允许的使用</h2>
+  <p>使用 Danamus 时，您同意不会：</p>
+  <ul>
+    <li>将其用于非法目的或侵犯他人权利；</li>
+    <li>对其进行反编译、修改或规避其保护措施，法律允许的情况除外；</li>
+    <li>未经我们许可转售或分发它。</li>
+  </ul>
+
+  <h2>您的视频</h2>
+  <p>
+    您使用 Danamus 拍摄和处理的视频归您所有：由于分析在您的设备上进行，我们不会取得视频的任何权利，也不会接收视频（参见<a href={localePath(locale, "/privacy/")}>隐私政策</a>）。
+  </p>
+  <p>
+    您需对拍摄和分享的内容负责。特别是在公开视频之前，例如上传到 YouTube 或社交网络时，您必须获得视频中可识别人物的同意，并拥有所展示内容的相关权利。
+  </p>
+
+  <h2>分析结果</h2>
+  <p>
+    分析是自动进行的，可能出错：它可能过早截断一个回合，或留下一段停顿。因此，所有结果都可以在编辑器中手动修正。分析所需的时间取决于您使用的设备。
+  </p>
+
+  <h2>付费方案</h2>
+  <p>
+    Free 方案免费。<a href={localePath(locale, "/prezzi/")}>价格</a>页面中介绍的 Pro 方案尚未推出。推出时，我们会在购买前以专门的条款说明价格、续订、取消方式和撤回权。
+  </p>
+
+  <h2>可用性和责任</h2>
+  <p>
+    我们努力让 Danamus 正常运行，但无法保证它始终没有错误，也无法保证它兼容所有设备和视频格式。建议您保留原始视频。
+  </p>
+  <p>
+    在法律允许的范围内，我们不对因使用应用而产生的间接损失或数据丢失承担责任。这不影响法律赋予您作为消费者的权利，也不影响因故意或重大过失而产生且不可排除的责任。
+  </p>
+
+  <h2>条款变更</h2>
+  <p>
+    我们可能会更新本条款，例如在推出新功能时。如有重大变更，我们会在生效前通知您。最后更新日期显示在页面顶部。
+  </p>
+
+  <h2>适用法律</h2>
+  <p>
+    本条款受意大利法律管辖。如果您是消费者，根据意大利《消费者法典》（Codice del Consumo），争议由您居住地的法院管辖，您居住国法律规定的更有利的保护仍然适用。
+  </p>
+</TextPage>

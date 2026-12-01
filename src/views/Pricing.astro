@@ -1,0 +1,73 @@
+---
+import Base from "../layouts/Base.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+import { site } from "../site.config";
+import { formatPrice, localeOf, localePath, messages } from "../i18n";
+
+const locale = localeOf(Astro.url);
+const m = messages(locale);
+const t = m.pricing;
+---
+<Base
+  title={t.title}
+  description={t.description}
+>
+  <Nav />
+  <main id="main" class="pt-28 sm:pt-36">
+    <div class="container-site">
+      <header class="text-center">
+        <p class="eyebrow" data-reveal>{t.eyebrow}</p>
+        <h1 class="text-section mx-auto mt-4 max-w-[14ch] text-balance" data-split>{t.heading}</h1>
+        <p class="text-lead text-soft mx-auto mt-6 max-w-[40ch] text-pretty" data-reveal style="--reveal-index:2">
+          {t.lead}
+        </p>
+      </header>
+
+      <ul class="mx-auto mt-16 grid max-w-[880px] gap-16 sm:mt-24 sm:grid-cols-2 sm:gap-12" role="list">
+        {site.plans.map((p) => ({ ...p, ...t.plans[p.id] })).map((plan, i) => (
+          <li class="flex flex-col" data-reveal style={`--reveal-index:${i + 2}`} aria-labelledby={`plan-${plan.id}`}>
+            <span class="block h-px w-10 bg-accent" aria-hidden="true"></span>
+            <div class="mt-5 flex flex-wrap items-center gap-3">
+              <h2 id={`plan-${plan.id}`} class="text-step">{plan.name}</h2>
+              {plan.status === "soon" && (
+                <span class="text-caption rounded-full px-3 py-1 font-medium text-soft" style="box-shadow: inset 0 0 0 1px var(--border)">
+                  {m.common.comingSoon}
+                </span>
+              )}
+            </div>
+            {plan.price !== null && (
+              <p class="mt-4">
+                <span class="text-section tabular">{formatPrice(locale, plan.price)}</span>
+              </p>
+            )}
+            {plan.intro && <p class="text-soft mt-6">{plan.intro}</p>}
+            <ul class:list={["grid gap-3", plan.intro ? "mt-3" : "mt-6"]} role="list">
+              {plan.features.map((f) => (
+                <li class="flex gap-3">
+                  <svg class="mt-1 h-4 w-4 flex-none text-accent" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span>{f}</span>
+                </li>
+              ))}
+            </ul>
+            <div class="mt-8">
+              {plan.status === "available" ? (
+                <a href={localePath(locale, "/#download")} class="btn-primary">{t.download}</a>
+              ) : (
+                <span class="btn-soon" aria-label={`${plan.name}: ${m.common.comingSoon}`}>{m.common.comingSoon}</span>
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <div class="text-caption text-muted mx-auto mt-16 grid max-w-[880px] gap-2 sm:mt-20">
+        <p>{t.onDevice}</p>
+        <p>{t.vat}</p>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</Base>

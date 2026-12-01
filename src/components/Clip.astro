@@ -2,6 +2,7 @@
 import { getImage } from "astro:assets";
 import { getClip, type MediaId } from "../data/media";
 import { withBase } from "../site.config";
+import { localeOf, messages } from "../i18n";
 
 interface Props {
   id: MediaId;
@@ -12,7 +13,8 @@ interface Props {
   class?: string;
 }
 const { id, displayWidth, eager = false, class: className } = Astro.props;
-const clip = getClip(id);
+const locale = localeOf(Astro.url);
+const clip = getClip(id, locale);
 const poster = await getImage({ src: clip.posterStill.image, width: Math.min(displayWidth * 2, clip.posterStill.width), format: "webp", quality: 72 });
 ---
 {eager && <link rel="preload" as="image" href={poster.src} fetchpriority="high" />}
@@ -28,7 +30,7 @@ const poster = await getImage({ src: clip.posterStill.image, width: Math.min(dis
     data-src={withBase(`media/${clip.file}`)}
     aria-label={clip.alt}
   ></video>
-  <button type="button" class="clip__play" data-clip-play hidden aria-label="Riproduci il video">
+  <button type="button" class="clip__play" data-clip-play hidden aria-label={messages(locale).clip.play}>
     <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg>
   </button>
 </div>

@@ -11,6 +11,9 @@ const MOTION = window.matchMedia("(prefers-reduced-motion: no-preference)");
 function setup(root: HTMLElement) {
   const length = Number(root.dataset.length);
   const segments: Segment[] = JSON.parse(root.dataset.segments!);
+  // Texts in the page language (site-localization), with {placeholders}.
+  const text: Record<"segment" | "segmentInText" | "pauseInText" | "pause" | "play" | "position", string> = JSON.parse(root.dataset.i18n!);
+  const fill = (tpl: string, v: Record<string, string | number>) => tpl.replace(/\{(\w+)\}/g, (_, k: string) => String(v[k] ?? ""));
   const video = root.querySelector<HTMLVideoElement>("[data-ed-video]")!;
   const box = video.parentElement!;
   const play = root.querySelector<HTMLButtonElement>("[data-ed-play]")!;
@@ -34,7 +37,8 @@ function setup(root: HTMLElement) {
   const fine = (s: number) => `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, "0")}`;
   const pxPerSecond = () => parseFloat(getComputedStyle(root).fontSize) * 0.8;
   const segmentAt = (s: number) => segments.findIndex((g) => s >= g.start && s < g.end);
-  const label = (i: number) => (i >= 0 ? `Segmento ${i + 1} di ${segments.length}` : "Pausa");
+  const label = (i: number) => (i >= 0 ? fill(text.segment, { i: i + 1, n: segments.length }) : text.pause);
+  const spoken = (i: number) => (i >= 0 ? fill(text.segmentInText, { i: i + 1, n: segments.length }) : text.pauseInText);
 
   function render(announce = false) {
     root.style.setProperty("--t", t.toFixed(3));
@@ -49,7 +53,7 @@ function setup(root: HTMLElement) {
     }
     if (announce || video.paused) {
       timeline.setAttribute("aria-valuenow", String(Math.round(t)));
-      timeline.setAttribute("aria-valuetext", `${mmss(t)} di ${mmss(length)}, ${label(i).toLowerCase()}`);
+      timeline.setAttribute("aria-valuetext", fill(text.position, { time: mmss(t), length: mmss(length), where: spoken(i) }));
     }
   }
 
@@ -75,7 +79,7 @@ function setup(root: HTMLElement) {
 
   function setPlaying(on: boolean) {
     play.setAttribute("aria-pressed", String(on));
-    play.setAttribute("aria-label", on ? "Pausa" : "Riproduci");
+    play.setAttribute("aria-label", on ? text.pause : text.play);
     cancelAnimationFrame(raf);
     if (on) raf = requestAnimationFrame(tick);
     else render(true);

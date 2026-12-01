@@ -2,34 +2,37 @@
 import DeviceFrame from "../DeviceFrame.astro";
 import EditorDemo from "../EditorDemo.astro";
 import Cta from "../Cta.astro";
+import { localeOf, messages } from "../../i18n";
 
 // The hero intro runs in CSS, so no JS is on the critical path. The headline is
 // split into words at build time (a static port of React Bits "Split Text");
-// "il gioco." stays on one line.
-const headline = "Rivedi solo il gioco.";
-const words = headline.split(" ");
-const nowrapFrom = 2;
+// the last words ("il gioco.") stay on one line.
+const m = messages(localeOf(Astro.url));
+const words = m.hero.headline;
+const space = m.common.space;
+const headline = words.join(space);
+const nowrapFrom = m.hero.nowrapFrom;
 ---
 <section id="top" class="relative pt-28 sm:pt-36" aria-labelledby="hero-title">
   <div class="container-site text-center">
     <h1 id="hero-title" class="text-hero mx-auto max-w-[14ch] text-balance" aria-label={headline}>
       <span aria-hidden="true">
         {words.slice(0, nowrapFrom).map((word, i) => (
-          <><span class="intro-mask"><span class="intro-word" style={`--w:${i}`}>{word}</span></span>{" "}</>
+          <><span class="intro-mask"><span class="intro-word" style={`--w:${i}`}>{word}</span></span>{space}</>
         ))}
         <span class="whitespace-nowrap">
           {words.slice(nowrapFrom).map((word, i) => (
-            <>{i > 0 && " "}<span class="intro-mask"><span class="intro-word" style={`--w:${nowrapFrom + i}`}>{word}</span></span></>
+            <>{i > 0 && space}<span class="intro-mask"><span class="intro-word" style={`--w:${nowrapFrom + i}`}>{word}</span></span></>
           ))}
         </span>
       </span>
     </h1>
     <p class="text-lead text-soft mx-auto mt-6 max-w-[38ch] text-pretty" data-intro style="--intro-index:5">
-      Metti il telefono sul cavalletto e registra la partita. Danamus trova gli scambi e taglia le pause, così rivedi solo i punti giocati.
+      {m.hero.lead}
     </p>
     <div class="mt-9 flex flex-col items-center gap-4" data-intro style="--intro-index:6">
       <Cta />
-      <p class="text-caption text-muted">Beta gratuita per Mac e Windows. iPhone in arrivo.</p>
+      <p class="text-caption text-muted">{m.hero.note}</p>
     </div>
   </div>
   <div class="container-site mt-14 sm:mt-20">

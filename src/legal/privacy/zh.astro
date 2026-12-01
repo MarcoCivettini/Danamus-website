@@ -1,0 +1,138 @@
+---
+// Translation of legal/privacy/it.astro, which prevails (legal-pages). Sources are listed there.
+import TextPage from "../../layouts/TextPage.astro";
+import { site } from "../../site.config";
+import { localePath, messages } from "../../i18n";
+
+const locale = "zh";
+const t = messages(locale).legal;
+const { controller, address, email, vat } = site.legal;
+const cloudflarePrivacy = "https://www.cloudflare.com/privacypolicy/";
+const cloudflareGdpr = "https://www.cloudflare.com/trust-hub/gdpr/";
+const cloudflareAnalytics = "https://developers.cloudflare.com/web-analytics/about/";
+const aptabasePrivacy = "https://aptabase.com/legal/privacy";
+---
+<TextPage title={t.privacyTitle} description={t.privacyDescription} heading={t.privacyHeading}>
+  <p>
+    本政策说明您访问本网站和使用 Danamus 应用时我们处理哪些个人数据，以及您享有哪些权利。本政策依据《通用数据保护条例》（欧盟）2016/679（GDPR）第 13 条和第 14 条提供。
+  </p>
+  <p>
+    简而言之：本网站不使用 Cookie，仅以汇总、匿名的形式统计访问量。应用只在您的设备上处理您的视频，仅在您允许时发送匿名使用统计，以及您选择留下的反馈。视频及其内容永远不会被发送。
+  </p>
+
+  <h2>数据控制者</h2>
+  <p>
+    {[controller, address].filter(Boolean).join(", ")}.{vat && ` ${vat}.`}<br />
+    有关隐私的任何问题，请发送邮件至 <a href={`mailto:${email}`}>{email}</a>。
+  </p>
+
+  <h2>网站</h2>
+  <h3>Cookie 和跟踪工具</h3>
+  <p>
+    本网站不设置 Cookie，不使用像素、跟踪工具或第三方内容。字体、图片和视频均从网站自身的域名提供。唯一的外部脚本是下文所述的访问统计脚本。因此我们不会征求任何同意。
+  </p>
+  <h3>网站语言</h3>
+  <p>
+    如果您在页面底部的菜单中选择了语言，网站会将其保存在浏览器的本地存储（localStorage）中，以便下次访问时以该语言显示页面。保存的只有语言代码（例如“de”）：它不是 Cookie，不会发送给任何人（包括我们），也不会用于识别您的身份。您可以随时在浏览器中清除网站数据来删除它。由于它仅用于以您要求的语言提供网站，因此无需征得同意。
+  </p>
+  <h3>访问统计</h3>
+  <p>
+    为了解网站有多少人访问以及阅读了哪些页面，我们使用 Cloudflare, Inc.（美国）的服务 <a href={cloudflareAnalytics} rel="noopener">Cloudflare Web Analytics</a>，该公司作为数据处理者代表我们处理数据。它不使用 Cookie，不在浏览器中保存任何内容，不识别您的身份，也不会在其他网站上跟踪您。我们只能看到汇总数据：每天的访问量和页面浏览量、国家/地区、浏览器类型。
+  </p>
+  <ul>
+    <li><strong>目的：</strong>了解网站的使用情况并加以改进。</li>
+    <li><strong>法律依据：</strong>以汇总形式了解网站使用情况的正当利益（GDPR 第 6 条第 1 款 (f) 项）。</li>
+    <li><strong>向欧盟以外地区传输：</strong>与托管相同，Cloudflare 参与了欧盟-美国数据隐私框架（EU-U.S. Data Privacy Framework），在其他情况下则使用标准合同条款。</li>
+  </ul>
+  <h3>托管和服务器日志</h3>
+  <p>
+    本网站托管于 Cloudflare Pages，这是 Cloudflare, Inc.（美国）的服务，该公司作为数据处理者代表我们处理相关数据。当您访问页面时，Cloudflare 会记录您的 IP 地址和请求的技术数据（日期和时间、请求的页面、浏览器），<a href={cloudflareGdpr} rel="noopener">用于传送页面并保护网站</a>。
+  </p>
+  <ul>
+    <li><strong>目的：</strong>传送网站页面，并防止滥用和攻击。</li>
+    <li><strong>法律依据：</strong>安全提供网站的正当利益（GDPR 第 6 条第 1 款 (f) 项）。</li>
+    <li><strong>保存期限：</strong>由 Cloudflare 根据其<a href={cloudflarePrivacy} rel="noopener">隐私政策</a>确定的有限期限，该政策未注明这些日志的具体保存期限。我们不查阅这些日志。</li>
+    <li><strong>向欧盟以外地区传输：</strong>数据可能在 Cloudflare 位于美国的数据中心处理。Cloudflare 表示其参与了欧盟-美国数据隐私框架，在其他情况下则使用欧盟委员会批准的标准合同条款。</li>
+  </ul>
+
+  <h2>Danamus 应用</h2>
+  <h3>视频和分析</h3>
+  <p>
+    您在 Danamus 中打开的视频、标记的比赛区域、分析结果和项目都保留在您的设备上。分析在设备上进行，视频不会发送给我们或任何第三方。如果您导出视频并分享（例如分享到社交网络或聊天中），相关处理由您选择的服务按照其自身条款进行。
+  </p>
+  <h3>使用统计（可选）</h3>
+  <p>
+    首次启动时，应用会询问您是否愿意发送匿名使用统计。如果您拒绝或不回答，则不会发送任何内容。您可以随时在点击 Danamus 标志打开的菜单中，通过“匿名使用统计”选项改变主意。应用无需账户。
+  </p>
+  <ul>
+    <li><strong>我们发送的内容：</strong>应用的首次启动和每次启动、打开的界面及在每个界面停留的时间、每次分析的开始和结束（使用的引擎、视频时长、耗时）、分析失败时的错误类型和信息（已去除文件路径和名称）、导出（回合数量和导出视频的时长）、应用版本、操作系统和语言。</li>
+    <li><strong>我们绝不发送的内容：</strong>视频、图片、文件名、项目、分析结果、您输入的文字、设备标识符。应用不使用 Cookie。</li>
+    <li><strong>由谁处理：</strong>Aptabase，Technov Solutions SRL（罗马尼亚）的服务，作为我们的数据处理者，在欧盟境内的服务器上处理。您的 IP 地址仅在发送时使用且不会保存：它用于推算国家/地区和一个每天更换的假名代码，使我们能够统计每日用户数，而不会在第二天之后认出您（<a href={aptabasePrivacy} rel="noopener">Aptabase 隐私政策</a>）。</li>
+    <li><strong>目的：</strong>了解有多少人使用应用以及使用哪些界面，以便改进应用。</li>
+    <li><strong>法律依据：</strong>您的同意（GDPR 第 6 条第 1 款 (a) 项），您可以随时在标志菜单中撤回。</li>
+    <li><strong>保存期限：</strong>最长 5 年，且以无法识别您身份的形式保存。</li>
+  </ul>
+  <h3>应用反馈（可选）</h3>
+  <p>
+    在您编辑视频时或导出之后，应用偶尔会询问您这次使用体验如何。回答是可选的：如果您关闭问题，则不会发送任何内容。
+  </p>
+  <ul>
+    <li><strong>我们发送的内容：</strong>您的回答（好、一般、差）、您填写的评论（如有）、问题出现的时机（首次分析后、导出后或编辑过程中）、应用版本和操作系统。</li>
+    <li><strong>我们绝不发送的内容：</strong>视频、图片、文件名、项目、分析结果、设备标识符。我们不保存 IP 地址，因此反馈不会与您关联。请不要在评论中填写个人数据。</li>
+    <li><strong>由谁处理：</strong>反馈保存在 Cloudflare D1 中，这是 Cloudflare, Inc.（美国）的服务，与网站托管一样，该公司作为数据处理者代表我们处理数据。发送时，Cloudflare 会接收您的 IP 地址以传送请求并防止滥用，与网站日志的说明相同。</li>
+    <li><strong>目的：</strong>了解应用的使用体验并加以改进。</li>
+    <li><strong>法律依据：</strong>您通过发送反馈所表示的同意（GDPR 第 6 条第 1 款 (a) 项）。</li>
+    <li><strong>保存期限：</strong>最长 24 个月。</li>
+    <li><strong>向欧盟以外地区传输：</strong>与托管相同，Cloudflare 参与了欧盟-美国数据隐私框架，在其他情况下则使用标准合同条款。</li>
+  </ul>
+  <h3>下载和更新（Mac 和 Windows）</h3>
+  <p>
+    Mac 和 Windows 版本从 <code>downloads.danamus.com</code> 下载。已安装的应用会在启动时以及之后每 4 小时自动向该地址检查是否有新版本，并在后台下载。只有在您选择“更新”按钮时才会安装。
+  </p>
+  <ul>
+    <li><strong>处理的内容：</strong>每次检查和下载时，Cloudflare 都会接收您的 IP 地址和请求的技术数据（日期和时间、请求的文件、应用版本、操作系统和处理器架构）。不会发送视频、项目、分析结果或设备标识符。</li>
+    <li><strong>由谁处理：</strong>文件存放在 Cloudflare R2 中，这是 Cloudflare, Inc.（美国）的服务，与网站托管一样，该公司作为数据处理者代表我们处理这些数据。</li>
+    <li><strong>目的：</strong>提供应用及其更新，并使已安装的版本保持安全、正常运行。</li>
+    <li><strong>法律依据：</strong>分发软件并使其安全、保持最新的正当利益（GDPR 第 6 条第 1 款 (f) 项）。</li>
+    <li><strong>保存期限和向欧盟以外地区传输：</strong>与上文所述的网站日志相同。我们不查阅这些日志。</li>
+  </ul>
+  <h3>分发商店</h3>
+  <p>
+    如果您从应用商店（例如 Apple App Store）下载 Danamus，商店将作为独立的数据控制者，根据其自身的隐私政策处理下载和购买数据。
+  </p>
+  <h3>未来功能</h3>
+  <p>
+    一些计划中的功能，例如付费的 Pro 方案和自动上传到 YouTube，需要发送部分数据。在提供这些功能之前，我们会更新本政策，说明发送哪些数据、发送给谁以及原因。
+  </p>
+
+  <h2>如果您给我们写信</h2>
+  <p>
+    如果您通过电子邮件联系我们，我们只会使用您的邮箱地址和邮件内容来回复您（GDPR 第 6 条第 1 款 (b) 或 (f) 项），并仅在处理您的请求所需的时间内保存。
+  </p>
+
+  <h2>您的权利</h2>
+  <p>您可以随时发送邮件至 <a href={`mailto:${email}`}>{email}</a>，提出以下请求：</p>
+  <ul>
+    <li>访问与您相关的数据并获取副本（第 15 条）；</li>
+    <li>更正不准确的数据（第 16 条）；</li>
+    <li>删除数据（第 17 条）或限制处理（第 18 条）；</li>
+    <li>以机器可读格式进行数据可携（第 20 条）；</li>
+    <li>反对基于正当利益的处理（第 21 条）。</li>
+  </ul>
+  <p>
+    您可以随时在标志菜单中撤回对应用统计的同意，这不会对应用的使用产生任何影响。已经发送的统计与您没有关联，因此我们无法找到并删除它们。
+  </p>
+  <p>
+    我们会在收到请求后一个月内答复。关于网站日志中的数据，您同样可以联系我们：我们会与代表我们处理数据的 Cloudflare 一起处理您的请求。
+  </p>
+
+  <h2>投诉</h2>
+  <p>
+    如果您认为对您数据的处理违反了 GDPR，您可以向意大利个人数据保护机构（Garante per la protezione dei dati personali，<a href="https://www.garanteprivacy.it" rel="noopener">garanteprivacy.it</a>）或您居住或工作所在国家的监管机构投诉。
+  </p>
+
+  <h2>变更</h2>
+  <p>
+    如果我们处理数据的方式发生变化，我们会更新本政策。最后更新日期显示在页面顶部。另请参阅<a href={localePath(locale, "/termini/")}>使用条款</a>。
+  </p>
+</TextPage>

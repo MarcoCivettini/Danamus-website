@@ -1,30 +1,29 @@
 ---
 import Icon from "../Icon.astro";
+import { localeOf, messages } from "../../i18n";
 
-const flow = [
-  { label: "Video", icon: "video" },
-  { label: "Analisi", icon: "analysis" },
-  { label: "Video tagliato", icon: "scissors" },
-] as const;
+const m = messages(localeOf(Astro.url));
+const flowIcons = ["video", "analysis", "scissors"] as const;
+const flow = flowIcons.map((icon, i) => ({ label: m.privacy.flow[i], icon }));
 ---
 <section id="privacy" class="band mt-[var(--section-gap)]" aria-labelledby="privacy-title">
   <div class="container-site grid items-center gap-14 lg:grid-cols-[minmax(0,6fr)_minmax(0,6fr)] lg:gap-20">
     <div>
-      <p class="eyebrow" data-reveal>Sul tuo dispositivo</p>
+      <p class="eyebrow" data-reveal>{m.privacy.eyebrow}</p>
       <h2 id="privacy-title" class="text-section-sm mt-4 max-w-[14ch] text-balance" data-split>
-        La partita resta tua.
+        {m.privacy.title}
       </h2>
       <p class="text-lead text-soft mt-6 max-w-[40ch]" data-reveal style="--reveal-index:2">
-        L'analisi avviene sul tuo telefono o sul tuo computer, anche nel piano gratuito. Il video non passa dai nostri server ed esce dal dispositivo solo quando decidi di condividerlo.
+        {m.privacy.lead}
       </p>
     </div>
 
     <figure class="pd" data-reveal style="--reveal-index:3">
       <figcaption class="sr-only">
-        Schema: il video, l'analisi e il video tagliato restano sul tuo telefono o computer. Niente viene caricato su un server.
+        {m.privacy.figure}
       </figcaption>
       <div class="pd__device" aria-hidden="true">
-        <p class="pd__label"><Icon name="smartphone" size={16} />Il tuo telefono o computer</p>
+        <p class="pd__label"><Icon name="smartphone" size={16} />{m.privacy.device}</p>
         <ol class="pd__flow" role="list">
           {flow.map((n) => (
             <li class="pd__node">
@@ -37,8 +36,8 @@ const flow = [
       <div class="pd__link" aria-hidden="true"><span class="pd__cut">✕</span></div>
       <div class="pd__server" aria-hidden="true">
         <Icon name="server" size={20} />
-        <span>Server</span>
-        <span class="pd__none">Nessun upload</span>
+        <span>{m.privacy.server}</span>
+        <span class="pd__none">{m.privacy.noUpload}</span>
       </div>
     </figure>
   </div>

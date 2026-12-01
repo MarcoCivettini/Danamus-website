@@ -1,17 +1,16 @@
 ---
 import Icon, { type IconName } from "../Icon.astro";
+import { localeOf, messages } from "../../i18n";
 
-const groups: { title: string; text: string; icon: IconName }[] = [
-  { title: "Creator", text: "Porti il ping pong sui social con video fatti di scambi, senza passare la serata a montare.", icon: "megaphone" },
-  { title: "Chi si allena", text: "Ti registri, rivedi solo i punti e capisci cosa cambiare prima del prossimo allenamento.", icon: "target" },
-  { title: "Chi vuole rivedersi", text: "Ritrovi i punti migliori della partita con gli amici e glieli mandi la sera stessa.", icon: "share" },
-];
+const m = messages(localeOf(Astro.url));
+const icons: IconName[] = ["megaphone", "target", "share"];
+const groups: { title: string; text: string; icon: IconName }[] = m.audience.groups.map((g, i) => ({ ...g, icon: icons[i] }));
 ---
 <section id="per-chi" class="mt-[var(--section-gap)]" aria-labelledby="audience-title">
   <div class="container-site">
-    <p class="eyebrow" data-reveal>Per chi è</p>
+    <p class="eyebrow" data-reveal>{m.audience.eyebrow}</p>
     <h2 id="audience-title" class="text-section-sm mt-4 max-w-[16ch] text-balance" data-split>
-      Un telefono, un cavalletto, la partita.
+      {m.audience.title}
     </h2>
     <ul class="mt-14 grid gap-4 sm:mt-16 sm:grid-cols-3 sm:gap-5" role="list">
       {groups.map((g, i) => (
