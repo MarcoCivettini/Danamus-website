@@ -20,8 +20,10 @@ export interface DesktopDownload {
   name: string;
   /** Label of the primary button when this is the visitor's system; null: never recommended. */
   label: string | null;
-  /** Stable path on the site, redirected to the latest installer (public/_redirects). */
+  /** Download page that starts the download and is counted by Web Analytics (beta-downloads). */
   href: string;
+  /** Stable path on the site, redirected to the latest installer (public/_redirects). */
+  file: string;
 }
 
 export interface Plan {
@@ -65,8 +67,8 @@ export const site = {
     beta: true,
     signed: false,
     desktop: [
-      { id: "macos-arm64", name: "macOS (Apple silicon)", label: "Scarica per Mac", href: "/download/macos-arm64" },
-      { id: "windows-x64", name: "Windows", label: "Scarica per Windows", href: "/download/windows-x64" },
+      { id: "macos-arm64", name: "macOS (Apple silicon)", label: "Scarica per Mac", href: "/scarica/macos-arm64/", file: "/download/macos-arm64" },
+      { id: "windows-x64", name: "Windows", label: "Scarica per Windows", href: "/scarica/windows-x64/", file: "/download/windows-x64" },
     ] satisfies DesktopDownload[],
   },
   /** Plans shown on /prezzi. `status: "soon"` shows "In arrivo" and no purchase action. */
@@ -111,7 +113,7 @@ export const site = {
     address: "",
     email: "privacy@danamus.com",
     vat: "",
-    updated: "30 novembre 2026",
+    updated: "1 dicembre 2026",
   },
   /**
    * Cloudflare Web Analytics (site-analytics). The token is public by design:

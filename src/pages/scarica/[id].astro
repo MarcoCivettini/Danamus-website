@@ -1,0 +1,77 @@
+---
+import Base from "../../layouts/Base.astro";
+import Nav from "../../components/Nav.astro";
+import Footer from "../../components/Footer.astro";
+import { site, withBase } from "../../site.config";
+
+// beta-downloads: one page per installer. Opening it starts the download
+// through the stable /download/<id> redirect, and the page view is what Cloudflare
+// Web Analytics counts as a download. While the installers are unsigned it
+// shows the first-launch steps for that system.
+export function getStaticPaths() {
+  return site.downloads.desktop.map((d) => ({ params: { id: d.id }, props: { download: d } }));
+}
+
+const { download } = Astro.props;
+const file = withBase(download.file);
+const os = download.id.startsWith("macos") ? "macos" : "windows";
+const { signed } = site.downloads;
+---
+<Base title={`Download per ${download.name} · Danamus`} description={`Download di Danamus per ${download.name}.`} noindex>
+  <meta slot="head" http-equiv="refresh" content={`1;url=${file}`} />
+  <Nav />
+  <main id="main" class="pt-28 sm:pt-36">
+    <article class="container-site">
+      <div class="mx-auto max-w-[40rem]">
+        {site.downloads.beta && <p class="badge-beta">Beta</p>}
+        <h1 class="mt-3 text-section text-balance">Il download è partito</h1>
+        <p class="mt-4 text-soft text-pretty">
+          Stai scaricando Danamus per {download.name}. Se il download non parte, <a href={file} class="text-fg underline underline-offset-4">scaricalo da qui</a>.
+        </p>
+        {!signed && (
+          <>
+            <p class="mt-8 text-soft text-pretty">
+              Danamus è in beta e non è ancora firmato da Apple e Microsoft, quindi al primo avvio il sistema mostra un avviso.
+              Si apre così, una volta sola:
+            </p>
+            {os === "macos" ? (
+              <ol class="dl-steps mt-4">
+                <li>Apri il file scaricato e trascina Danamus nella cartella Applicazioni.</li>
+                <li>Apri Danamus dalla cartella Applicazioni. Se il Mac dice che non può verificare l'app, scegli "Fine".</li>
+                <li>Apri Impostazioni di Sistema → Privacy e sicurezza, scorri in fondo e scegli "Apri comunque".</li>
+              </ol>
+            ) : (
+              <ol class="dl-steps mt-4">
+                <li>Apri il file scaricato.</li>
+                <li>Se compare "Windows ha protetto il PC", scegli "Ulteriori informazioni".</li>
+                <li>Scegli "Esegui comunque" e segui l'installazione.</li>
+              </ol>
+            )}
+          </>
+        )}
+        <p class="mt-10"><a href={withBase("/")} class="btn-soon">Torna alla home</a></p>
+      </div>
+    </article>
+  </main>
+  <Footer />
+  <script is:inline define:vars={{ file }}>
+    // Start the download right away; the meta refresh covers no-JS.
+    window.addEventListener("load", function () {
+      window.location.href = file;
+    });
+  </script>
+</Base>
+
+<style>
+  .dl-steps {
+    display: grid;
+    gap: 0.625rem;
+    padding-left: 1.25rem;
+    list-style: decimal;
+    color: var(--soft);
+  }
+  .dl-steps li::marker {
+    color: var(--accent);
+    font-weight: 600;
+  }
+</style>

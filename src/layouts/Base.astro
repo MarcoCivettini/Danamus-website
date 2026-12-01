@@ -11,6 +11,8 @@ interface Props {
   description?: string;
   /** Open Graph image URL; defaults to the landing page's preview image. */
   ogImage?: string;
+  /** Keeps the page out of search engines (download pages). */
+  noindex?: boolean;
 }
 validateMedia();
 const { title = site.title, description = site.description } = Astro.props;
@@ -30,6 +32,8 @@ const isProductionBuild = process.env.CF_PAGES_BRANCH === "main";
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {Astro.props.noindex && <meta name="robots" content="noindex" />}
+    <slot name="head" />
     <meta name="theme-color" content="#0f0f0f" />
     <meta name="color-scheme" content="dark" />
 
