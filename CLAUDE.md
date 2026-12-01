@@ -21,6 +21,7 @@ Prima di ogni `git push` va fatto un controllo di sicurezza delle modifiche con 
 
 1. Rivedi il diff che stai per pushare (`git diff $(git merge-base HEAD origin/main)...HEAD`), comprese nuove dipendenze, configurazione di MCP/skill/hook, script esterni e possibili segreti committati.
 2. Riporta all'utente i problemi trovati; correggi o fatti approvare quelli reali prima di procedere.
+   Il contesto di Danamus (superfici di sito e app e cosa deve valere per ognuna) è in `.claude/skills/security-audit/DANAMUS.md`.
 3. Solo allora registra la revisione con `git rev-parse HEAD > .claude/.security-review-ok` e fai il push.
 
 L'hook `.claude/hooks/pre-push-security.sh` blocca i `git push` di Claude se l'HEAD corrente non è stato revisionato, e blocca il push diretto via API GitHub (`push_files`, `create_or_update_file`, `delete_file`).

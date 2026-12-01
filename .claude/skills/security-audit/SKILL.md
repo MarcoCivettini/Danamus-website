@@ -5,6 +5,8 @@ description: Security guidance and vulnerability review for codebases, APIs, ser
 
 # Security Audit
 
+> **Danamus:** read [DANAMUS.md](DANAMUS.md) first. It maps the trust boundaries of the website and the app and says how to run a review in this project.
+
 Find vulnerabilities that violate a real trust boundary, then give owners the source evidence, safe reproduction, priority, and smallest effective fix. This is a defensive, source-first workflow. A candidate without a concrete affected principal, resource, or security outcome is not a confirmed finding.
 
 ## Operating modes
