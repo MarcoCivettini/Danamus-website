@@ -31,6 +31,10 @@ L'hook `.claude/hooks/pre-push-security.sh` blocca i `git push` di Claude se l'H
 - MCP (`.mcp.json`): OriginKit, 21st.dev (chiavi in `ORIGINKIT_API_KEY` / `API_KEY_21ST`, mai nel repo), Agentation.
 - Riferimenti da consultare senza installare: Aceternity UI (ui.aceternity.com), Component Gallery (component.gallery).
 
+## Lingua
+
+Codice, nomi di file e cartelle, percorsi e URL (anche le ancore come `#download`), commenti, messaggi di commit, titoli delle PR e artefatti OpenSpec sono in inglese. Solo i testi visibili all'utente (interfaccia, pagine del sito, informativa) sono in italiano.
+
 ## Pull request
 
 Il titolo di ogni PR segue il formato dei conventional commit: `feat: <descrizione>` per nuove funzionalità, `fix: <descrizione>` per le correzioni, in inglese e breve.
