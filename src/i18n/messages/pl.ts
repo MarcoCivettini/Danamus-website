@@ -145,7 +145,7 @@ const pl: Messages = {
       },
       {
         q: "Aplikacja nie otwiera się przy pierwszym uruchomieniu: co robić?",
-        a: "Danamus jest w becie i nie jest jeszcze podpisany przez Apple i Microsoft, więc system wyświetla ostrzeżenie. Na Macu przeciągnij Danamus do folderu Aplikacje, otwórz go raz, a potem przejdź do Ustawień systemowych → Prywatność i ochrona i wybierz „Otwórz mimo to”. W Windows, przy ostrzeżeniu „System Windows ochronił ten komputer”, wybierz „Więcej informacji”, a potem „Uruchom mimo to”.",
+        a: "Na Macu Danamus jest podpisany przez Apple i otwiera się bez ostrzeżeń. W Windows beta nie jest jeszcze podpisana przez Microsoft, więc system wyświetla ostrzeżenie: przy ostrzeżeniu „System Windows ochronił ten komputer” wybierz „Więcej informacji”, a potem „Uruchom mimo to”.",
       },
       {
         q: "Czy Danamus jest dostępny na iPhone'a i Androida?",
@@ -232,12 +232,7 @@ const pl: Messages = {
     heading: "Pobieranie się rozpoczęło",
     started: (name: string) => `Pobierasz Danamus na ${name}. Jeśli pobieranie się nie rozpocznie,`,
     retry: "pobierz tutaj",
-    unsigned: "Danamus jest w becie i nie jest jeszcze podpisany przez Apple i Microsoft, więc przy pierwszym uruchomieniu system wyświetla ostrzeżenie. Otwiera się go tak, tylko raz:",
-    macSteps: [
-      "Otwórz pobrany plik i przeciągnij Danamus do folderu Aplikacje.",
-      "Otwórz Danamus z folderu Aplikacje. Jeśli Mac poinformuje, że nie może zweryfikować aplikacji, wybierz „Gotowe”.",
-      "Otwórz Ustawienia systemowe → Prywatność i ochrona, przewiń na sam dół i wybierz „Otwórz mimo to”.",
-    ],
+    unsigned: "Danamus jest w becie i nie jest jeszcze podpisany przez Microsoft, więc przy pierwszym uruchomieniu Windows wyświetla ostrzeżenie. Otwiera się go tak, tylko raz:",
     windowsSteps: [
       "Otwórz pobrany plik.",
       "Jeśli pojawi się „System Windows ochronił ten komputer”, wybierz „Więcej informacji”.",

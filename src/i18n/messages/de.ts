@@ -144,7 +144,7 @@ const de: Messages = {
       },
       {
         q: "Die App öffnet sich beim ersten Start nicht: Was tun?",
-        a: "Danamus ist in der Beta und noch nicht von Apple und Microsoft signiert, daher zeigt das System eine Warnung. Ziehe Danamus auf dem Mac in den Ordner Programme, öffne es einmal, gehe dann zu Systemeinstellungen → Datenschutz & Sicherheit und wähle „Dennoch öffnen“. Wähle unter Windows bei der Warnung „Der Computer wurde durch Windows geschützt“ zuerst „Weitere Informationen“ und dann „Trotzdem ausführen“.",
+        a: "Auf dem Mac ist Danamus von Apple signiert und öffnet sich ohne Warnung. Unter Windows ist die Beta noch nicht von Microsoft signiert, daher zeigt das System eine Warnung: Wähle bei „Der Computer wurde durch Windows geschützt“ zuerst „Weitere Informationen“ und dann „Trotzdem ausführen“.",
       },
       {
         q: "Gibt es Danamus für iPhone und Android?",
@@ -231,12 +231,7 @@ const de: Messages = {
     heading: "Der Download hat begonnen",
     started: (name: string) => `Du lädst Danamus für ${name} herunter. Falls der Download nicht startet,`,
     retry: "lade es hier herunter",
-    unsigned: "Danamus ist in der Beta und noch nicht von Apple und Microsoft signiert, daher zeigt das System beim ersten Start eine Warnung. So öffnest du die App, nur ein einziges Mal:",
-    macSteps: [
-      "Öffne die heruntergeladene Datei und ziehe Danamus in den Ordner Programme.",
-      "Öffne Danamus aus dem Ordner Programme. Wenn der Mac meldet, dass er die App nicht überprüfen kann, wähle „Fertig“.",
-      "Öffne Systemeinstellungen → Datenschutz & Sicherheit, scrolle ganz nach unten und wähle „Dennoch öffnen“.",
-    ],
+    unsigned: "Danamus ist in der Beta und noch nicht von Microsoft signiert, daher zeigt Windows beim ersten Start eine Warnung. So öffnest du die App, nur ein einziges Mal:",
     windowsSteps: [
       "Öffne die heruntergeladene Datei.",
       "Wenn „Der Computer wurde durch Windows geschützt“ erscheint, wähle „Weitere Informationen“.",

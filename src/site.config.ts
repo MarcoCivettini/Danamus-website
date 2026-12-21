@@ -41,13 +41,14 @@ export const site = {
   ] satisfies PlatformCta[],
   /**
    * Desktop beta downloads (beta-downloads). `beta` shows the "Beta" labels;
-   * `signed: false` shows how to open the app the first time (set it to true
-   * once the installers are signed). Apple silicon is the Mac recommendation:
+   * `signed.<os>: false` shows how to open the app the first time on that
+   * system (set it to true once its installer is signed; the macOS build is
+   * signed, the Windows one is not yet). Apple silicon is the Mac recommendation:
    * there is no Intel Mac build.
    */
   downloads: {
     beta: true,
-    signed: false,
+    signed: { macos: true, windows: false },
     desktop: [
       { id: "macos-arm64", name: "macOS (Apple silicon)", recommendable: true, href: "/download/macos-arm64/", file: "/download/macos-arm64/file" },
       { id: "windows-x64", name: "Windows", recommendable: true, href: "/download/windows-x64/", file: "/download/windows-x64/file" },

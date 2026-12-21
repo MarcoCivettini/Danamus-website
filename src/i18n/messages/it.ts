@@ -149,7 +149,7 @@ const it = {
       },
       {
         q: "Al primo avvio l'app non si apre: cosa faccio?",
-        a: "Danamus è in beta e non è ancora firmato da Apple e Microsoft, quindi il sistema mostra un avviso. Sul Mac trascina Danamus in Applicazioni, aprilo una volta, poi vai in Impostazioni di Sistema → Privacy e sicurezza e scegli \"Apri comunque\". Su Windows, sull'avviso \"Windows ha protetto il PC\", scegli \"Ulteriori informazioni\" e poi \"Esegui comunque\".",
+        a: "Su Mac Danamus è firmato da Apple e si apre senza avvisi. Su Windows la beta non è ancora firmata da Microsoft, quindi il sistema mostra un avviso: sull'avviso \"Windows ha protetto il PC\", scegli \"Ulteriori informazioni\" e poi \"Esegui comunque\".",
       },
       {
         q: "Danamus è disponibile per iPhone e Android?",
@@ -241,12 +241,7 @@ const it = {
     heading: "Il download è partito",
     started: (name: string) => `Stai scaricando Danamus per ${name}. Se il download non parte,`,
     retry: "scaricalo da qui",
-    unsigned: "Danamus è in beta e non è ancora firmato da Apple e Microsoft, quindi al primo avvio il sistema mostra un avviso. Si apre così, una volta sola:",
-    macSteps: [
-      "Apri il file scaricato e trascina Danamus nella cartella Applicazioni.",
-      "Apri Danamus dalla cartella Applicazioni. Se il Mac dice che non può verificare l'app, scegli \"Fine\".",
-      "Apri Impostazioni di Sistema → Privacy e sicurezza, scorri in fondo e scegli \"Apri comunque\".",
-    ],
+    unsigned: "Danamus è in beta e non è ancora firmato da Microsoft, quindi al primo avvio di Windows il sistema mostra un avviso. Si apre così, una volta sola:",
     windowsSteps: [
       "Apri il file scaricato.",
       "Se compare \"Windows ha protetto il PC\", scegli \"Ulteriori informazioni\".",

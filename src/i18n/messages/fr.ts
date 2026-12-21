@@ -144,7 +144,7 @@ const fr: Messages = {
       },
       {
         q: "L'app ne s'ouvre pas au premier lancement : que faire ?",
-        a: "Danamus est en bêta et n'est pas encore signé par Apple et Microsoft, le système affiche donc un avertissement. Sur Mac, glissez Danamus dans Applications, ouvrez-le une fois, puis allez dans Réglages Système → Confidentialité et sécurité et choisissez « Ouvrir quand même ». Sur Windows, sur l'avertissement « Windows a protégé votre ordinateur », choisissez « Informations complémentaires » puis « Exécuter quand même ».",
+        a: "Sur Mac, Danamus est signé par Apple et s'ouvre sans avertissement. Sur Windows, la bêta n'est pas encore signée par Microsoft, le système affiche donc un avertissement : sur l'avertissement « Windows a protégé votre ordinateur », choisissez « Informations complémentaires » puis « Exécuter quand même ».",
       },
       {
         q: "Danamus est-il disponible pour iPhone et Android ?",
@@ -231,12 +231,7 @@ const fr: Messages = {
     heading: "Le téléchargement a commencé",
     started: (name: string) => `Vous téléchargez Danamus pour ${name}. Si le téléchargement ne démarre pas,`,
     retry: "téléchargez-le ici",
-    unsigned: "Danamus est en bêta et n'est pas encore signé par Apple et Microsoft, le système affiche donc un avertissement au premier lancement. Voici comment l'ouvrir, une seule fois :",
-    macSteps: [
-      "Ouvrez le fichier téléchargé et glissez Danamus dans le dossier Applications.",
-      "Ouvrez Danamus depuis le dossier Applications. Si le Mac indique qu'il ne peut pas vérifier l'app, choisissez « OK ».",
-      "Ouvrez Réglages Système → Confidentialité et sécurité, descendez en bas et choisissez « Ouvrir quand même ».",
-    ],
+    unsigned: "Danamus est en bêta et n'est pas encore signé par Microsoft, Windows affiche donc un avertissement au premier lancement. Voici comment l'ouvrir, une seule fois :",
     windowsSteps: [
       "Ouvrez le fichier téléchargé.",
       "Si « Windows a protégé votre ordinateur » s'affiche, choisissez « Informations complémentaires ».",

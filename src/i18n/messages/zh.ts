@@ -144,7 +144,7 @@ const zh: Messages = {
       },
       {
         q: "第一次启动时应用打不开，怎么办？",
-        a: "Danamus 处于测试阶段，尚未获得 Apple 和 Microsoft 的签名，因此系统会显示警告。在 Mac 上，把 Danamus 拖到“应用程序”，打开一次，然后前往“系统设置”→“隐私与安全性”，选择“仍要打开”。在 Windows 上，遇到“Windows 已保护你的电脑”警告时，选择“更多信息”，然后选择“仍要运行”。",
+        a: "在 Mac 上，Danamus 已由 Apple 签名，打开时不会出现警告。在 Windows 上，测试版尚未获得 Microsoft 的签名，因此系统会显示警告。遇到“Windows 已保护你的电脑”警告时，选择“更多信息”，然后选择“仍要运行”。",
       },
       {
         q: "Danamus 支持 iPhone 和 Android 吗？",
@@ -231,12 +231,7 @@ const zh: Messages = {
     heading: "下载已开始",
     started: (name: string) => `正在下载 ${name} 版 Danamus。如果下载没有开始，`,
     retry: "请点此下载",
-    unsigned: "Danamus 处于测试阶段，尚未获得 Apple 和 Microsoft 的签名，因此首次启动时系统会显示警告。按以下步骤打开，只需一次：",
-    macSteps: [
-      "打开下载的文件，把 Danamus 拖到“应用程序”文件夹。",
-      "从“应用程序”文件夹打开 Danamus。如果 Mac 提示无法验证该应用，选择“完成”。",
-      "打开“系统设置”→“隐私与安全性”，滚动到底部，选择“仍要打开”。",
-    ],
+    unsigned: "Danamus 处于测试阶段，尚未获得 Microsoft 的签名，因此首次启动时 Windows 会显示警告。按以下步骤打开，只需一次：",
     windowsSteps: [
       "打开下载的文件。",
       "如果出现“Windows 已保护你的电脑”，选择“更多信息”。",
