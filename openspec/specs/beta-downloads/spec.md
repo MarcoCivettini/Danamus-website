@@ -48,16 +48,12 @@ Download buttons SHALL link to `/download/macos-arm64` and `/download/windows-x6
 - **THEN** the response is a 302 to `https://downloads.danamus.com/desktop/latest/Danamus-windows-x64-setup.exe`
 
 ### Requirement: First-launch help is shown while builds are unsigned
-While the installers are not signed, clicking a download link SHALL start the download and open a dialog with the first-launch steps for that system: on macOS through System Settings → Privacy & Security → "Apri comunque", on Windows through "Ulteriori informazioni" → "Esegui comunque" on the SmartScreen warning. The dialog SHALL say that the warning appears because the beta is not yet signed, SHALL close with a button or Escape, and SHALL return focus to the link. The dialog SHALL be switched off from the site configuration once the builds are signed.
+While the installer of a system is not signed, its download page SHALL start the download and show the first-launch steps for that system: on Windows through "Ulteriori informazioni" → "Esegui comunque" on the SmartScreen warning. The page SHALL say that the warning appears because the beta is not yet signed. The steps SHALL be switched off per system from the site configuration (`downloads.signed`) once that system's builds are signed. The macOS build is signed, so its download page SHALL show no first-launch steps.
 
-#### Scenario: Unsigned beta
-- **WHEN** a visitor clicks "Scarica per Mac" while the builds are unsigned
-- **THEN** the download starts and a dialog shows the macOS steps and says the warning comes from the beta not being signed yet
+#### Scenario: Signed macOS build
+- **WHEN** a visitor clicks "Scarica per Mac"
+- **THEN** the download starts and the page shows no first-launch warning or steps
 
-#### Scenario: Windows download
-- **WHEN** a visitor picks "Windows" from the dropdown while the builds are unsigned
-- **THEN** the download starts and the dialog shows the SmartScreen steps
-
-#### Scenario: Signed builds
-- **WHEN** the configuration marks the builds as signed
-- **THEN** clicking a download link opens no dialog
+#### Scenario: Unsigned Windows build
+- **WHEN** a visitor picks "Windows" from the dropdown while the Windows installer is unsigned
+- **THEN** the download starts and the page shows the SmartScreen steps and says the warning comes from the beta not being signed yet by Microsoft
