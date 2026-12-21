@@ -144,7 +144,7 @@ const ko: Messages = {
       },
       {
         q: "처음 실행할 때 앱이 열리지 않아요. 어떻게 하나요?",
-        a: "Danamus는 베타 버전이며 아직 Apple과 Microsoft의 서명을 받지 않아 시스템이 경고를 표시합니다. Mac에서는 Danamus를 응용 프로그램 폴더로 옮겨 한 번 연 다음, 시스템 설정 → 개인정보 보호 및 보안에서 '그래도 열기'를 선택하세요. Windows에서는 'Windows의 PC 보호' 경고에서 '추가 정보'를 선택한 뒤 '실행'을 선택하세요.",
+        a: "Mac에서는 Danamus가 Apple의 서명을 받아 경고 없이 열립니다. Windows에서는 베타가 아직 Microsoft의 서명을 받지 않아 시스템이 경고를 표시합니다. 'Windows의 PC 보호' 경고에서 '추가 정보'를 선택한 뒤 '실행'을 선택하세요.",
       },
       {
         q: "Danamus를 iPhone과 Android에서도 쓸 수 있나요?",
@@ -231,12 +231,7 @@ const ko: Messages = {
     heading: "다운로드가 시작되었습니다",
     started: (name: string) => `${name}용 Danamus를 다운로드하고 있습니다. 다운로드가 시작되지 않으면`,
     retry: "여기에서 다운로드하세요",
-    unsigned: "Danamus는 베타 버전이며 아직 Apple과 Microsoft의 서명을 받지 않아 처음 실행할 때 시스템이 경고를 표시합니다. 다음과 같이 한 번만 열면 됩니다:",
-    macSteps: [
-      "다운로드한 파일을 열고 Danamus를 응용 프로그램 폴더로 끌어다 놓습니다.",
-      "응용 프로그램 폴더에서 Danamus를 엽니다. Mac에서 앱을 확인할 수 없다고 표시되면 '완료'를 선택합니다.",
-      "시스템 설정 → 개인정보 보호 및 보안을 열고 맨 아래로 스크롤한 뒤 '그래도 열기'를 선택합니다.",
-    ],
+    unsigned: "Danamus는 베타 버전이며 아직 Microsoft의 서명을 받지 않아 처음 실행할 때 Windows가 경고를 표시합니다. 다음과 같이 한 번만 열면 됩니다:",
     windowsSteps: [
       "다운로드한 파일을 엽니다.",
       "'Windows의 PC 보호'가 나타나면 '추가 정보'를 선택합니다.",

@@ -7,8 +7,8 @@ import { localeOf, localePath, messages } from "../i18n";
 
 // beta-downloads: one page per installer. Opening it starts the download
 // through the stable /download/<id>/file redirect, and the page view is what Cloudflare
-// Web Analytics counts as a download. While the installers are unsigned it
-// shows the first-launch steps for that system. Rendered by the routes in
+// Web Analytics counts as a download. While the Windows installer is unsigned it
+// shows the first-launch steps. Rendered by the routes in
 // pages/download/ and pages/[lang]/download/ (site-localization).
 interface Props {
   download: DesktopDownload;
@@ -20,7 +20,7 @@ const t = messages(locale).download;
 const beta = messages(locale).common.beta;
 const file = withBase(download.file);
 const os = download.id.startsWith("macos") ? "macos" : "windows";
-const { signed } = site.downloads;
+const signed = site.downloads.signed[os];
 ---
 <Base title={t.title(download.name)} description={t.description(download.name)} noindex>
   <meta slot="head" http-equiv="refresh" content={`1;url=${file}`} />
@@ -38,15 +38,9 @@ const { signed } = site.downloads;
             <p class="mt-8 text-soft text-pretty">
               {t.unsigned}
             </p>
-            {os === "macos" ? (
-              <ol class="dl-steps mt-4">
-                {t.macSteps.map((s) => <li>{s}</li>)}
-              </ol>
-            ) : (
-              <ol class="dl-steps mt-4">
-                {t.windowsSteps.map((s) => <li>{s}</li>)}
-              </ol>
-            )}
+            <ol class="dl-steps mt-4">
+              {t.windowsSteps.map((s) => <li>{s}</li>)}
+            </ol>
           </>
         )}
         <p class="mt-10"><a href={localePath(locale, "/")} class="btn-soon">{t.home}</a></p>

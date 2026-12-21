@@ -144,7 +144,7 @@ const en: Messages = {
       },
       {
         q: "The app won't open the first time: what do I do?",
-        a: "Danamus is in beta and not yet signed by Apple and Microsoft, so the system shows a warning. On a Mac, drag Danamus to Applications, open it once, then go to System Settings → Privacy & Security and choose \"Open Anyway\". On Windows, on the \"Windows protected your PC\" warning, choose \"More info\" and then \"Run anyway\".",
+        a: "On Mac, Danamus is signed by Apple and opens without warnings. On Windows the beta is not yet signed by Microsoft, so the system shows a warning: on the \"Windows protected your PC\" warning, choose \"More info\" and then \"Run anyway\".",
       },
       {
         q: "Is Danamus available for iPhone and Android?",
@@ -231,12 +231,7 @@ const en: Messages = {
     heading: "Your download has started",
     started: (name: string) => `You are downloading Danamus for ${name}. If the download doesn't start,`,
     retry: "download it here",
-    unsigned: "Danamus is in beta and not yet signed by Apple and Microsoft, so the system shows a warning the first time you open it. Here is how to open it, just once:",
-    macSteps: [
-      "Open the downloaded file and drag Danamus to the Applications folder.",
-      "Open Danamus from the Applications folder. If the Mac says it cannot verify the app, choose \"Done\".",
-      "Open System Settings → Privacy & Security, scroll to the bottom and choose \"Open Anyway\".",
-    ],
+    unsigned: "Danamus is in beta and not yet signed by Microsoft, so Windows shows a warning the first time you open it. Here is how to open it, just once:",
     windowsSteps: [
       "Open the downloaded file.",
       "If \"Windows protected your PC\" appears, choose \"More info\".",
