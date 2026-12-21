@@ -4,12 +4,12 @@ Sito vetrina del prodotto Danamus (l'app vive nel repository `marcocivettini/dan
 
 ## Workflow di sviluppo: OpenSpec
 
-Ogni modifica al sito (pagine, componenti, contenuti strutturali, fix, refactor) va sviluppata tramite OpenSpec:
+Ogni modifica al sito (pagine, componenti, contenuti strutturali, fix, refactor) va sviluppata tramite OpenSpec, con la skill `openspec-auto-flow`:
 
-1. **Proposta** — `/opsx:propose` (o `/opsx:explore` per chiarire prima il problema) crea in `openspec/changes/<nome>/` proposal, design, delta spec e tasks.
-2. **Revisione** — la proposta va fatta approvare all'utente prima di scrivere codice.
-3. **Implementazione** — `/opsx:apply`, seguendo i task della change.
-4. **Archiviazione** — `/opsx:archive` dopo che l'utente ha verificato a mano il risultato.
+1. **Explore** — sempre per primo, con un subagent Opus. I dubbi li risolve Claude da solo; solo quelli troppo complicati li chiede a Marco con domande a scelta multipla (risposta libera possibile, consigliata per prima e marcata).
+2. **Propose + apply** — partono da soli con Sonnet, senza far approvare la proposta.
+3. **PR** — si apre la PR verso `main` e ci si ferma: Marco testa la modifica.
+4. **Ok di Marco** — solo allora archive (`/opsx:archive`) e merge della PR; altrimenti si raccolgono i feedback e si continua.
 
 Non modificare il codice del sito fuori da una change OpenSpec. Fanno eccezione solo le modifiche banali (typo, configurazione locale) o quando l'utente chiede esplicitamente di saltare il flusso.
 
