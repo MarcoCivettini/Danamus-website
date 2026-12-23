@@ -66,6 +66,9 @@
   }
   body {
     @apply font-sans text-body;
+    /* iOS 26 Safari takes the tint of the status bar from the body (and from a
+       fixed bar at the top), not from theme-color. */
+    background-color: var(--bg);
     min-height: 100dvh;
     overflow-x: clip;
   }
@@ -117,6 +120,12 @@
     -webkit-backdrop-filter: saturate(160%) blur(var(--glass-blur));
     backdrop-filter: saturate(160%) blur(var(--glass-blur));
     border-bottom: 1px solid var(--glass-border);
+  }
+  /* iOS: a solid bar, so Safari reads its colour for the status bar. */
+  @supports (-webkit-touch-callout: none) {
+    .glass {
+      background: var(--bg);
+    }
   }
   .btn-primary {
     display: inline-flex;

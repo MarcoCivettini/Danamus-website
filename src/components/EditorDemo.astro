@@ -136,6 +136,7 @@ const ticks = Array.from({ length: Math.floor(length / 10) + 1 }, (_, i) => i * 
     /* A dark app screen in both site themes. */
     --fg: #ffffff; --muted: #898989; --soft: #b4b4b4; --accent: #00c573;
     color-scheme: dark;
+    text-align: left;
     position: absolute; inset: 0;
     display: flex; flex-direction: column;
     font-size: calc(100cqw / 39);
@@ -146,7 +147,7 @@ const ticks = Array.from({ length: Math.floor(length / 10) + 1 }, (_, i) => i * 
   .ed :global(svg) { display: block; }
   .ed button { font: inherit; color: inherit; }
 
-  .ed__status { height: 5em; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0.6em 3em 0 3.8em; font-size: 1em; }
+  .ed__status { height: 5.8em; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0.6em 3em 0 3.8em; font-size: 1em; }
   .ed__status > span { font-size: 1.65em; font-weight: 600; letter-spacing: -0.01em; }
   .ed__status-icons { width: 6.4em; height: 1.6em; }
 
