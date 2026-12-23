@@ -32,7 +32,7 @@ const italian = localePath("it", pagePath(Astro.url));
             {t.translationNotice} <a href={italian} hreflang="it-IT" lang="it-IT">{t.translationLink}</a>
           </p>
         )}
-        <h1 class="text-section text-balance">{heading}</h1>
+        <h1 class="text-section font-display tracking-normal text-balance">{heading}</h1>
         <p class="text-caption text-muted mt-4">{t.updated} {formatDate(locale, site.legal.updated)}</p>
         <slot />
       </div>
@@ -52,14 +52,16 @@ const italian = localePath("it", pagePath(Astro.url));
   }
   .prose :global(h2) {
     margin-top: 3rem;
-    font-size: 1.375rem;
-    line-height: 1.3;
-    font-weight: 600;
-    letter-spacing: -0.01em;
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    line-height: 1.2;
+    font-weight: 700;
   }
   .prose :global(h3) {
     margin-top: 1.75rem;
-    font-weight: 600;
+    font-family: var(--font-display);
+    font-size: 1.3125rem;
+    font-weight: 700;
   }
   .prose :global(p),
   .prose :global(ul) {
