@@ -1,0 +1,12 @@
+{
+  "project": "Ben vs Ben H",
+  "source": "Rally times read from the app's own editor in the App Store preview (first five rallies, shifted by 25 s). v is where each rally starts in public/media/match.mp4, which holds the rallies only.",
+  "length": 52,
+  "segments": [
+    { "start": 2.5, "end": 6.5, "v": 0 },
+    { "start": 10, "end": 16, "v": 4 },
+    { "start": 21.5, "end": 25.5, "v": 10 },
+    { "start": 31.1, "end": 39.1, "v": 14 },
+    { "start": 43.7, "end": 50.4, "v": 22 }
+  ]
+}

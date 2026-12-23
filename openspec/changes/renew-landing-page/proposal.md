@@ -10,12 +10,12 @@ The site is behind the app (favorites, vertical export, light theme), shows broa
 - Motion reduced to micro-interactions and light scroll movement; GSAP, Lenis, pointer glow and fade reveals removed.
 - All ITTF footage replaced by a CC BY match, credited.
 - SEO: 404 page, robots.txt, sitemap, structured data, new preview image, x-default to English.
-- **BREAKING** (site only): the interactive editor demo in the hero is replaced.
+- The interactive editor demo keeps the hero, with the new footage.
 
 ## Capabilities
 
 ### Modified Capabilities
-- `landing-page`, `beta-downloads`, `site-visual-identity`, `product-media`, `hero-editor-demo`, `landing-comparison`, `site-localization`, `site-publishing`, `pricing-page`
+- `landing-page`, `beta-downloads`, `site-visual-identity`, `product-media`, `landing-comparison`, `site-localization`, `site-publishing`, `pricing-page`
 
 ## Impact
 

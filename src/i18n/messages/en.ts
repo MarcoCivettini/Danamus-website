@@ -41,15 +41,9 @@ const en: Messages = {
     "copied": "Link copied"
   },
   hero: {
-    "title": "Your table tennis match, without the breaks.",
-    "lead": "Danamus cuts the dead time on its own. You keep the best points and share them.",
-    "facts": [
-      "Free analysis",
-      "Your video stays on your device",
-      "No upload"
-    ],
-    "typical": "A typical match: 20 minutes of video, 5 of play.",
-    "removed": "−15 min of breaks"
+    title: "All play. No breaks.",
+    lead: "Your table tennis, cut automatically. Free, on your device.",
+    try: "Try it: drag the timeline.",
   },
   how: {
     "title": "Three steps, no editing skills.",
@@ -117,9 +111,9 @@ const en: Messages = {
     "plans": "Compare plans"
   },
   comparison: {
-    "title": "Why not upload it online.",
+    "title": "Danamus or an online service?",
     "caption": "Danamus compared with online analysis services",
-    "others": "Online services, usually",
+    "others": "Online services",
     "rows": [
       {
         "label": "Cost of analysis",
@@ -172,15 +166,28 @@ const en: Messages = {
     "title": "Watch your next match without the breaks.",
     "lead": "Free for Mac and Windows."
   },
+  editorDemo: {
+    label: "Demo of the Danamus editor: a real match with the rallies found highlighted in green. You can pause and scroll the timeline.",
+    status: "Today · Ready",
+    play: "Play",
+    pause: "Pause",
+    export: "Export",
+    segment: "Segment {i} of {n}",
+    segmentInText: "segment {i} of {n}",
+    pauseInText: "break",
+    timeline: "Match timeline",
+    position: "{time} of {length}, {where}",
+    startHere: "Start here",
+    endHere: "End here",
+  },
   clip: { play: "Play the video", pause: "Pause the video" },
   media: {
     placeholder: "Placeholder, waiting for the real capture.",
     alt: {
       "match": "Video of a table tennis match with no breaks between rallies.",
+      "how": "Danamus on iPhone: from choosing the video to the rallies found.",
+      "how-poster": "Danamus on iPhone: from choosing the video to the rallies found.",
       "match-poster": "A rally in a table tennis match.",
-      "ios-picker": "Danamus on iPhone: choosing the video.",
-      "ios-analysis": "Danamus on iPhone: analysis in progress.",
-      "ios-editor": "Danamus on iPhone: the editor with the rallies on the timeline."
     },
   },
   pricing: {

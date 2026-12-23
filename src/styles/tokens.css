@@ -30,7 +30,8 @@
   /* Layout */
   --container: 1200px;
   --gutter: clamp(16px, 5vw, 40px);
-  --section-gap: clamp(112px, 16vw, 200px);
+  --section-gap: clamp(64px, 8vw, 112px);
+  --section-pad: clamp(56px, 7vw, 96px);
 
   /* Motion (transitions.dev) */
   --duration-stagger: 40ms;

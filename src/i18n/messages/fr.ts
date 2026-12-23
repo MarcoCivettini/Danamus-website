@@ -41,15 +41,9 @@ const fr: Messages = {
     "copied": "Lien copié"
   },
   hero: {
-    "title": "Votre match de ping-pong, sans les pauses.",
-    "lead": "Danamus coupe les temps morts tout seul. Vous gardez les plus beaux points et les partagez.",
-    "facts": [
-      "Analyse gratuite",
-      "La vidéo reste sur votre appareil",
-      "Aucun envoi"
-    ],
-    "typical": "Match type : 20 minutes de vidéo, 5 de jeu.",
-    "removed": "−15 min de pauses"
+    title: "Que du jeu. Zéro pause.",
+    lead: "Votre ping-pong monté automatiquement. Gratuit, sur votre appareil.",
+    try: "Essayez : faites défiler la timeline.",
   },
   how: {
     "title": "Trois étapes, sans montage.",
@@ -117,9 +111,9 @@ const fr: Messages = {
     "plans": "Comparer les offres"
   },
   comparison: {
-    "title": "Pourquoi ne pas l'envoyer en ligne.",
+    "title": "Danamus ou un service en ligne ?",
     "caption": "Danamus face aux services d'analyse en ligne",
-    "others": "En général, en ligne",
+    "others": "Services en ligne",
     "rows": [
       {
         "label": "Coût de l'analyse",
@@ -172,15 +166,28 @@ const fr: Messages = {
     "title": "Revoyez votre prochain match sans les pauses.",
     "lead": "Gratuit pour Mac et Windows."
   },
+  editorDemo: {
+    label: "Démo de l'éditeur Danamus : un vrai match avec les échanges trouvés surlignés en vert. Vous pouvez mettre en pause et faire défiler la timeline.",
+    status: "Aujourd'hui · Prêt",
+    play: "Lire",
+    pause: "Pause",
+    export: "Exporter",
+    segment: "Segment {i} sur {n}",
+    segmentInText: "segment {i} sur {n}",
+    pauseInText: "pause",
+    timeline: "Timeline du match",
+    position: "{time} sur {length}, {where}",
+    startHere: "Début ici",
+    endHere: "Fin ici",
+  },
   clip: { play: "Lire la vidéo", pause: "Mettre la vidéo en pause" },
   media: {
     placeholder: "Image provisoire, en attente de la vraie capture.",
     alt: {
       "match": "Vidéo d'un match de tennis de table sans pauses entre les échanges.",
+      "how": "Danamus sur iPhone : du choix de la vidéo aux échanges trouvés.",
+      "how-poster": "Danamus sur iPhone : du choix de la vidéo aux échanges trouvés.",
       "match-poster": "Un échange d'un match de tennis de table.",
-      "ios-picker": "Danamus sur iPhone : choix de la vidéo.",
-      "ios-analysis": "Danamus sur iPhone : analyse en cours.",
-      "ios-editor": "Danamus sur iPhone : l'éditeur avec les échanges sur la timeline."
     },
   },
   pricing: {

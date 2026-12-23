@@ -41,15 +41,9 @@ const pl: Messages = {
     "copied": "Link skopiowany"
   },
   hero: {
-    "title": "Twój mecz ping ponga bez przerw.",
-    "lead": "Danamus sam wycina martwy czas. Ty zachowujesz najlepsze punkty i dzielisz się nimi.",
-    "facts": [
-      "Darmowa analiza",
-      "Nagranie zostaje na twoim urządzeniu",
-      "Bez wysyłania"
-    ],
-    "typical": "Typowy mecz: 20 minut nagrania, 5 minut gry.",
-    "removed": "−15 min przerw"
+    title: "Sama gra. Zero przerw.",
+    lead: "Twój ping pong montowany automatycznie. Za darmo, na twoim urządzeniu.",
+    try: "Wypróbuj: przesuń oś czasu.",
   },
   how: {
     "title": "Trzy kroki, bez montażu.",
@@ -117,9 +111,9 @@ const pl: Messages = {
     "plans": "Porównaj plany"
   },
   comparison: {
-    "title": "Dlaczego nie wysyłać do sieci.",
+    "title": "Danamus czy usługa online?",
     "caption": "Danamus w porównaniu z usługami analizy online",
-    "others": "Zwykle online",
+    "others": "Usługi online",
     "rows": [
       {
         "label": "Koszt analizy",
@@ -172,15 +166,28 @@ const pl: Messages = {
     "title": "Obejrzyj następny mecz bez przerw.",
     "lead": "Za darmo na Maca i Windows."
   },
+  editorDemo: {
+    label: "Demo edytora Danamus: prawdziwy mecz ze znalezionymi wymianami zaznaczonymi na zielono. Możesz zatrzymać odtwarzanie i przewijać oś czasu.",
+    status: "Dziś · Gotowe",
+    play: "Odtwórz",
+    pause: "Pauza",
+    export: "Eksportuj",
+    segment: "Segment {i} z {n}",
+    segmentInText: "segment {i} z {n}",
+    pauseInText: "przerwa",
+    timeline: "Oś czasu meczu",
+    position: "{time} z {length}, {where}",
+    startHere: "Zacznij tutaj",
+    endHere: "Zakończ tutaj",
+  },
   clip: { play: "Odtwórz nagranie", pause: "Wstrzymaj nagranie" },
   media: {
     placeholder: "Obraz zastępczy, do czasu prawdziwego zrzutu.",
     alt: {
       "match": "Nagranie meczu tenisa stołowego bez przerw między wymianami.",
+      "how": "Danamus na iPhonie: od wyboru nagrania do wymian.",
+      "how-poster": "Danamus na iPhonie: od wyboru nagrania do wymian.",
       "match-poster": "Wymiana w meczu tenisa stołowego.",
-      "ios-picker": "Danamus na iPhonie: wybór nagrania.",
-      "ios-analysis": "Danamus na iPhonie: trwa analiza.",
-      "ios-editor": "Danamus na iPhonie: edytor z wymianami na osi czasu."
     },
   },
   pricing: {

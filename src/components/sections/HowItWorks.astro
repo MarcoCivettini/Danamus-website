@@ -1,36 +1,54 @@
 ---
+/**
+ * The path of an analysis as a short video of the real app, with the three
+ * steps beside it: the one on screen is highlighted, and pressing one jumps.
+ */
+import { getImage } from "astro:assets";
 import DeviceFrame from "../DeviceFrame.astro";
-import Screenshot from "../Screenshot.astro";
+import { getClip } from "../../data/media";
+import { withBase } from "../../site.config";
 import { localeOf, messages } from "../../i18n";
 
-const m = messages(localeOf(Astro.url));
-const shots = ["ios-picker", "ios-analysis", "ios-editor"] as const;
+const locale = localeOf(Astro.url);
+const m = messages(locale);
+const clip = getClip("how", locale);
+const poster = await getImage({ src: clip.posterStill.image, width: 590, format: "webp", quality: 80 });
+const starts = [0, 2.4, 7.2];
 ---
-<section id="come-funziona" class="mt-[var(--section-gap)]" aria-labelledby="how-title">
+<section id="come-funziona" class="section" aria-labelledby="how-title">
   <div class="container-site">
-    <h2 id="how-title" class="text-section-sm mx-auto max-w-[18ch] text-center text-balance">{m.how.title}</h2>
-    <ol class="mt-12 grid gap-16 md:grid-cols-3 md:gap-8" role="list">
-      {m.how.steps.map((s, i) => (
-        <li class="flex flex-col items-center text-center">
-          <span class="step__n tabular" aria-hidden="true">{i + 1}</span>
-          <h3 class="text-lead mt-4 font-semibold">{s.title}</h3>
-          <p class="text-soft mt-1 max-w-[30ch] text-pretty">
-            {s.text}
-            {i === 1 && (
-              <button type="button" class="times-btn" popovertarget="analysis-times" aria-label={m.how.timesButton}>
-                <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 7.2v3.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="8" cy="5" r="0.9" fill="currentColor"/></svg>
-              </button>
-            )}
-          </p>
-          <div class="rise mt-8 w-[min(250px,70vw)]" style={`--rise:${24 + i * 28}px`}>
-            <DeviceFrame variant="phone" width={1179} height={2556}>
-              <Screenshot id={shots[i]} displayWidth={250} sizes="250px" />
-            </DeviceFrame>
-          </div>
+    <h2 id="how-title" class="section-title">{m.how.title}</h2>
+    <div class="how">
+      <figure class="how__video rise">
+        <DeviceFrame variant="phone" width={590} height={1278}>
+          <video muted loop playsinline preload="none" width="590" height="1278" poster={poster.src} aria-label={clip.alt} data-src={withBase(`media/${clip.file}`)} data-autoplay></video>
+          <button type="button" class="how__play" data-toggle aria-label={m.clip.play} data-play={m.clip.play} data-pause={m.clip.pause} hidden>
+            <span class="how__on"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg></span>
+            <span class="how__off"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor" /></svg></span>
+          </button>
+        </DeviceFrame>
+      </figure>
+      <ol class="how__steps" role="list">
+        {m.how.steps.map((s, i) => (
+          <li class:list={["how__step", i === 0 && "is-current"]} data-step={starts[i]}>
+            <button type="button">
+              <span class="how__n font-display tabular" aria-hidden="true">{i + 1}</span>
+              <span>
+                <h3 class="how__name font-display">{s.title}</h3>
+                <span class="text-soft block">{s.text}</span>
+              </span>
+            </button>
+          </li>
+        ))}
+        <li class="text-caption text-muted flex items-center gap-2 px-4">
+          <button type="button" class="times-btn" popovertarget="analysis-times">
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 7.2v3.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="8" cy="5" r="0.9" fill="currentColor"/></svg>
+            {m.how.timesButton}
+          </button>
         </li>
-      ))}
-    </ol>
-    <p class="text-caption text-muted mt-8 text-center">{m.how.shots}</p>
+        <li class="text-caption text-muted px-4">{m.how.shots}</li>
+      </ol>
+    </div>
   </div>
   <div id="analysis-times" popover class="times-pop" role="dialog" aria-labelledby="analysis-times-title">
     <p id="analysis-times-title" class="font-semibold">{m.how.timesTitle}</p>
@@ -46,17 +64,32 @@ const shots = ["ios-picker", "ios-analysis", "ios-editor"] as const;
   </div>
 </section>
 
+<script>
+  import "../../scripts/clips";
+</script>
+
 <style>
-  .step__n {
-    display: grid; place-items: center; width: 36px; height: 36px; border-radius: 999px; font-weight: 600;
-    color: var(--accent); background: color-mix(in oklch, var(--accent) 12%, transparent);
+  .how { display: grid; justify-items: center; gap: 32px; max-width: 880px; margin-inline: auto; }
+  .how__video { margin: 0; width: min(280px, 72vw); }
+  .how__steps { display: grid; gap: 8px; width: 100%; max-width: 440px; }
+  .how__step { border-radius: 18px; transition: background-color var(--duration-medium) var(--ease-smooth-out); }
+  .how__step > button { display: flex; width: 100%; gap: 16px; padding: 16px; text-align: left; cursor: pointer; }
+  .how__step.is-current { background: var(--surface); }
+  .how__n {
+    display: grid; flex: none; place-items: center; width: 40px; height: 40px; border-radius: 12px; font-size: 1.5rem; font-weight: 700;
+    color: var(--soft); box-shadow: inset 0 0 0 1px var(--border);
+    transition: background-color var(--duration-medium), color var(--duration-medium);
   }
-  .times-btn {
-    display: inline-grid; place-items: center; width: 24px; height: 24px; vertical-align: middle;
-    border-radius: 999px; color: var(--soft); cursor: pointer;
-    transition: background-color var(--duration-quick) var(--ease-smooth-out);
+  .is-current .how__n { background: var(--brand); color: #04140c; box-shadow: none; }
+  .how__name { font-size: 1.75rem; line-height: 1.1; font-weight: 700; }
+  .how__play {
+    position: absolute; right: 8%; bottom: 3%; display: grid; place-items: center; width: 44px; height: 44px;
+    border-radius: 999px; background: rgb(0 0 0 / 0.7); color: #fff; cursor: pointer;
   }
-  .times-btn:hover { color: var(--fg); background: var(--hover); }
+  .how__play[hidden] { display: none; }
+  .how__off, .how__play.is-playing .how__on { display: none; }
+  .how__play.is-playing .how__off { display: block; }
+  .times-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
   .times-pop {
     width: min(20rem, calc(100vw - 2rem)); margin: auto; padding: 1.25rem;
     border: 0; border-radius: var(--radius-xl); background: var(--surface-2); color: var(--fg);
@@ -64,4 +97,7 @@ const shots = ["ios-picker", "ios-analysis", "ios-editor"] as const;
     box-shadow: 0 0 0 1px var(--border), 0 20px 50px var(--elevation);
   }
   .times-pop::backdrop { background: rgb(0 0 0 / 0.35); }
+  @media (min-width: 900px) {
+    .how { grid-template-columns: 280px minmax(0, 1fr); align-items: center; gap: 72px; }
+  }
 </style>

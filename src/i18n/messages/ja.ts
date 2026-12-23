@@ -41,15 +41,9 @@ const ja: Messages = {
     "copied": "リンクをコピーしました"
   },
   hero: {
-    "title": "卓球の試合を、休止なしで。",
-    "lead": "Danamus が無駄な時間を自動でカット。名場面を残して共有できます。",
-    "facts": [
-      "解析は無料",
-      "動画はデバイスの中だけ",
-      "アップロード不要"
-    ],
-    "typical": "一般的な試合：動画20分のうち、プレーは5分。",
-    "removed": "休止 −15分"
+    title: "プレーだけ。休止なし。",
+    lead: "卓球動画を自動でカット。無料で、デバイス上で。",
+    try: "タイムラインを動かして試せます。",
   },
   how: {
     "title": "編集いらずの3ステップ。",
@@ -117,9 +111,9 @@ const ja: Messages = {
     "plans": "プランを比較"
   },
   comparison: {
-    "title": "オンラインに上げない理由。",
+    "title": "Danamus かオンラインサービスか",
     "caption": "Danamus とオンライン解析サービスの比較",
-    "others": "一般的なオンラインサービス",
+    "others": "オンラインサービス",
     "rows": [
       {
         "label": "解析の料金",
@@ -172,15 +166,28 @@ const ja: Messages = {
     "title": "次の試合は、休止なしで見返そう。",
     "lead": "Mac と Windows で無料。"
   },
+  editorDemo: {
+    label: "Danamus エディタのデモ：実際の試合で、検出されたラリーが緑色で表示されています。一時停止やタイムラインのスクロールができます。",
+    status: "今日 · 完了",
+    play: "再生",
+    pause: "一時停止",
+    export: "書き出す",
+    segment: "セグメント {i} / {n}",
+    segmentInText: "セグメント {i} / {n}",
+    pauseInText: "休止",
+    timeline: "試合のタイムライン",
+    position: "{time} / {length}、{where}",
+    startHere: "ここから開始",
+    endHere: "ここで終了",
+  },
   clip: { play: "動画を再生", pause: "動画を一時停止" },
   media: {
     placeholder: "仮の画像です（実際のキャプチャに差し替え予定）。",
     alt: {
       "match": "ラリーの間の休止がない卓球の試合動画。",
+      "how": "iPhone の Danamus：動画の選択からラリー検出まで。",
+      "how-poster": "iPhone の Danamus：動画の選択からラリー検出まで。",
       "match-poster": "卓球の試合のラリー。",
-      "ios-picker": "iPhone の Danamus：動画の選択。",
-      "ios-analysis": "iPhone の Danamus：解析中。",
-      "ios-editor": "iPhone の Danamus：タイムラインにラリーが並ぶエディタ。"
     },
   },
   pricing: {

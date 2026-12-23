@@ -1,107 +1,48 @@
 ---
 /**
- * Hero (spec: landing-page): the promise, the download button and "the cut": a
- * real match clip over a timeline whose pauses close up once. 20 and 5 minutes
- * are a typical match, and the rally positions are illustrative.
+ * Hero (spec: landing-page): a short promise, the download button and the
+ * interactive editor demo (spec: hero-editor-demo).
  */
-import { getImage } from "astro:assets";
 import DownloadButton from "../DownloadButton.astro";
-import Icon from "../Icon.astro";
-import { getClip } from "../../data/media";
-import { withBase } from "../../site.config";
+import DeviceFrame from "../DeviceFrame.astro";
+import EditorDemo from "../EditorDemo.astro";
 import { localeOf, messages } from "../../i18n";
 
-const locale = localeOf(Astro.url);
-const m = messages(locale);
+const m = messages(localeOf(Astro.url));
 const t = m.hero;
-const clip = getClip("match", locale);
-const poster = await getImage({ src: clip.posterStill.image, width: 792, format: "webp", quality: 72 });
-// [pause, rally] pairs in "minutes": they add up to 15 of pauses and 5 of play.
-const parts = [[1.4, 0.5], [1.1, 0.35], [2.0, 0.7], [0.9, 0.4], [1.7, 0.55], [1.2, 0.3], [2.2, 0.8], [1.3, 0.45], [1.8, 0.6], [1.4, 0.35]];
 ---
-<link rel="preload" as="image" href={poster.src} fetchpriority="high" />
-<section id="top" class="pt-24 sm:pt-28" aria-labelledby="hero-title">
-  <div class="container-site flex flex-col items-center text-center">
-    <h1 id="hero-title" class="hero-title max-w-[16ch] text-balance">{t.title}</h1>
-    <p class="text-lead text-soft mt-5 max-w-[40ch] text-pretty">{t.lead}</p>
-    <DownloadButton class="mt-7" />
-    <ul class="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2 text-caption text-soft" role="list">
-      {t.facts.map((f) => (
-        <li class="inline-flex items-center gap-1.5"><span class="text-accent"><Icon name="check" size={16} /></span>{f}</li>
-      ))}
-    </ul>
-  </div>
-
-  <div class="container-site mt-8">
-    <figure class="cut rise" data-cut>
-      <figcaption class="cut__bar">
-        <div class="flex items-end justify-between gap-4">
-          <p class="text-caption text-soft text-left">{t.typical}</p>
-          <p class="cut__clock tabular" data-clock aria-hidden="true">5:00</p>
-        </div>
-        <div class="cut__lane" aria-hidden="true">
-          <div class="cut__track">
-            {parts.map(([pause, rally]) => (
-              <><span class="cut__pause" style={`--g:${pause}`}></span><span class="cut__rally" style={`flex-grow:${rally}`}></span></>
-            ))}
-          </div>
-          <span class="cut__removed">{t.removed}</span>
-        </div>
-      </figcaption>
-      <div class="cut__video">
-        <img src={poster.src} width="792" height="436" alt={clip.posterStill.alt} fetchpriority="high" />
-        <video muted loop playsinline preload="none" width="792" height="436" aria-label={clip.alt} data-src={withBase(`media/${clip.file}`)} data-autoplay></video>
-        <button type="button" class="cut__play" data-toggle aria-label={m.clip.play} data-play={m.clip.play} data-pause={m.clip.pause} hidden>
-          <span class="cut__on"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg></span>
-          <span class="cut__off"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor" /></svg></span>
-        </button>
+<section id="top" class="pt-24 lg:pt-28" aria-labelledby="hero-title">
+  <div class="container-site hero">
+    <div class="hero__text">
+      <h1 id="hero-title" class="hero__title font-display text-balance">{t.title}</h1>
+      <p class="text-lead text-soft mt-4 text-balance">{t.lead}</p>
+      <DownloadButton class="hero__cta mt-8" />
+    </div>
+    <figure class="hero__demo">
+      <div class="hero__phone">
+        <DeviceFrame variant="phone" width={720} height={1558}>
+          <EditorDemo />
+        </DeviceFrame>
       </div>
+      <figcaption class="text-caption text-muted mt-3 text-center">{t.try}</figcaption>
     </figure>
   </div>
 </section>
 
-<script>
-  import "../../scripts/cut";
-</script>
-
 <style>
-  .hero-title { font-size: clamp(2.5rem, 1.4rem + 4.6vw, 4.75rem); line-height: 1.04; letter-spacing: -0.035em; font-weight: 600; }
-  .cut {
-    --rise: 48px;
-    max-width: 760px; margin: 0 auto; padding: clamp(8px, 1.4vw, 14px);
-    border-radius: 24px; background: var(--card);
-    box-shadow: 0 0 0 1px var(--border), 0 40px 100px -40px var(--elevation);
+  .hero { display: grid; justify-items: center; gap: 40px; text-align: center; }
+  .hero__title { font-size: clamp(3.25rem, 2rem + 6vw, 6.5rem); line-height: 0.95; font-weight: 700; font-style: italic; text-transform: uppercase; }
+  /* CJK has no condensed italic face: upright, with room between lines. */
+  :global(:root:lang(ja)) .hero__title, :global(:root:lang(zh)) .hero__title, :global(:root:lang(ko)) .hero__title {
+    font-style: normal; line-height: 1.2; font-size: clamp(2.25rem, 1.4rem + 4vw, 4.5rem); word-break: keep-all; overflow-wrap: anywhere;
   }
-  .cut__video { position: relative; aspect-ratio: 792 / 436; border-radius: 14px; overflow: hidden; background: #000; }
-  .cut__video img, .cut__video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .cut__video video { visibility: hidden; }
-  .cut__video video.is-ready { visibility: visible; }
-  .cut__play {
-    position: absolute; right: 12px; bottom: 12px; display: grid; place-items: center; width: 44px; height: 44px;
-    border-radius: 999px; background: rgb(0 0 0 / 0.65); color: #fff; cursor: pointer;
-    transition: transform var(--duration-quick) var(--ease-smooth-out);
-  }
-  .cut__play[hidden] { display: none; }
-  .cut__play:active { transform: scale(0.92); }
-  .cut__off, .cut__play.is-playing .cut__on { display: none; }
-  .cut__play.is-playing .cut__off { display: block; }
-  .cut__bar { padding: 4px clamp(4px, 1vw, 10px) 14px; }
-  .cut__clock { font-size: var(--text-step); line-height: 1; font-weight: 600; color: var(--accent); }
-  .cut__lane { position: relative; height: 36px; margin-top: 12px; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--border); }
-  .cut__track { display: flex; width: 25%; height: 100%; border-radius: 8px; overflow: hidden; }
-  .cut__pause, .cut__rally { flex-basis: 0; min-width: 0; }
-  .cut__rally { background: var(--brand); box-shadow: inset -1px 0 0 var(--card); }
-  .cut__pause { flex-grow: 0; background: var(--border); }
-  .cut__removed {
-    position: absolute; top: 50%; left: 62.5%; translate: -50% -50%; white-space: nowrap;
-    font-size: var(--text-caption); font-weight: 600; color: var(--muted);
-  }
-  /* Before the cut (only with motion): the whole recording. */
-  :global(html.motion-ok) .cut:not(.is-cut) .cut__track { width: 100%; }
-  :global(html.motion-ok) .cut:not(.is-cut) .cut__pause { flex-grow: var(--g); }
-  :global(html.motion-ok) .cut:not(.is-cut) .cut__removed { visibility: hidden; }
-  @media (prefers-reduced-motion: no-preference) {
-    .cut__track { transition: width 1.4s var(--ease-smooth-out); }
-    .cut__pause { transition: flex-grow 1.4s var(--ease-smooth-out); }
+  .hero__demo { margin: 0; }
+  .hero__phone { width: min(300px, 76vw); margin-inline: auto; }
+  @media (min-width: 1024px) {
+    .hero { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); align-items: center; justify-items: start; text-align: left; }
+    .hero__demo { justify-self: center; }
+    .hero__phone { width: min(320px, calc((100vh - 170px) * 0.47)); min-width: 260px; }
+    .hero :global(.hero__cta) { align-items: flex-start; }
+    .hero :global(.hero__cta p) { justify-content: flex-start; }
   }
 </style>

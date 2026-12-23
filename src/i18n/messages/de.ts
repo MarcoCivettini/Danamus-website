@@ -41,15 +41,9 @@ const de: Messages = {
     "copied": "Link kopiert"
   },
   hero: {
-    "title": "Dein Tischtennismatch, ohne Pausen.",
-    "lead": "Danamus schneidet die Leerlaufzeit selbst heraus. Du behältst die besten Punkte und teilst sie.",
-    "facts": [
-      "Kostenlose Analyse",
-      "Dein Video bleibt auf deinem Gerät",
-      "Kein Upload"
-    ],
-    "typical": "Typisches Match: 20 Minuten Video, 5 Minuten Spiel.",
-    "removed": "−15 Min. Pausen"
+    title: "Nur Spiel. Keine Pausen.",
+    lead: "Dein Tischtennis, automatisch geschnitten. Kostenlos, auf deinem Gerät.",
+    try: "Probier es aus: zieh die Timeline.",
   },
   how: {
     "title": "Drei Schritte, ohne Videoschnitt.",
@@ -117,9 +111,9 @@ const de: Messages = {
     "plans": "Tarife vergleichen"
   },
   comparison: {
-    "title": "Warum nicht online hochladen.",
+    "title": "Danamus oder ein Online-Dienst?",
     "caption": "Danamus im Vergleich zu Online-Analysediensten",
-    "others": "Online-Dienste, meist",
+    "others": "Online-Dienste",
     "rows": [
       {
         "label": "Kosten der Analyse",
@@ -172,15 +166,28 @@ const de: Messages = {
     "title": "Sieh dein nächstes Match ohne Pausen.",
     "lead": "Kostenlos für Mac und Windows."
   },
+  editorDemo: {
+    label: "Demo des Danamus-Editors: ein echtes Match, die gefundenen Ballwechsel sind grün markiert. Du kannst pausieren und die Timeline verschieben.",
+    status: "Heute · Fertig",
+    play: "Abspielen",
+    pause: "Pause",
+    export: "Exportieren",
+    segment: "Segment {i} von {n}",
+    segmentInText: "Segment {i} von {n}",
+    pauseInText: "Pause",
+    timeline: "Timeline des Matches",
+    position: "{time} von {length}, {where}",
+    startHere: "Hier beginnen",
+    endHere: "Hier enden",
+  },
   clip: { play: "Video abspielen", pause: "Video anhalten" },
   media: {
     placeholder: "Platzhalter, bis die echte Aufnahme vorliegt.",
     alt: {
       "match": "Video eines Tischtennismatches ohne Pausen zwischen den Ballwechseln.",
+      "how": "Danamus auf dem iPhone: von der Videowahl zu den Ballwechseln.",
+      "how-poster": "Danamus auf dem iPhone: von der Videowahl zu den Ballwechseln.",
       "match-poster": "Ein Ballwechsel in einem Tischtennismatch.",
-      "ios-picker": "Danamus auf dem iPhone: Videoauswahl.",
-      "ios-analysis": "Danamus auf dem iPhone: laufende Analyse.",
-      "ios-editor": "Danamus auf dem iPhone: Editor mit den Ballwechseln auf der Timeline."
     },
   },
   pricing: {

@@ -44,15 +44,9 @@ const it = {
     "copied": "Link copiato"
   },
   hero: {
-    "title": "La tua partita di ping\u00a0pong, senza pause.",
-    "lead": "Danamus taglia i tempi morti da solo. Tu salvi i punti migliori e li condividi.",
-    "facts": [
-      "Analisi gratis",
-      "Il video resta sul tuo dispositivo",
-      "Nessun caricamento"
-    ],
-    "typical": "Partita tipica: 20 minuti di video, 5 di gioco.",
-    "removed": "−15 min di pause"
+    title: "Solo il gioco. Zero pause.",
+    lead: "Il tuo ping pong tagliato in automatico. Gratis, sul tuo dispositivo.",
+    try: "Provala: scorri la timeline.",
   },
   how: {
     "title": "Tre passi, niente montaggio.",
@@ -120,9 +114,9 @@ const it = {
     "plans": "Confronta i piani"
   },
   comparison: {
-    "title": "Perché non caricarlo online.",
+    "title": "Danamus o un servizio online?",
     "caption": "Danamus a confronto con i servizi di analisi online",
-    "others": "Di solito, i servizi online",
+    "others": "Servizi online",
     "rows": [
       {
         "label": "Costo dell'analisi",
@@ -175,15 +169,31 @@ const it = {
     "title": "La prossima partita, rivedila senza pause.",
     "lead": "Gratis per Mac e Windows."
   },
+  editorDemo: {
+    label: "Demo dell'editor di Danamus: una partita vera con gli scambi trovati evidenziati in verde. Puoi mettere in pausa e scorrere la timeline.",
+    status: "Oggi · Pronto",
+    play: "Riproduci",
+    pause: "Pausa",
+    export: "Esporta",
+    /** Templates filled in by the demo script: {i}, {n}, {time}, {length}, {where}. */
+    segment: "Segmento {i} di {n}",
+    /** The current segment inside the slider's spoken value. */
+    segmentInText: "segmento {i} di {n}",
+    pauseInText: "pausa",
+    timeline: "Timeline della partita",
+    /** Spoken value of the timeline slider: "01:20 di 02:20, segmento 3 di 11". */
+    position: "{time} di {length}, {where}",
+    startHere: "Inizia qui",
+    endHere: "Finisci qui",
+  },
   clip: { play: "Riproduci il video", pause: "Metti in pausa il video" },
   media: {
     placeholder: "Segnaposto, in attesa della cattura reale.",
     alt: {
       "match": "Video di una partita di ping pong senza pause tra uno scambio e l'altro.",
+      "how": "Danamus su iPhone: dalla scelta del video agli scambi trovati.",
+      "how-poster": "Danamus su iPhone: dalla scelta del video agli scambi trovati.",
       "match-poster": "Uno scambio di una partita di ping pong.",
-      "ios-picker": "Danamus su iPhone: la scelta del video.",
-      "ios-analysis": "Danamus su iPhone: analisi in corso.",
-      "ios-editor": "Danamus su iPhone: l'editor con gli scambi sulla timeline."
     },
   },
   pricing: {

@@ -41,15 +41,9 @@ const ko: Messages = {
     "copied": "링크를 복사했습니다"
   },
   hero: {
-    "title": "쉬는 시간 없는 나의 탁구 경기.",
-    "lead": "Danamus가 빈 시간을 알아서 잘라 냅니다. 좋은 득점만 남겨 공유하세요.",
-    "facts": [
-      "무료 분석",
-      "영상은 내 기기에만",
-      "업로드 없음"
-    ],
-    "typical": "일반적인 경기: 영상 20분 중 플레이 5분.",
-    "removed": "쉬는 시간 −15분"
+    title: "플레이만. 쉬는 시간 없이.",
+    lead: "탁구 영상을 자동으로 편집. 무료로, 내 기기에서.",
+    try: "타임라인을 움직여 보세요.",
   },
   how: {
     "title": "편집 없이 세 단계.",
@@ -117,9 +111,9 @@ const ko: Messages = {
     "plans": "요금제 비교"
   },
   comparison: {
-    "title": "온라인에 올리지 않는 이유.",
+    "title": "Danamus와 온라인 서비스 비교",
     "caption": "Danamus와 온라인 분석 서비스 비교",
-    "others": "일반적인 온라인 서비스",
+    "others": "온라인 서비스",
     "rows": [
       {
         "label": "분석 비용",
@@ -172,15 +166,28 @@ const ko: Messages = {
     "title": "다음 경기는 쉬는 시간 없이 보세요.",
     "lead": "Mac과 Windows에서 무료."
   },
+  editorDemo: {
+    label: "Danamus 편집기 데모: 실제 경기에서 찾은 랠리가 초록색으로 표시됩니다. 일시 정지하거나 타임라인을 스크롤할 수 있습니다.",
+    status: "오늘 · 완료",
+    play: "재생",
+    pause: "일시 정지",
+    export: "내보내기",
+    segment: "세그먼트 {i}/{n}",
+    segmentInText: "세그먼트 {i}/{n}",
+    pauseInText: "쉬는 시간",
+    timeline: "경기 타임라인",
+    position: "{time} / {length}, {where}",
+    startHere: "여기서 시작",
+    endHere: "여기서 끝",
+  },
   clip: { play: "영상 재생", pause: "영상 일시정지" },
   media: {
     placeholder: "임시 이미지이며 실제 캡처로 교체될 예정입니다.",
     alt: {
       "match": "랠리 사이의 쉬는 시간이 없는 탁구 경기 영상.",
+      "how": "iPhone의 Danamus: 영상 선택부터 랠리 검출까지.",
+      "how-poster": "iPhone의 Danamus: 영상 선택부터 랠리 검출까지.",
       "match-poster": "탁구 경기의 랠리.",
-      "ios-picker": "iPhone의 Danamus: 영상 선택.",
-      "ios-analysis": "iPhone의 Danamus: 분석 중.",
-      "ios-editor": "iPhone의 Danamus: 타임라인에 랠리가 표시된 편집기."
     },
   },
   pricing: {

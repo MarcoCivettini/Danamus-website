@@ -36,7 +36,7 @@ SITE_BASE=/Danamus-website/ pnpm build
 | Elenco di screenshot e video | `src/data/media.ts` |
 | Screenshot (PNG originali, ottimizzati in build) | `src/assets/media/<piattaforma>/` |
 | Video (MP4 già codificati) | `public/media/` |
-| Animazioni (CSS, senza librerie) | `src/styles/global.css` (classe `rise`), stili dei componenti, `src/scripts/cut.ts` (hero) |
+| Animazioni (CSS, senza librerie) | `src/styles/global.css` (classe `rise`), stili dei componenti, `src/scripts/editor-demo.ts` (demo nell'hero), `src/scripts/clips.ts` (video) |
 
 ## Lingue
 
@@ -62,10 +62,10 @@ Ogni media è dichiarato in `src/data/media.ts` con id, file, piattaforma, testo
 
 Per sostituire una cattura basta sovrascrivere il file con lo stesso nome e aggiornare dimensioni e data nel manifest.
 
-Le riprese sono della partita **«Ben vs Ben H»** di BenSucksAtPingPong (https://www.youtube.com/watch?v=2IschurXDoQ), licenza CC BY: il credito nel footer va tenuto finché il sito le mostra. Il file `public/media/match.mp4` è il ritaglio dell'area video dell'anteprima App Store dell'app (`docs/app-store/previews/`), i poster e le miniature sono suoi fotogrammi, `ios/*.png` sono gli screenshot App Store per iPhone. `public/og.jpg` è l'immagine di anteprima social (1200×630).
+Le riprese sono della partita **«Ben vs Ben H»** di BenSucksAtPingPong (https://www.youtube.com/watch?v=2IschurXDoQ), licenza CC BY: il credito nel footer va tenuto finché il sito le mostra. Il file `public/media/match.mp4` è il ritaglio dell'area video dell'anteprima App Store dell'app (`docs/app-store/previews/`), i poster e le miniature sono suoi fotogrammi. La demo nell'hero usa gli orari degli scambi in `src/data/demo-project.json`; `how.mp4` è composto dagli screenshot App Store (con il segno del tocco) e dall'anteprima. `public/og.jpg` è l'immagine di anteprima social (1200×630).
 
 ```bash
-ffmpeg -i preview-it-886x1920-silent.mp4 -vf "crop=792:436:47:522" -an -c:v libx264 -preset slow -crf 26 \
+ffmpeg -i preview-it-886x1920-silent.mp4 -vf "crop=792:436:47:522" -an -c:v libx264 -preset slow -crf 26 -g 15 \
   -pix_fmt yuv420p -movflags +faststart public/media/match.mp4
 ```
 

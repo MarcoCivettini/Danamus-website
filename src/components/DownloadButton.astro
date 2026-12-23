@@ -24,7 +24,7 @@ const data = compact
   : { "data-mac": m.mac, "data-windows": m.windows, "data-send": m.send, "data-copied": m.copied, "data-mac-note": m.macNote };
 ---
 <div class:list={["dl", !compact && "flex flex-col items-center gap-2", className]} data-download data-targets={JSON.stringify(targets)}>
-  <a class:list={["btn-primary dl__main", compact ? "!min-h-8 !px-4 text-caption" : "dl__main--big"]} href={all} data-dl-main {...data}>
+  <a class:list={["btn-primary dl__main", compact ? "!min-h-8 !px-4 text-caption whitespace-nowrap" : "dl__main--big"]} href={all} data-dl-main {...data}>
     {!compact && <span class="dl__icon"><Icon name="download" size={20} /></span>}
     <span data-dl-label aria-live="polite">{compact ? m.short : m.generic}</span>
   </a>

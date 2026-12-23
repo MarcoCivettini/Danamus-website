@@ -7,14 +7,14 @@ const m = messages(locale);
 const t = m.free;
 const icons: IconName[] = ["analysis", "server", "smartphone"];
 ---
-<section id="privacy" class="band mt-[var(--section-gap)]" aria-labelledby="free-title">
+<section id="privacy" class="band section" aria-labelledby="free-title">
   <div class="container-site text-center">
-    <h2 id="free-title" class="text-section-sm mx-auto max-w-[18ch] text-balance">{t.title}</h2>
-    <ul class="mt-12 grid gap-10 sm:grid-cols-3 sm:gap-6" role="list">
+    <h2 id="free-title" class="section-title">{t.title}</h2>
+    <ul class="grid gap-10 sm:grid-cols-3 sm:gap-6" role="list">
       {t.points.map((p, i) => (
         <li class="rise flex flex-col items-center" style={`--rise:${20 + i * 20}px`}>
           <span class="point__icon"><Icon name={icons[i]} size={28} /></span>
-          <h3 class="text-lead mt-4 font-semibold">{p.title}</h3>
+          <h3 class="font-display mt-4 text-[1.75rem] leading-tight font-bold">{p.title}</h3>
           <p class="text-soft mt-1 max-w-[28ch] text-pretty">{p.text}</p>
         </li>
       ))}

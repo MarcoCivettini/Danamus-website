@@ -6,10 +6,10 @@ const m = messages(localeOf(Astro.url));
 const times = m.analysisTimes.map((t) => `${t.device}: ${t.time}`).join("; ");
 const faqs = m.faq.items(times);
 ---
-<section id="faq" class="mt-[var(--section-gap)]" aria-labelledby="faq-title">
+<section id="faq" class="section" aria-labelledby="faq-title">
   <div class="container-site">
-    <h2 id="faq-title" class="text-section-sm mx-auto max-w-[18ch] text-center text-balance">{m.faq.title}</h2>
-    <div class="faq mt-10">
+    <h2 id="faq-title" class="section-title">{m.faq.title}</h2>
+    <div class="faq">
       {faqs.map((f) => (
         <details class="faq__item">
           <summary>

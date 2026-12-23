@@ -4,10 +4,10 @@ import DownloadButton from "../DownloadButton.astro";
 import { localeOf, messages } from "../../i18n";
 const m = messages(localeOf(Astro.url));
 ---
-<section id="download" class="mt-[var(--section-gap)]" aria-labelledby="cta-title">
+<section id="download" class="band section" aria-labelledby="cta-title">
   <div class="container-site flex flex-col items-center text-center">
     <div class="rise"><Logo variant="symbol" width={88} height={88} class="h-[88px] w-[88px]" /></div>
-    <h2 id="cta-title" class="text-section-sm mt-8 max-w-[18ch] text-balance">{m.finalCta.title}</h2>
+    <h2 id="cta-title" class="section-title !mb-0 mt-6">{m.finalCta.title}</h2>
     <p class="text-lead text-soft mt-4 max-w-[36ch]">{m.finalCta.lead}</p>
     <DownloadButton class="mt-8" />
   </div>

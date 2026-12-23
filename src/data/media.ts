@@ -60,20 +60,11 @@ export type ClipEntry = z.infer<typeof Clip>;
 
 // Third-party footage under CC BY, credited in the footer (spec: product-media).
 const BENVSBEN = { source: "\"Ben vs Ben H\" by BenSucksAtPingPong, https://www.youtube.com/watch?v=2IschurXDoQ, CC BY; cut and cropped", cleared: true };
-const APP = "Danamus 0.2.0 on iPhone, App Store screenshot set (app repo docs/app-store)";
+const PATH = "Danamus 0.2.0 on iPhone: App Store screenshots with tap marks, then the app preview recording (app repo docs/app-store)";
 const PREVIEW = "Crop of the video area of the app's App Store preview (app repo docs/app-store/previews)";
 const DAY = "2026-12-23";
 
 const raw = [
-  { kind: "still", id: "ios-picker", platform: "ios", captureSource: APP, screen: "video picker",
-    file: "ios/picker.png", width: 1179, height: 2556, capturedAt: DAY, footage: BENVSBEN,
-    alt: "Danamus su iPhone: la schermata per scegliere il video della partita." },
-  { kind: "still", id: "ios-analysis", platform: "ios", captureSource: APP, screen: "analysis in progress",
-    file: "ios/analysis.png", width: 1179, height: 2556, capturedAt: DAY, footage: BENVSBEN,
-    alt: "Danamus su iPhone: l'analisi della partita in corso." },
-  { kind: "still", id: "ios-editor", platform: "ios", captureSource: APP, screen: "editor",
-    file: "ios/editor.png", width: 1179, height: 2556, capturedAt: DAY, footage: BENVSBEN,
-    alt: "Danamus su iPhone: l'editor con gli scambi sulla timeline e il pulsante Esporta." },
   { kind: "still", id: "match-poster", platform: "ios", captureSource: PREVIEW, screen: "match",
     file: "match/poster.jpg", width: 792, height: 436, capturedAt: DAY, footage: BENVSBEN,
     alt: "Uno scambio di una partita di ping pong tra due giocatori in palestra." },
@@ -90,6 +81,13 @@ const raw = [
     file: "match.mp4", poster: "match-poster", role: "demo", durationSeconds: 29, width: 792, height: 436,
     capturedAt: DAY, footage: BENVSBEN,
     alt: "Video di una partita di ping pong senza pause tra uno scambio e l'altro." },
+  { kind: "still", id: "how-poster", platform: "ios", captureSource: PATH, screen: "analysis path",
+    file: "match/how-poster.jpg", width: 590, height: 1278, capturedAt: DAY, footage: BENVSBEN,
+    alt: "Danamus su iPhone: la scelta del video." },
+  { kind: "clip", id: "how", platform: "ios", captureSource: PATH, screen: "analysis path",
+    file: "how.mp4", poster: "how-poster", durationSeconds: 12, width: 590, height: 1278,
+    capturedAt: DAY, footage: BENVSBEN,
+    alt: "Video: si sceglie il video, si segna il tavolo, Danamus analizza e l'editor mostra gli scambi trovati." },
 ] as const;
 
 export const media: MediaEntry[] = z.array(Entry).parse(raw);
@@ -98,7 +96,7 @@ export const media: MediaEntry[] = z.array(Entry).parse(raw);
 // Only what the site shows is required (spec: product-media). Other manifest
 // entries (older walkthrough captures) stay available but optional.
 export const requiredMedia = [
-  "match", "match-poster", "rally-9", "rally-16", "rally-23", "ios-picker", "ios-analysis", "ios-editor",
+  "match", "match-poster", "rally-9", "rally-16", "rally-23", "how", "how-poster",
 ] as const;
 export type MediaId = (typeof requiredMedia)[number];
 

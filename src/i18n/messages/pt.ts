@@ -41,15 +41,9 @@ const pt: Messages = {
     "copied": "Link copiado"
   },
   hero: {
-    "title": "Sua partida de tênis de mesa, sem pausas.",
-    "lead": "O Danamus corta os tempos mortos sozinho. Você guarda os melhores pontos e compartilha.",
-    "facts": [
-      "Análise grátis",
-      "O vídeo fica no seu dispositivo",
-      "Sem upload"
-    ],
-    "typical": "Partida típica: 20 minutos de vídeo, 5 de jogo.",
-    "removed": "−15 min de pausas"
+    title: "Só jogo. Zero pausas.",
+    lead: "Seu tênis de mesa cortado automaticamente. Grátis, no seu dispositivo.",
+    try: "Experimente: arraste a linha do tempo.",
   },
   how: {
     "title": "Três passos, sem edição complicada.",
@@ -117,9 +111,9 @@ const pt: Messages = {
     "plans": "Comparar planos"
   },
   comparison: {
-    "title": "Por que não enviar para a internet.",
+    "title": "Danamus ou um serviço online?",
     "caption": "Danamus comparado a serviços de análise online",
-    "others": "Online, em geral",
+    "others": "Serviços online",
     "rows": [
       {
         "label": "Custo da análise",
@@ -172,15 +166,28 @@ const pt: Messages = {
     "title": "Reveja sua próxima partida sem pausas.",
     "lead": "Grátis para Mac e Windows."
   },
+  editorDemo: {
+    label: "Demonstração do editor do Danamus: uma partida de verdade com as trocas de bola encontradas destacadas em verde. Você pode pausar e rolar a linha do tempo.",
+    status: "Hoje · Pronto",
+    play: "Reproduzir",
+    pause: "Pausar",
+    export: "Exportar",
+    segment: "Segmento {i} de {n}",
+    segmentInText: "segmento {i} de {n}",
+    pauseInText: "pausa",
+    timeline: "Linha do tempo da partida",
+    position: "{time} de {length}, {where}",
+    startHere: "Começar aqui",
+    endHere: "Terminar aqui",
+  },
   clip: { play: "Reproduzir o vídeo", pause: "Pausar o vídeo" },
   media: {
     placeholder: "Imagem provisória, aguardando a captura real.",
     alt: {
       "match": "Vídeo de uma partida de tênis de mesa sem pausas entre as trocas de bola.",
+      "how": "Danamus no iPhone: da escolha do vídeo às trocas de bola.",
+      "how-poster": "Danamus no iPhone: da escolha do vídeo às trocas de bola.",
       "match-poster": "Uma troca de bola em uma partida de tênis de mesa.",
-      "ios-picker": "Danamus no iPhone: escolha do vídeo.",
-      "ios-analysis": "Danamus no iPhone: análise em andamento.",
-      "ios-editor": "Danamus no iPhone: o editor com as trocas de bola na linha do tempo."
     },
   },
   pricing: {

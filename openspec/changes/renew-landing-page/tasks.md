@@ -17,3 +17,10 @@
 ## 5. Verify
 - [x] 5.1 Build, media-rights and legal checks
 - [x] 5.2 Browser check: desktop and phone, both themes, user agents
+
+## 6. Owner feedback
+
+- [x] 6.1 Editor demo back in the hero, less text
+- [x] 6.2 Analysis path video
+- [x] 6.3 Sideways tags, face-to-face comparison
+- [x] 6.4 Heading font, uniform spacing

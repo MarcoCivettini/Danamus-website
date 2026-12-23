@@ -1,7 +1,7 @@
 ## MODIFIED Requirements
 
 ### Requirement: Motion is subtle and tied to scrolling
-Motion SHALL be limited to micro-interactions on controls, the hero cut, and light movement of media while scrolling. Text and content SHALL NOT fade or blur in. Scrolling SHALL be native.
+Motion SHALL be limited to micro-interactions on controls, the editor demo, the walkthrough video, a sideways row of feature tags, and light movement of media while scrolling. Text and content SHALL NOT fade or blur in. Scrolling SHALL be native.
 
 #### Scenario: Scrolling
 - **WHEN** a visitor scrolls the page
@@ -13,6 +13,13 @@ The site SHALL use the app's dark or light palette according to the system colou
 #### Scenario: Light system
 - **WHEN** the system uses the light scheme
 - **THEN** the page is light and text meets contrast minimums
+
+### Requirement: The site uses Inter
+Body text SHALL use Inter, self-hosted; headings SHALL use Barlow Condensed, self-hosted, falling back to system fonts for scripts it does not cover.
+
+#### Scenario: Fonts
+- **WHEN** the page loads
+- **THEN** no font is requested from another origin
 
 ## REMOVED Requirements
 

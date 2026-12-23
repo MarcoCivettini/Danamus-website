@@ -20,16 +20,17 @@ const rallies = [
   { img: await thumb("rally-23"), time: "05:31", on: true },
 ];
 const clip = getClip("match", locale);
+const tags = [t.favorites.title, ...t.more.slice(0, 2), m.free.points[1].title, t.vertical.title, ...t.more.slice(2), m.free.points[2].title];
 const blur = await getImage({ src: clip.posterStill.image, width: 120, format: "webp", quality: 50 });
 ---
-<section id="cosa-fai" class="mt-[var(--section-gap)]" aria-labelledby="features-title">
+<section id="cosa-fai" class="section" aria-labelledby="features-title">
   <div class="container-site">
-    <h2 id="features-title" class="text-section-sm mx-auto max-w-[18ch] text-center text-balance">{t.title}</h2>
-    <p class="text-center mt-4"><span class="badge-beta">{t.freeInBeta}</span></p>
+    <h2 id="features-title" class="section-title">{t.title}</h2>
+    <p class="text-center -mt-6 mb-10"><span class="badge-beta">{t.freeInBeta}</span></p>
 
-    <div class="mt-12 grid gap-5 lg:grid-cols-2">
+    <div class="grid gap-5 lg:grid-cols-2">
       <article class="card rise">
-        <h3 class="text-step">{t.favorites.title}</h3>
+        <h3 class="text-step font-display">{t.favorites.title}</h3>
         <p class="text-soft mt-2 max-w-[34ch]">{t.favorites.text}</p>
         <ul class="mt-8 grid gap-3" role="list">
           {rallies.map((r, i) => (
@@ -46,7 +47,7 @@ const blur = await getImage({ src: clip.posterStill.image, width: 120, format: "
       </article>
 
       <article class="card rise" style="--rise:64px">
-        <h3 class="text-step">{t.vertical.title}</h3>
+        <h3 class="text-step font-display">{t.vertical.title}</h3>
         <p class="text-soft mt-2 max-w-[34ch]">{t.vertical.text}</p>
         <figure class="mt-8 flex flex-col items-center gap-3">
           <div class="v">
@@ -60,9 +61,18 @@ const blur = await getImage({ src: clip.posterStill.image, width: 120, format: "
       </article>
     </div>
 
-    <ul class="mt-8 flex flex-wrap justify-center gap-3" role="list">
-      {t.more.map((x) => (
-        <li class="chip"><span class="text-accent"><Icon name="check" size={16} /></span>{x}</li>
+  </div>
+
+  {/* Feature tags scrolling sideways; the second copy only fills the loop. */}
+  <div class="marquee mt-10">
+    <ul class="marquee__row" role="list">
+      {tags.map((x) => (
+        <li class="chip font-display"><span class="text-accent"><Icon name="check" size={18} /></span>{x}</li>
+      ))}
+    </ul>
+    <ul class="marquee__row marquee__copy" role="list" aria-hidden="true">
+      {tags.map((x) => (
+        <li class="chip font-display"><span class="text-accent"><Icon name="check" size={18} /></span>{x}</li>
       ))}
     </ul>
   </div>
@@ -96,9 +106,19 @@ const blur = await getImage({ src: clip.posterStill.image, width: 120, format: "
   .v__video { position: absolute; left: 0; right: 0; top: 50%; translate: 0 -50%; aspect-ratio: 5 / 4; overflow: hidden; }
   .v__video video { width: 100%; height: 100%; object-fit: cover; }
   .chip {
-    display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 999px;
-    font-size: var(--text-caption); font-weight: 500; box-shadow: inset 0 0 0 1px var(--border);
+    display: inline-flex; flex: none; align-items: center; gap: 8px; min-height: 52px; padding: 0 22px; border-radius: 999px;
+    font-size: 1.375rem; font-weight: 600; white-space: nowrap; box-shadow: inset 0 0 0 1px var(--border);
   }
+  .marquee { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding-inline: var(--gutter); }
+  .marquee__row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .marquee__copy { display: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .marquee { flex-wrap: nowrap; justify-content: flex-start; overflow: hidden; padding-inline: 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+    .marquee__row { flex: none; flex-wrap: nowrap; animation: marquee 34s linear infinite; }
+    .marquee__copy { display: flex; }
+    .marquee:hover .marquee__row { animation-play-state: paused; }
+  }
+  @keyframes marquee { to { translate: calc(-100% - 12px) 0; } }
   /* The picture zooms in on the players while the card scrolls into view. */
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {

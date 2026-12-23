@@ -22,7 +22,7 @@ const links = [
   <nav class="container-site flex h-14 items-center justify-between gap-6" aria-label={m.nav.label}>
     <a href={onHome ? "#top" : localePath(locale, "/")} class="flex items-center" aria-label={onHome ? m.nav.homeTop : m.nav.home}>
       <Logo variant="horizontal" width={104} height={26} class="h-[26px] w-auto" />
-      {site.downloads.beta && <span class="badge-beta ml-2.5">{m.common.beta}</span>}
+      {site.downloads.beta && <span class="badge-beta ml-2.5 whitespace-nowrap max-[359px]:hidden">{m.common.beta}</span>}
     </a>
     <ul class="hidden items-center gap-8 md:flex" role="list">
       {links.map((l) => (

@@ -14,8 +14,8 @@ const t = m.downloadAll;
 <Base title={t.title} description={t.description}>
   <Nav />
   <main id="main" class="pt-28 sm:pt-36">
-    <div class="container-site mx-auto max-w-[44rem] text-center">
-      <h1 class="text-section-sm text-balance">{t.heading}</h1>
+    <div class="container-site mx-auto max-w-[44rem] pb-24 text-center">
+      <h1 class="section-title !mb-0">{t.heading}</h1>
       <p class="text-soft mt-4">{t.lead}</p>
       <ul class="mt-10 grid gap-4 text-left" role="list">
         {site.downloads.desktop.map((d) => (

@@ -41,15 +41,9 @@ const zh: Messages = {
     "copied": "链接已复制"
   },
   hero: {
-    "title": "你的乒乓球比赛，没有停顿。",
-    "lead": "Danamus 自动剪掉空白时间。保存精彩得分，分享给朋友。",
-    "facts": [
-      "分析免费",
-      "视频只留在你的设备上",
-      "无需上传"
-    ],
-    "typical": "典型比赛：20 分钟视频，实际对打 5 分钟。",
-    "removed": "停顿 −15 分钟"
+    title: "只看对打，没有停顿。",
+    lead: "自动剪辑你的乒乓球视频。免费，在你的设备上。",
+    try: "试试看：拖动时间轴。",
   },
   how: {
     "title": "三步完成，不用剪辑。",
@@ -117,9 +111,9 @@ const zh: Messages = {
     "plans": "比较方案"
   },
   comparison: {
-    "title": "为什么不必上传到网上。",
+    "title": "Danamus 还是在线服务？",
     "caption": "Danamus 与在线分析服务对比",
-    "others": "常见的在线服务",
+    "others": "在线服务",
     "rows": [
       {
         "label": "分析费用",
@@ -172,15 +166,28 @@ const zh: Messages = {
     "title": "下一场比赛，没有停顿地回看。",
     "lead": "Mac 和 Windows 免费使用。"
   },
+  editorDemo: {
+    label: "Danamus 编辑器演示：一场真实的比赛，找到的回合以绿色标出。你可以暂停并拖动时间轴。",
+    status: "今天 · 已完成",
+    play: "播放",
+    pause: "暂停",
+    export: "导出",
+    segment: "第 {i} 段，共 {n} 段",
+    segmentInText: "第 {i} 段，共 {n} 段",
+    pauseInText: "暂停",
+    timeline: "比赛时间轴",
+    position: "{time} / {length}，{where}",
+    startHere: "从这里开始",
+    endHere: "到这里结束",
+  },
   clip: { play: "播放视频", pause: "暂停视频" },
   media: {
     placeholder: "占位图，等待真实截图。",
     alt: {
       "match": "回合之间没有停顿的乒乓球比赛视频。",
+      "how": "iPhone 上的 Danamus：从选择视频到找出回合。",
+      "how-poster": "iPhone 上的 Danamus：从选择视频到找出回合。",
       "match-poster": "乒乓球比赛中的一个回合。",
-      "ios-picker": "iPhone 上的 Danamus：选择视频。",
-      "ios-analysis": "iPhone 上的 Danamus：正在分析。",
-      "ios-editor": "iPhone 上的 Danamus：时间轴上显示回合的编辑器。"
     },
   },
   pricing: {

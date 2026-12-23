@@ -8,22 +8,22 @@ The landing page SHALL show, in this order: navigation bar, hero, "come funziona
 - **THEN** the sections appear in that order and heading levels are not skipped
 
 ### Requirement: The hero states what Danamus does
-The hero SHALL show a headline saying that the match is rewatched without pauses, one short line, the download button, the statements that the analysis is free and the video stays on the device, and a real match clip with a timeline whose pauses close up once while a counter goes from 20 to 5 minutes, labelled as a typical match.
+The hero SHALL show a short headline, one line saying the match is cut automatically, for free and on the visitor's device, the download button and the interactive editor demo in a phone frame (`hero-editor-demo`).
 
-#### Scenario: First screen
-- **WHEN** the page is opened at 1440x900 or 390x844
-- **THEN** the headline, the line and the download button are visible without scrolling
+#### Scenario: First screen on desktop
+- **WHEN** the page is opened at 1440x900
+- **THEN** the headline, the download button and the editor demo are visible without scrolling
 
-#### Scenario: Reduced motion
-- **WHEN** reduced motion is requested or JavaScript is off
-- **THEN** the timeline is shown already cut and the clip does not autoplay
+#### Scenario: First screen on a phone
+- **WHEN** the page is opened at 390x844
+- **THEN** the headline and the download button are visible without scrolling
 
 ### Requirement: The walkthrough follows the app's real flow
-The "come funziona" section SHALL present three steps (choose the video, Danamus finds the rallies, refine and export), each with a real capture of the app.
+The "come funziona" section SHALL show a short muted video of the real app going from choosing the video to the rallies found, beside three steps; the step on screen is highlighted and pressing a step jumps to it.
 
 #### Scenario: Walkthrough steps
-- **WHEN** a visitor reads the section
-- **THEN** it shows the three steps in order, each with a title, one or two sentences and a capture
+- **WHEN** a visitor watches the section
+- **THEN** the highlighted step follows the video
 
 ### Requirement: Calls to action read their targets from one configuration
 Every download button SHALL take its targets from the site configuration and behave as defined in `beta-downloads`. A platform without a download SHALL be shown only on the `/download/` page and in the FAQ, as "In arrivo".

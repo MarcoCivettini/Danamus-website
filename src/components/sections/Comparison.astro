@@ -1,66 +1,67 @@
 ---
 // landing-comparison: Danamus against online analysis services, as a
-// category (no product or company is named).
+// category (no product or company is named). Two sides, face to face.
 import Icon from "../Icon.astro";
 import Logo from "../Logo.astro";
 import { localeOf, messages } from "../../i18n";
 const m = messages(localeOf(Astro.url));
 const t = m.comparison;
 ---
-<section id="confronto" class="mt-[var(--section-gap)]" aria-labelledby="compare-title">
+<section id="confronto" class="section" aria-labelledby="compare-title">
   <div class="container-site">
-    <h2 id="compare-title" class="text-section-sm mx-auto max-w-[18ch] text-center text-balance">{t.title}</h2>
-    <div class="compare rise mt-14">
+    <h2 id="compare-title" class="section-title">{t.title}</h2>
+    <div class="compare rise">
       <table>
         <caption class="sr-only">{t.caption}</caption>
         <thead>
           <tr>
-            <td></td>
-            <th scope="col" class="us"><span class="inline-flex items-center gap-2"><Logo variant="symbol" width={24} height={24} class="h-6 w-6" />Danamus</span></th>
-            <th scope="col">{t.others}</th>
+            <th scope="col" class="side us font-display"><span class="side__name"><Logo variant="symbol" width={28} height={28} class="h-7 w-7" />Danamus</span><span class="vs" aria-hidden="true">VS</span></th>
+            <th scope="col" class="side them font-display">{t.others}</th>
           </tr>
         </thead>
-        <tbody>
-          {t.rows.map((r) => (
+        {t.rows.map((r) => (
+          <tbody>
+            <tr><th class="crit" colspan="2" scope="colgroup">{r.label}</th></tr>
             <tr>
-              <th scope="row">{r.label}</th>
-              <td class="us"><span class="cell"><span class="mark mark--yes"><Icon name="check" size={14} /></span>{r.danamus}</span></td>
-              <td><span class="cell"><span class="mark"><Icon name="minus" size={14} /></span>{r.others}</span></td>
+              <td class="us"><span class="mark mark--yes"><Icon name="check" size={18} /></span><span>{r.danamus}</span></td>
+              <td class="them"><span class="mark"><Icon name="x" size={18} /></span><span>{r.others}</span></td>
             </tr>
-          ))}
-        </tbody>
+          </tbody>
+        ))}
       </table>
     </div>
   </div>
 </section>
 
 <style>
-  .compare { max-width: 900px; margin-inline: auto; }
+  .compare { max-width: 760px; margin-inline: auto; }
   table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
-  th, td { padding: 1.25rem 1rem; text-align: left; vertical-align: middle; border-bottom: 1px solid var(--border); }
-  tr > :first-child { width: 24%; }
-  thead th { font-size: var(--text-body); font-weight: 600; color: var(--muted); }
-  tbody th { font-weight: 500; color: var(--soft); }
-  tbody td { color: var(--muted); }
-  /* The Danamus column is one raised card. */
-  .us { background: var(--card); color: var(--fg) !important; font-weight: 600; border-inline: 2px solid var(--brand); }
-  thead .us { border-top: 2px solid var(--brand); border-radius: 18px 18px 0 0; padding-block: 1.5rem; }
-  tbody tr:last-child .us { border-bottom: 2px solid var(--brand); border-radius: 0 0 18px 18px; box-shadow: 0 24px 50px -24px var(--elevation); }
-  tbody tr:hover > :not(.us) { background: var(--hover); }
-  tbody tr > * { transition: background-color var(--duration-quick) var(--ease-smooth-out); }
-  .cell { display: flex; align-items: flex-start; gap: 10px; }
-  .mark { display: grid; flex: none; place-items: center; width: 22px; height: 22px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--border); }
-  .mark--yes { background: var(--brand); color: #04140c; box-shadow: none; }
-  /* Phone: the criterion goes above its two values. */
-  @media (max-width: 639px) {
-    table, thead, tbody { display: block; }
-    tr { display: grid; grid-template-columns: 1fr 1fr; }
-    thead td { display: none; }
-    tbody th { grid-column: 1 / -1; width: auto; padding: 1.25rem 0.25rem 0.5rem; border-bottom: 0; font-size: var(--text-caption); }
-    tr > :first-child { width: auto; }
-    th, td { padding: 0.875rem 0.625rem; font-size: var(--text-caption); }
-    .cell { flex-direction: column; gap: 6px; }
-    tbody .us, tbody tr:last-child .us, thead .us { border: 2px solid var(--brand); border-radius: 14px; box-shadow: none; }
-    tbody td { border-bottom: 0; }
+  .us { background: color-mix(in oklch, var(--brand) 13%, var(--bg)); }
+  .them { background: var(--surface); color: var(--muted); }
+  .side { position: relative; padding: 24px 12px; font-size: clamp(1.375rem, 1rem + 1.6vw, 2rem); line-height: 1.1; font-weight: 700; text-align: center; vertical-align: middle; }
+  th.us { border-radius: 24px 0 0 0; border-top: 3px solid var(--brand); }
+  th.them { border-radius: 0 24px 0 0; border-top: 3px solid var(--border); }
+  th.us { padding-right: 32px; }
+  th.them { padding-left: 32px; }
+  .side__name { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+  @media (max-width: 480px) {
+    .side { font-size: 1.25rem; overflow-wrap: anywhere; }
+    .side__name { flex-direction: column; }
+    th.us { padding-right: 26px; }
+    th.them { padding-left: 26px; }
+    .vs { width: 40px; height: 40px; font-size: 1rem; }
   }
+  .vs {
+    position: absolute; z-index: 1; top: 50%; right: 0; translate: 50% -50%; display: grid; place-items: center; width: 48px; height: 48px;
+    border-radius: 999px; background: var(--fg); color: var(--bg); font-size: 1.25rem; font-style: italic;
+  }
+  .crit { padding: 14px 12px; font-size: var(--text-caption); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--soft); background: var(--bg); border-inline: 1px solid var(--border); }
+  td { padding: 18px 10px; text-align: center; vertical-align: top; }
+  td > span { display: block; }
+  td.us { font-weight: 600; }
+  tbody:last-child td.us { border-radius: 0 0 0 24px; }
+  tbody:last-child td.them { border-radius: 0 0 24px 0; }
+  .mark { display: grid; place-items: center; width: 34px; height: 34px; margin: 0 auto 8px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--border); }
+  td > .mark { display: grid; }
+  .mark--yes { background: var(--brand); color: #04140c; box-shadow: none; }
 </style>

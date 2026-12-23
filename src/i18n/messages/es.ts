@@ -41,15 +41,9 @@ const es: Messages = {
     "copied": "Enlace copiado"
   },
   hero: {
-    "title": "Tu partido de ping pong, sin pausas.",
-    "lead": "Danamus corta solo los tiempos muertos. Tú guardas los mejores puntos y los compartes.",
-    "facts": [
-      "Análisis gratis",
-      "El vídeo se queda en tu dispositivo",
-      "Sin subidas"
-    ],
-    "typical": "Partido típico: 20 minutos de vídeo, 5 de juego.",
-    "removed": "−15 min de pausas"
+    title: "Solo juego. Cero pausas.",
+    lead: "Tu ping pong cortado automáticamente. Gratis, en tu dispositivo.",
+    try: "Pruébalo: desliza la línea de tiempo.",
   },
   how: {
     "title": "Tres pasos, sin editar vídeo.",
@@ -117,9 +111,9 @@ const es: Messages = {
     "plans": "Comparar planes"
   },
   comparison: {
-    "title": "Por qué no subirlo a internet.",
+    "title": "¿Danamus o un servicio online?",
     "caption": "Danamus frente a los servicios de análisis en línea",
-    "others": "En línea, lo habitual",
+    "others": "Servicios online",
     "rows": [
       {
         "label": "Coste del análisis",
@@ -172,15 +166,28 @@ const es: Messages = {
     "title": "Mira tu próximo partido sin pausas.",
     "lead": "Gratis para Mac y Windows."
   },
+  editorDemo: {
+    label: "Demo del editor de Danamus: un partido real con los peloteos encontrados resaltados en verde. Puedes pausar y desplazar la línea de tiempo.",
+    status: "Hoy · Listo",
+    play: "Reproducir",
+    pause: "Pausa",
+    export: "Exportar",
+    segment: "Segmento {i} de {n}",
+    segmentInText: "segmento {i} de {n}",
+    pauseInText: "pausa",
+    timeline: "Línea de tiempo del partido",
+    position: "{time} de {length}, {where}",
+    startHere: "Empezar aquí",
+    endHere: "Terminar aquí",
+  },
   clip: { play: "Reproducir el vídeo", pause: "Pausar el vídeo" },
   media: {
     placeholder: "Imagen provisional, a la espera de la captura real.",
     alt: {
       "match": "Vídeo de un partido de tenis de mesa sin pausas entre peloteos.",
+      "how": "Danamus en iPhone: desde elegir el vídeo hasta los peloteos.",
+      "how-poster": "Danamus en iPhone: desde elegir el vídeo hasta los peloteos.",
       "match-poster": "Un peloteo de un partido de tenis de mesa.",
-      "ios-picker": "Danamus en iPhone: elección del vídeo.",
-      "ios-analysis": "Danamus en iPhone: análisis en curso.",
-      "ios-editor": "Danamus en iPhone: el editor con los peloteos en la línea de tiempo."
     },
   },
   pricing: {

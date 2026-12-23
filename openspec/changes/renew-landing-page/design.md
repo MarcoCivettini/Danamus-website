@@ -5,7 +5,7 @@
 - **Pricing wording:** favorites and vertical export are "free during the beta" (owner decision pending; recommended option).
 - **Download:** the button keeps going through `/download/<id>/` so downloads stay counted. Unknown system or no JavaScript: `/download/`. Phones: share or copy the site link; no email is collected.
 - **Theme:** `prefers-color-scheme` only, no toggle. Light values from the app's `globals.css`. Phone frames and video stay dark.
-- **Motion without libraries:** CSS transitions, CSS `animation-timeline: view()` for scroll movement (static where unsupported), a small script for the hero cut. Content is always visible; only transforms move.
+- **Motion without libraries:** CSS transitions, CSS `animation-timeline: view()` for scroll movement (static where unsupported), a small script for the clips. Content is always visible; only transforms move.
 - **Hero numbers:** 20 and 5 minutes are a typical match, labelled as such. The rally positions in the hero timeline are illustrative.
 - **Vertical video:** an illustration made from the same footage with blurred bands, as the app's export does, labelled as an example.
 - **Screenshots:** iPhone captures, captioned as such (no desktop capture with cleared footage exists yet).
@@ -16,3 +16,11 @@
 
 - [Merged before 0.3.0] visitors miss advertised features → stated at the top of the pull request.
 - [`animation-timeline` unsupported] elements are static → acceptable.
+
+## Owner feedback on the pull request (23 Dec 2026)
+
+- The interactive editor demo stays in the hero, with the new footage; hero text is one headline and one line. The hero "cut" timeline is dropped.
+- The demo video holds rallies only; their timeline places are the real ones read from the app preview.
+- "Come funziona" is a short video (real screens with tap marks, then the real recording) with the three steps beside it.
+- Feature tags scroll sideways; the comparison is two sides face to face.
+- Headings use Barlow Condensed (self-hosted); body text stays Inter. One spacing value between sections.
