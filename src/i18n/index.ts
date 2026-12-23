@@ -20,9 +20,9 @@ const catalogs: Record<Locale, Messages> = { it, en, de, fr, es, pt, pl, ja, ko,
  * catalog must have the Italian shape, with the same keys, list lengths and
  * kinds of value, and no empty text where Italian has one.
  */
-// Texts whose length or emptiness depends on the language (the headline is
-// split into words, Chinese and Japanese put no space between them).
-const free = new Set(["hero.headline", "common.space"]);
+// Texts whose emptiness depends on the language:
+// Chinese and Japanese put no space between words.
+const free = new Set(["common.space"]);
 
 function compare(source: unknown, other: unknown, path: string, problems: string[]): void {
   if (free.has(path.slice(path.indexOf(".") + 1))) return;

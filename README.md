@@ -36,7 +36,7 @@ SITE_BASE=/Danamus-website/ pnpm build
 | Elenco di screenshot e video | `src/data/media.ts` |
 | Screenshot (PNG originali, ottimizzati in build) | `src/assets/media/<piattaforma>/` |
 | Video (MP4 già codificati) | `public/media/` |
-| Animazioni (GSAP, ScrollTrigger, SplitText, scroll fluido Lenis) | `src/scripts/motion.ts`; stati iniziali in `src/styles/global.css` |
+| Animazioni (CSS, senza librerie) | `src/styles/global.css` (classe `rise`), stili dei componenti, `src/scripts/cut.ts` (hero) |
 
 ## Lingue
 
@@ -62,75 +62,14 @@ Ogni media è dichiarato in `src/data/media.ts` con id, file, piattaforma, testo
 
 Per sostituire una cattura basta sovrascrivere il file con lo stesso nome e aggiornare dimensioni e data nel manifest.
 
-La landing mostra solo tre dispositivi: la demo dell'editor nell'hero (estratto `demo-match.mp4`, vedi sotto), la clip del Mac e `ios/editor.png` nella sezione "Sul telefono o sul computer". Queste, più `fullscreen.png` per l'anteprima social, sono le uniche obbligatorie (`requiredMedia`). Le altre restano nel manifest e nel repository ma la pagina non le usa: le altre sezioni sono disegnate in codice (timeline, icone, schema privacy).
-
-Catture attuali (12 nov 2026, Danamus 0.1.0 `5517d29`):
-
-- iOS, simulatore iPhone 13 (1170×2532): `ios/picker.png`, `area.png`, `analysis.png`, `editor.png`, `export.png`, `projects.png`, `fullscreen.png` (2532×1170, usata per l'anteprima social)
-- macOS (14 nov 2026, build di produzione, finestra intera 1280×800 a 1x, libreria demo): `macos/editor.png`. La clip `public/media/macos-editor.mp4` (14,5 s, poster in `macos/posters/editor.png`), mostrata nella sezione Piattaforme, è stata registrata di nuovo il 16 nov 2026 sul progetto "KIM KUM YONG vs CHRISTINA KALLBERG", con una libreria temporanea che conteneva solo quel progetto
-- Windows: ancora segnaposto (`windows/editor.png`)
-- Video (720×1558, max 15 s, registrati di nuovo il 14 nov 2026 con la barra di stato forzata a 9:41): `public/media/analysis.mp4`, `editing.mp4`, `preview.mp4`, con i poster estratti dal primo fotogramma in `ios/posters/`
-
-Da rifare quando possibile: le catture macOS a 2x su uno schermo Retina, e una cattura Windows.
-
-Comandi utili sul Mac. Per non avere notifiche nelle catture: su iOS registra solo lo schermo del simulatore (`simctl`), sul Mac registra solo la finestra dell'app (`screencapture -l` o lo script `record-window.swift`), mai lo schermo intero.
+Le riprese sono della partita **«Ben vs Ben H»** di BenSucksAtPingPong (https://www.youtube.com/watch?v=2IschurXDoQ), licenza CC BY: il credito nel footer va tenuto finché il sito le mostra. Il file `public/media/match.mp4` è il ritaglio dell'area video dell'anteprima App Store dell'app (`docs/app-store/previews/`), i poster e le miniature sono suoi fotogrammi, `ios/*.png` sono gli screenshot App Store per iPhone. `public/og.jpg` è l'immagine di anteprima social (1200×630).
 
 ```bash
-xcrun simctl status_bar booted override --time 9:41 --batteryLevel 100 --batteryState charged \
-  --cellularBars 4 --wifiBars 3 --dataNetwork wifi
-xcrun simctl io booted screenshot editor.png
-xcrun simctl io booted recordVideo --codec h264 clip.mov      # Ctrl+C per fermare
-
-screencapture -o -l<windowid> home.png                         # una sola finestra, senza ombra
-swiftc -O scripts/capture/record-window.swift -o /tmp/record-window   # compila una volta
-/tmp/record-window --list                                      # id delle finestre aperte
-/tmp/record-window <windowid> 20 editor.mov                    # solo quella finestra, alla densità dello schermo
+ffmpeg -i preview-it-886x1920-silent.mp4 -vf "crop=792:436:47:522" -an -c:v libx264 -preset slow -crf 26 \
+  -pix_fmt yuv420p -movflags +faststart public/media/match.mp4
 ```
 
-Catture desktop con una libreria demo (così nella barra laterale non compaiono progetti privati):
-
-1. Chiudi Danamus e rinomina `~/Library/Application Support/com.danamus.app` in `com.danamus.app.backup-before-captures`.
-2. Riapri l'app (parte vuota), crea il progetto demo con il video ITTF, analizza, cattura.
-3. Chiudi l'app, sposta altrove la cartella demo e rinomina il backup in `com.danamus.app`.
-
-Se ffmpeg non è installato, va bene anche quello incluso nella build dell'app (`../Danamus/src-tauri/target/release/ffmpeg`).
-
-Codifica dei video (H.264, senza audio, max 15 s, ~2 MB):
-
-```bash
-ffmpeg -i clip.mov -t 12 -vf "scale=720:1558,fps=30" -c:v libx264 -crf 26 -preset slow \
-  -pix_fmt yuv420p -an -movflags +faststart public/media/editing.mp4
-```
-
-### Demo dell'editor (hero) e timeline
-
-La demo interattiva nell'hero e la timeline della sezione "Perché" usano un progetto vero dell'app, con i segmenti rifiniti a mano: "KIM KUM YONG vs CHRISTINA KALLBERG". Per rigenerarli dopo aver cambiato i segmenti nell'app:
-
-```bash
-pnpm make:demo   # opzioni: --project "<nome>" --start 0 --end 140 --db <percorso> --ffmpeg <percorso>
-```
-
-Lo script legge il database dell'app in sola lettura (`~/Library/Application Support/com.danamus.app/danamus.db`) e il video originale indicato dal progetto, poi scrive:
-
-- `src/data/demo-project.json`: tutti i segmenti (per la timeline) e quelli dell'estratto (per la demo)
-- `public/media/demo-match.mp4`: estratto 0–140 s, 640×360, H.264 senza audio, massimo 3 MB
-- `src/assets/media/demo/poster.jpg`: un fotogramma del primo scambio
-
-I tre file vanno committati: la build non dipende dal Mac né dall'app. Usa l'ffmpeg incluso nell'app (`../Danamus/src-tauri/binaries/`) se presente.
-
-### Segnaposto
-
-Finché le catture non ci sono, ogni voce del manifest ha `placeholder: true` e punta a un'immagine "SEGNAPOSTO" generata da:
-
-```bash
-pnpm make:placeholders   # crea solo i file mancanti; --force per rigenerarli (serve ffmpeg)
-```
-
-Quando arriva una cattura reale: sovrascrivi il file, togli `placeholder: true`, metti `footage: ITTF` (o la fonte vera) e la data di cattura.
-
-### Diritti delle riprese
-
-Le catture mostrano una trasmissione ITTF/WTT (Doha 2025). Il 12 nov 2026 il proprietario del sito ha deciso di pubblicarle, quindi sono `cleared: true`. Se una ripresa non può andare online, mettila a `cleared: false`: il deploy pubblico si ferma (`pnpm check:media-rights`) finché non la sostituisci.
+Se una ripresa non può andare online, mettila a `cleared: false`: `pnpm check:media-rights` fallisce finché non la sostituisci. Le riprese di trasmissioni TV non si usano.
 
 ## Pubblicazione su Cloudflare Pages
 

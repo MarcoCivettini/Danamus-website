@@ -2,9 +2,8 @@ import type { Messages } from "./it";
 
 const fr: Messages = {
   meta: {
-    title: "Danamus · Ne regardez que le jeu de vos matchs de tennis de table",
-    description:
-      "Vous filmez le match avec votre téléphone, Danamus trouve les échanges et coupe les pauses. L'analyse se fait sur votre appareil. Bêta gratuite pour Mac et Windows, iPhone bientôt disponible.",
+    "title": "Danamus · Coupez gratuitement les pauses de vos vidéos de ping-pong",
+    "description": "Danamus trouve les échanges dans la vidéo de votre match de tennis de table (ping-pong) et retire les pauses. Analyse gratuite sur votre appareil, sans envoi. Pour Mac et Windows."
   },
   common: {
     skipToContent: "Aller au contenu",
@@ -13,179 +12,180 @@ const fr: Messages = {
     space: " ",
   },
   nav: {
-    label: "Principale",
-    howItWorks: "Comment ça marche",
-    audience: "Pour qui",
-    pricing: "Tarifs",
-    download: "Télécharger",
-    homeTop: "Danamus, retour en haut",
-    home: "Danamus, page d'accueil",
+    "label": "Principale",
+    "howItWorks": "Comment ça marche",
+    "features": "Ce qu'on en fait",
+    "faq": "Questions",
+    "pricing": "Tarifs",
+    "homeTop": "Danamus, retour en haut",
+    "home": "Danamus, page d'accueil"
   },
   footer: {
-    label: "Informations",
-    faq: "Questions fréquentes",
-    pricing: "Tarifs",
-    privacy: "Confidentialité",
-    terms: "Conditions",
-    language: "Langue",
+    "label": "Informations",
+    "download": "Télécharger",
+    "faq": "Questions fréquentes",
+    "pricing": "Tarifs",
+    "privacy": "Confidentialité",
+    "terms": "Conditions",
+    "language": "Langue",
+    "footage": "Images, coupées et recadrées :"
   },
   cta: {
-    otherVersions: "Autres versions",
-    allVersions: "Toutes les versions",
-    mac: "Télécharger pour Mac",
-    windows: "Télécharger pour Windows",
-    iphone: "Télécharger pour iPhone",
+    "short": "Télécharger",
+    "generic": "Télécharger gratuitement",
+    "mac": "Télécharger gratuitement pour Mac",
+    "windows": "Télécharger gratuitement pour Windows",
+    "macNote": "Mac avec puce Apple",
+    "other": "Autres plateformes",
+    "send": "Envoyer le lien à mon ordinateur",
+    "copied": "Lien copié"
   },
   hero: {
-    headline: ["Ne", "regardez", "que", "le", "jeu."],
-    nowrapFrom: 3,
-    lead: "Posez le téléphone sur un trépied et filmez le match. Danamus trouve les échanges et coupe les pauses, pour ne revoir que les points joués.",
-    note: "Bêta gratuite pour Mac et Windows. iPhone bientôt disponible.",
-  },
-  problem: {
-    eyebrow: "Pourquoi Danamus",
-    title: "Vingt minutes de vidéo, cinq de jeu.",
-    figures: [
-      { value: "20 min", label: "la vidéo d'un match type" },
-      { value: "5 min", label: "le temps de jeu réel" },
-      { value: "1 heure", label: "environ, pour la couper à la main" },
+    "title": "Votre match de ping-pong, sans les pauses.",
+    "lead": "Danamus coupe les temps morts tout seul. Vous gardez les plus beaux points et les partagez.",
+    "facts": [
+      "Analyse gratuite",
+      "La vidéo reste sur votre appareil",
+      "Aucun envoi"
     ],
-    body: "Se revoir est le moyen le plus rapide de comprendre comment on joue : où le service se rate, quand on reste trop loin de la table. Le problème, c'est tout le reste. Un échange dure en moyenne 3 ou 4 secondes, et entre deux points il y a des balles à ramasser, des pauses et des changements de côté. Revoir tout l'enregistrement, c'est attendre quinze minutes pour en voir cinq.",
-  },
-  timeline: {
-    duration: (m: number, s: number) => `${m} ${m === 1 ? "minute" : "minutes"} et ${s} secondes`,
-    figure: (match: string, total: string, play: string) =>
-      `Un vrai match, ${match} : ${total} de vidéo, ${play} de jeu. Le reste, ce sont des pauses.`,
-    recording: "L'enregistrement",
-    playOnly: "Le jeu seul",
-    removed: (time: string) => `−${time} de pauses`,
-    rallies: "Échanges",
-    pauses: "Pauses",
-    replay: "Revoir",
-    caption: (match: string) => `Un vrai match : ${match}. Le jeu représente environ un quart de la vidéo, comme dans un match typique.`,
+    "typical": "Match type : 20 minutes de vidéo, 5 de jeu.",
+    "removed": "−15 min de pauses"
   },
   how: {
-    eyebrow: "Comment ça marche",
-    title: "De la vidéo complète au jeu seul.",
-    lead: "Danamus fait presque tout tout seul. Si vous voulez un résultat parfait, vous peaufinez les détails dans l'éditeur.",
-    steps: [
-      { title: "Choisissez la vidéo", text: "Ouvrez l'enregistrement depuis votre téléphone ou votre ordinateur. Le fichier reste où il est." },
-      { title: "Délimitez la table", text: "Faites glisser les coins autour de la table, pour que l'analyse ne regarde que là et ignore le reste de la salle." },
+    "title": "Trois étapes, sans montage.",
+    "steps": [
       {
-        title: "Danamus trouve les échanges",
-        text: "Le modèle suit la balle image par image et sépare le jeu des pauses. Pendant ce temps, vous pouvez travailler sur d'autres projets.",
-        note: "L'analyse se fait sur votre appareil : sa vitesse dépend de sa puissance.",
+        "title": "Choisissez la vidéo",
+        "text": "Celle filmée avec votre téléphone."
       },
-      { title: "Peaufinez à la main", text: "Chaque échange est un segment sur la timeline. Vous l'allongez s'il a été coupé trop tôt, vous l'écartez si c'est une pause. L'éditeur est pensé pour les matchs de tennis de table." },
-      { title: "Exportez", text: "Vous enregistrez une vidéo avec seulement les échanges, dans Photos ou sur le disque, prête à être revue ou envoyée à vos amis." },
+      {
+        "title": "Danamus trouve les échanges",
+        "text": "Délimitez la table, l'analyse fait le reste."
+      },
+      {
+        "title": "Retouchez et exportez",
+        "text": "Une vidéo avec seulement le jeu, prête à revoir."
+      }
     ],
-    timesButton: "Durées d'analyse indicatives",
-    timesTitle: "Combien de temps dure l'analyse",
-    timesNote: "Durées indicatives : elles dépendent aussi de la durée et de la résolution de la vidéo.",
+    "shots": "Écrans de l'app sur iPhone, bientôt disponible.",
+    "timesButton": "Durées d'analyse indicatives",
+    "timesTitle": "Combien de temps dure l'analyse",
+    "timesNote": "Durées indicatives : elles dépendent aussi de la durée et de la résolution de la vidéo."
   },
   analysisTimes: [
     { device: "iPhone 13", time: "environ la moitié de la durée de la vidéo" },
     { device: "Mac mini M4", time: "environ un tiers de la durée de la vidéo" },
     { device: "PC Windows avec NVIDIA GTX 1660 Super", time: "moins de la moitié de la durée de la vidéo" },
   ],
-  audience: {
-    eyebrow: "Pour qui",
-    title: "Un téléphone, un trépied, le match.",
-    groups: [
-      { title: "Créateurs", text: "Amenez le tennis de table sur les réseaux sociaux avec des vidéos faites d'échanges, sans passer la soirée à monter." },
-      { title: "Ceux qui s'entraînent", text: "Vous vous filmez, ne revoyez que les points et comprenez quoi changer avant le prochain entraînement." },
-      { title: "Ceux qui veulent se revoir", text: "Retrouvez les meilleurs points du match entre amis et envoyez-les le soir même." },
+  features: {
+    "title": "Gardez vos plus beaux points, partagez le meilleur.",
+    "freeInBeta": "Gratuit pendant la bêta",
+    "favorites": {
+      "title": "Enregistrez vos favoris",
+      "text": "Une étoile sur les beaux échanges et vous les retrouvez sur une page.",
+      "rally": "Échange",
+      "star": "Favori, échange"
+    },
+    "vertical": {
+      "title": "Vidéos verticales pour les réseaux",
+      "text": "Le format 9:16 suit les joueurs, prêt à publier.",
+      "example": "Exemple d'export vertical."
+    },
+    "more": [
+      "Chaque échange ajustable",
+      "Transitions douces",
+      "L'app reste libre pendant l'export",
+      "Thème clair et sombre"
+    ]
+  },
+  free: {
+    "title": "Gratuit. Et votre vidéo reste chez vous.",
+    "points": [
+      {
+        "title": "Analyse gratuite",
+        "text": "Autant de matchs que vous voulez, sans minutes à acheter."
+      },
+      {
+        "title": "Aucun envoi",
+        "text": "Votre vidéo ne passe jamais par nos serveurs."
+      },
+      {
+        "title": "Sur votre appareil",
+        "text": "Sur Mac et Windows. iPhone bientôt."
+      }
     ],
-  },
-  privacy: {
-    eyebrow: "Sur votre appareil",
-    title: "Le match reste à vous.",
-    lead: "L'analyse se fait sur votre téléphone ou votre ordinateur, même avec l'offre gratuite. La vidéo ne passe pas par nos serveurs et ne quitte l'appareil que lorsque vous décidez de la partager.",
-    figure: "Schéma : la vidéo, l'analyse et la vidéo coupée restent sur votre téléphone ou ordinateur. Rien n'est envoyé sur un serveur.",
-    device: "Votre téléphone ou ordinateur",
-    flow: ["Vidéo", "Analyse", "Vidéo coupée"],
-    server: "Serveur",
-    noUpload: "Aucun envoi",
-  },
-  platforms: {
-    title: "Sur le téléphone ou l'ordinateur.",
-    lead: "Vous pouvez tout faire depuis le téléphone, de l'enregistrement à l'export. Si vous préférez un grand écran, Danamus fonctionne aussi sur Mac et Windows.",
+    "plans": "Comparer les offres"
   },
   comparison: {
-    eyebrow: "Comparaison",
-    title: "Pourquoi analyser sur votre appareil.",
-    caption: "Danamus comparé aux services d'analyse en ligne",
-    others: "Services d'analyse en ligne",
-    rows: [
-      { label: "Analyses", danamus: "Illimitées et gratuites", others: "Payantes, selon les minutes de vidéo" },
-      { label: "Envoi", danamus: "Aucun : la vidéo reste sur l'appareil", others: "Vous devez envoyer toute la vidéo" },
-      { label: "Où se fait l'analyse", danamus: "Sur votre téléphone ou ordinateur", others: "Sur leurs serveurs" },
-      { label: "Attente", danamus: "Démarre tout de suite", others: "D'abord l'envoi, puis la file d'attente" },
-      { label: "Éditeur", danamus: "Intégré, pensé pour le tennis de table", others: "Générique ou absent" },
-    ],
-  },
-  pricingTeaser: {
-    eyebrow: "Tarifs",
-    title: "Gratuit pour revoir vos matchs.",
-    lead: "Analyses illimitées, éditeur et export de la vidéo complète, tout gratuitement. Une offre Pro arrivera pour ceux qui filment et publient souvent.",
-    compare: "Comparer les offres",
+    "title": "Pourquoi ne pas l'envoyer en ligne.",
+    "caption": "Danamus face aux services d'analyse en ligne",
+    "others": "En général, en ligne",
+    "rows": [
+      {
+        "label": "Coût de l'analyse",
+        "danamus": "Gratuite, sans limite",
+        "others": "Payante, souvent à la minute"
+      },
+      {
+        "label": "Votre vidéo",
+        "danamus": "Reste sur votre appareil",
+        "others": "Doit être envoyée"
+      },
+      {
+        "label": "Lieu de l'analyse",
+        "danamus": "Sur votre téléphone ou ordinateur",
+        "others": "Sur leurs serveurs"
+      },
+      {
+        "label": "Avant de commencer",
+        "danamus": "Aucun envoi",
+        "others": "Vous attendez l'envoi"
+      }
+    ]
   },
   faq: {
-    eyebrow: "Questions fréquentes",
-    title: "Les réponses, en bref.",
+    title: "Questions fréquentes",
     items: (times: string) => [
       {
         q: "Combien coûte Danamus ?",
-        a: "Danamus est gratuit, avec des analyses illimitées : vous pouvez analyser, peaufiner et exporter autant de matchs que vous voulez. Une offre Pro avec des fonctions en plus arrivera plus tard, l'offre gratuite restera.",
+        a: "L'analyse est gratuite et illimitée. Une offre Pro avec des fonctions en plus arrivera, l'offre gratuite restera.",
+      },
+      {
+        q: "Ma vidéo est-elle envoyée en ligne ?",
+        a: "Non. L'analyse se fait sur votre appareil et la vidéo n'en sort que si vous la partagez.",
+      },
+      {
+        q: "Sur quels appareils ça marche ?",
+        a: "Mac avec puce Apple et Windows. iPhone arrive bientôt, Android est prévu ensuite. Vous pouvez filmer avec n'importe quel téléphone.",
       },
       {
         q: "Combien de temps dure l'analyse ?",
-        a: `L'analyse se fait sur votre appareil, sa vitesse dépend donc de sa puissance. Durées indicatives : ${times}.`,
+        a: "Cela dépend de votre appareil. À titre indicatif : {times}.".replace("{times}", times),
       },
       {
-        q: "L'app ne s'ouvre pas au premier lancement : que faire ?",
-        a: "Sur Mac, Danamus est signé par Apple et s'ouvre sans avertissement. Sur Windows, la bêta n'est pas encore signée par Microsoft, le système affiche donc un avertissement : sur l'avertissement « Windows a protégé votre ordinateur », choisissez « Informations complémentaires » puis « Exécuter quand même ».",
-      },
-      {
-        q: "Danamus est-il disponible pour iPhone et Android ?",
-        a: "La version iPhone arrive bientôt. La version Android est prévue après l'iPhone. En attendant, vous pouvez filmer le match avec n'importe quel téléphone et l'analyser sur Mac ou Windows.",
+        q: "Windows affiche un avertissement : que faire ?",
+        a: "La bêta Windows n'est pas encore signée. Choisissez « Informations complémentaires » puis « Exécuter quand même ».",
       },
     ],
   },
   finalCta: {
-    title: "Votre prochain match, revoyez-le sans les pauses.",
-    lead: "Danamus pour Mac et Windows, gratuit. iPhone bientôt disponible.",
+    "title": "Revoyez votre prochain match sans les pauses.",
+    "lead": "Gratuit pour Mac et Windows."
   },
-  editorDemo: {
-    label: "Démo de l'éditeur Danamus : un vrai match avec les échanges trouvés surlignés en vert. Vous pouvez mettre en pause et faire défiler la timeline.",
-    status: "Aujourd'hui · Prêt",
-    play: "Lire",
-    pause: "Pause",
-    export: "Exporter",
-    segment: "Segment {i} sur {n}",
-    segmentInText: "segment {i} sur {n}",
-    pauseInText: "pause",
-    timeline: "Timeline du match",
-    position: "{time} sur {length}, {where}",
-    startHere: "Début ici",
-    endHere: "Fin ici",
-  },
-  clip: { play: "Lire la vidéo" },
+  clip: { play: "Lire la vidéo", pause: "Mettre la vidéo en pause" },
   media: {
     placeholder: "Image provisoire, en attente de la vraie capture.",
     alt: {
-      "demo-match": "Vidéo du match Kim Kum Yong contre Christina Kallberg, dans l'éditeur de démonstration.",
-      "demo-poster": "Le match Kim Kum Yong contre Christina Kallberg pendant un échange.",
-      "clip-macos-editor": "Vidéo : dans l'éditeur sur Mac, le match défile sur le premier échange, puis on choisit le troisième dans la liste des segments.",
-      "poster-macos-editor": "Danamus sur Mac : l'éditeur du match Kim Kum Yong contre Christina Kallberg, avec les 19 échanges sur la timeline.",
-      "ios-editor": "Danamus sur iPhone : l'éditeur avec la vidéo du match, la timeline et le segment 1 sur 11.",
-      "ios-fullscreen": "Danamus sur iPhone : l'aperçu du match en plein écran.",
+      "match": "Vidéo d'un match de tennis de table sans pauses entre les échanges.",
+      "match-poster": "Un échange d'un match de tennis de table.",
+      "ios-picker": "Danamus sur iPhone : choix de la vidéo.",
+      "ios-analysis": "Danamus sur iPhone : analyse en cours.",
+      "ios-editor": "Danamus sur iPhone : l'éditeur avec les échanges sur la timeline."
     },
   },
   pricing: {
     title: "Tarifs · Danamus",
     description: "Danamus est gratuit : analyse, éditeur et export de la vidéo complète. L'offre Pro arrive bientôt.",
-    eyebrow: "Tarifs",
     heading: "Choisissez votre offre.",
     lead: "L'offre Free suffit pour revoir vos matchs. Pro ajoute des outils pour ceux qui filment et publient beaucoup.",
     download: "Télécharger Danamus",
@@ -199,6 +199,7 @@ const fr: Messages = {
           "Détection automatique des échanges",
           "Éditeur pour peaufiner chaque échange",
           "Export de la vidéo avec tous les échanges",
+          "Favoris et export vertical, gratuits pendant la bêta",
         ],
       },
       pro: {
@@ -238,6 +239,12 @@ const fr: Messages = {
       "Choisissez « Exécuter quand même » et suivez l'installation.",
     ],
     home: "Retour à l'accueil",
+  },
+  downloadAll: {
+    "title": "Télécharger Danamus · Mac et Windows",
+    "description": "Téléchargez Danamus gratuitement pour Mac et Windows. iPhone bientôt disponible.",
+    "heading": "Télécharger Danamus",
+    "lead": "Choisissez votre système."
   },
 };
 

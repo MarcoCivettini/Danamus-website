@@ -1,0 +1,101 @@
+---
+/**
+ * The one download button (spec: beta-downloads). Without JavaScript, or on an
+ * unknown system, it opens /download/. On macOS and Windows it names the system
+ * and opens its download page, which starts the file and is what analytics
+ * counts. On phones it sends the site link to a computer.
+ */
+import { site } from "../site.config";
+import { localeOf, localePath, messages } from "../i18n";
+import Icon from "./Icon.astro";
+
+interface Props {
+  /** Small button of the navigation bar: fixed label, no second link. */
+  compact?: boolean;
+  class?: string;
+}
+const { compact = false, class: className } = Astro.props;
+const locale = localeOf(Astro.url);
+const m = messages(locale).cta;
+const all = localePath(locale, "/download/");
+const targets = Object.fromEntries(site.downloads.desktop.map((d) => [d.id.split("-")[0], localePath(locale, d.href)]));
+const data = compact
+  ? { "data-compact": "" }
+  : { "data-mac": m.mac, "data-windows": m.windows, "data-send": m.send, "data-copied": m.copied, "data-mac-note": m.macNote };
+---
+<div class:list={["dl", !compact && "flex flex-col items-center gap-2", className]} data-download data-targets={JSON.stringify(targets)}>
+  <a class:list={["btn-primary dl__main", compact ? "!min-h-8 !px-4 text-caption" : "dl__main--big"]} href={all} data-dl-main {...data}>
+    {!compact && <span class="dl__icon"><Icon name="download" size={20} /></span>}
+    <span data-dl-label aria-live="polite">{compact ? m.short : m.generic}</span>
+  </a>
+  {!compact && (
+    <p class="flex flex-wrap items-center justify-center gap-x-2 text-caption text-muted">
+      <span data-dl-note hidden></span>
+      <a href={all} class="inline-flex min-h-6 items-center text-soft underline underline-offset-4 hover:text-fg" data-dl-alt hidden>{m.other}</a>
+    </p>
+  )}
+</div>
+
+<script is:inline>
+  // beta-downloads: runs right after each button is parsed, so the label is
+  // right from the first paint. Nothing is stored or sent.
+  (function () {
+    var nav = navigator;
+    var ua = nav.userAgent || "";
+    var platform = (nav.userAgentData && nav.userAgentData.platform) || "";
+    var touch = (nav.maxTouchPoints || 0) > 1;
+    var phone = /iPhone|iPad|iPod|Android/i.test(ua) || /Android/i.test(platform) || (/Macintosh/.test(ua) && touch);
+    var os = null;
+    if (!phone) {
+      if (/mac/i.test(platform) || /Macintosh/.test(ua)) os = "macos";
+      else if (/win/i.test(platform) || /Windows/.test(ua)) os = "windows";
+    }
+    document.querySelectorAll("[data-download]:not([data-ready])").forEach(function (root) {
+      root.setAttribute("data-ready", "");
+      var main = root.querySelector("[data-dl-main]");
+      var label = root.querySelector("[data-dl-label]");
+      var alt = root.querySelector("[data-dl-alt]");
+      var note = root.querySelector("[data-dl-note]");
+      var compact = main.hasAttribute("data-compact");
+      if (os) {
+        main.href = JSON.parse(root.getAttribute("data-targets"))[os];
+        if (compact) return;
+        label.textContent = main.getAttribute(os === "macos" ? "data-mac" : "data-windows");
+        alt.hidden = false;
+        if (os === "macos") {
+          note.textContent = main.getAttribute("data-mac-note") + " ·";
+          note.hidden = false;
+        }
+        return;
+      }
+      if (!phone || compact) return;
+      var url = main.href;
+      label.textContent = main.getAttribute("data-send");
+      alt.hidden = false;
+      main.addEventListener("click", function (e) {
+        var copy = function () {
+          nav.clipboard.writeText(url).then(
+            function () { label.textContent = main.getAttribute("data-copied"); main.classList.add("is-done"); },
+            function () { location.href = url; }
+          );
+        };
+        if (nav.share) {
+          e.preventDefault();
+          nav.share({ title: "Danamus", url: url }).catch(function (err) {
+            if (err && err.name !== "AbortError") location.href = url;
+          });
+        } else if (nav.clipboard) {
+          e.preventDefault();
+          copy();
+        }
+      });
+    });
+  })();
+</script>
+
+<style>
+  .dl__main--big { min-height: 56px; padding: 0 1.75rem; font-size: var(--text-body); }
+  .dl__icon { display: inline-grid; transition: translate var(--duration-fast) var(--ease-smooth-out); }
+  .dl__main:hover .dl__icon { translate: 0 3px; }
+  .dl__main.is-done { background: var(--accent); }
+</style>

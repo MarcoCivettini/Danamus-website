@@ -1,31 +1,39 @@
 ---
-import { site, withBase } from "../site.config";
+import { site } from "../site.config";
+import Logo from "./Logo.astro";
+import DownloadButton from "./DownloadButton.astro";
 import { localeOf, localePath, messages, pagePath } from "../i18n";
 
 const locale = localeOf(Astro.url);
 const m = messages(locale);
-// On the landing page section links stay "#id", so motion.ts can smooth-scroll
-// them and move focus. On other pages they point back to the landing page.
+// On the landing page section links stay "#id", so they scroll in place
+// (CSS smooth scrolling). On other pages they point back to the landing page.
 const onHome = pagePath(Astro.url) === "/";
 const section = (id: string) => (onHome ? `#${id}` : localePath(locale, `/#${id}`));
 
 const links = [
   { href: section("come-funziona"), label: m.nav.howItWorks },
-  { href: section("per-chi"), label: m.nav.audience },
+  { href: section("cosa-fai"), label: m.nav.features },
+  { href: section("faq"), label: m.nav.faq },
   { href: localePath(locale, "/prezzi/"), label: m.nav.pricing },
 ];
 ---
 <header class="glass fixed inset-x-0 top-0 z-50">
   <nav class="container-site flex h-14 items-center justify-between gap-6" aria-label={m.nav.label}>
     <a href={onHome ? "#top" : localePath(locale, "/")} class="flex items-center" aria-label={onHome ? m.nav.homeTop : m.nav.home}>
-      <img src={withBase("brand/danamus-horizontal-reversed.svg")} alt="" width="104" height="26" class="h-[26px] w-auto" />
+      <Logo variant="horizontal" width={104} height={26} class="h-[26px] w-auto" />
       {site.downloads.beta && <span class="badge-beta ml-2.5">{m.common.beta}</span>}
     </a>
     <ul class="hidden items-center gap-8 md:flex" role="list">
       {links.map((l) => (
-        <li><a href={l.href} class="inline-flex min-h-8 items-center px-1 text-caption text-soft transition-colors duration-150 hover:text-fg">{l.label}</a></li>
+        <li><a href={l.href} class="inline-flex min-h-8 items-center px-1 text-caption text-soft transition-colors duration-150 hover:text-fg nav-link">{l.label}</a></li>
       ))}
     </ul>
-    <a href={section("download")} class="btn-primary !min-h-8 !px-4 text-caption">{m.nav.download}</a>
+    <DownloadButton compact />
   </nav>
 </header>
+
+<style>
+  .nav-link { background: linear-gradient(currentColor, currentColor) no-repeat 0 85% / 0 1px; transition: background-size var(--duration-fast) var(--ease-smooth-out), color var(--duration-quick); }
+  .nav-link:hover { background-size: 100% 1px; }
+</style>

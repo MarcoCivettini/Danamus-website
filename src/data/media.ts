@@ -58,82 +58,38 @@ export type MediaEntry = z.infer<typeof Entry>;
 export type StillEntry = z.infer<typeof Still>;
 export type ClipEntry = z.infer<typeof Clip>;
 
-// Footage cleared for public use by the site owner's decision (12 Nov 2026).
-const ITTF = { source: "ITTF/WTT broadcast, Doha 2025 (Kim Kum Yong match, 2-minute clip)", cleared: true };
-const ITTF_DEMO = { source: "ITTF/WTT broadcast, Doha 2025 (Kim Kum Yong vs Christina Kallberg), excerpt 0-140 s cut by scripts/make-demo-media.mjs", cleared: true };
-const DEMO = "Excerpt of the source video of the Danamus project \"KIM KUM YONG vs CHRISTINA KALLBERG\" (segments curated by hand), shown in the site's editor demo UI";
-const NOFOOTAGE = { source: "none (no match frame visible)", cleared: true };
-const NONE = { source: "none (placeholder)", cleared: true };
-const MAC = "Danamus 0.1.0 (5517d29) desktop production build on macOS, 1x window-only capture (ScreenCaptureKit / screencapture -l), demo library";
-const IOS = "Danamus 0.1.0 (5517d29) iOS release build, iPhone 13 simulator, status bar 9:41";
-const IOS_REC = "Danamus 0.1.0 (5517d29) iOS release build, iPhone 13 simulator, status bar override 9:41/full battery, simctl recordVideo (simulated screen only)";
-const WIN = "Danamus frontend in Chromium on the Mac, Windows-style title bar (platform `other`)";
-const SHOT = "2026-11-12";
-const CLIPS = "2026-11-14";
+// Third-party footage under CC BY, credited in the footer (spec: product-media).
+const BENVSBEN = { source: "\"Ben vs Ben H\" by BenSucksAtPingPong, https://www.youtube.com/watch?v=2IschurXDoQ, CC BY; cut and cropped", cleared: true };
+const APP = "Danamus 0.2.0 on iPhone, App Store screenshot set (app repo docs/app-store)";
+const PREVIEW = "Crop of the video area of the app's App Store preview (app repo docs/app-store/previews)";
+const DAY = "2026-12-23";
 
 const raw = [
-  { kind: "still", id: "ios-picker", platform: "ios", captureSource: IOS, screen: "video picker",
-    file: "ios/picker.png", width: 1170, height: 2532, capturedAt: SHOT, footage: NOFOOTAGE,
-    alt: "Danamus su iPhone: la schermata Scegli il video della partita, mentre il modello si prepara sul dispositivo." },
-  { kind: "still", id: "ios-area", platform: "ios", captureSource: IOS, screen: "playing area",
-    file: "ios/area.png", width: 1170, height: 2532, capturedAt: SHOT, footage: ITTF,
-    alt: "Danamus su iPhone: il rettangolo dell'area di gioco attorno al tavolo, con i pulsanti Cambia video e Analizza." },
-  { kind: "still", id: "ios-analysis", platform: "ios", captureSource: IOS, screen: "analysis in progress",
-    file: "ios/analysis.png", width: 1170, height: 2532, capturedAt: SHOT, footage: NOFOOTAGE,
-    alt: "Danamus su iPhone: analisi in corso all'11%, circa 4 minuti rimanenti." },
-  { kind: "still", id: "ios-editor", platform: "ios", captureSource: IOS, screen: "editor",
-    file: "ios/editor.png", width: 1170, height: 2532, capturedAt: SHOT, footage: ITTF,
-    alt: "Danamus su iPhone: l'editor con il video della partita, la timeline e il segmento 1 di 11." },
-  { kind: "still", id: "ios-export", platform: "ios", captureSource: IOS, screen: "export completed",
-    file: "ios/export.png", width: 1170, height: 2532, capturedAt: SHOT, footage: ITTF,
-    alt: "Danamus su iPhone: esportazione completata, video salvato nel Rullino." },
-  { kind: "still", id: "ios-projects", platform: "ios", captureSource: IOS, screen: "project list",
-    file: "ios/projects.png", width: 1170, height: 2532, capturedAt: SHOT, footage: NOFOOTAGE,
-    alt: "Danamus su iPhone: l'elenco dei progetti, con quello nuovo pronto in cima." },
-  { kind: "still", id: "ios-fullscreen", platform: "ios", captureSource: IOS, screen: "full-screen preview",
-    file: "ios/fullscreen.png", width: 2532, height: 1170, capturedAt: SHOT, footage: ITTF,
-    alt: "Danamus su iPhone: l'anteprima della partita a schermo intero." },
-  { kind: "still", id: "macos-editor", platform: "macos", captureSource: MAC, screen: "editor",
-    file: "macos/editor.png", width: 1280, height: 800, capturedAt: CLIPS, footage: ITTF,
-    alt: "Danamus su Mac: l'editor con il video della partita, i dettagli del progetto con 11 sequenze e la timeline degli scambi." },
-  { kind: "still", id: "windows-editor", platform: "windows", captureSource: WIN, screen: "editor",
-    file: "windows/editor.png", width: 2880, height: 1800, capturedAt: SHOT, footage: NONE, placeholder: true,
-    alt: "Danamus su Windows: l'editor con la barra del titolo in stile Windows." },
-  { kind: "still", id: "poster-analysis", platform: "ios", captureSource: IOS_REC, screen: "analysis in progress",
-    file: "ios/posters/analysis.png", width: 720, height: 1558, capturedAt: CLIPS, footage: NOFOOTAGE,
-    alt: "Danamus su iPhone: l'analisi della partita appena partita, all'1 per cento." },
-  { kind: "still", id: "poster-editing", platform: "ios", captureSource: IOS_REC, screen: "editor",
-    file: "ios/posters/editing.png", width: 720, height: 1558, capturedAt: CLIPS, footage: ITTF,
-    alt: "Danamus su iPhone: l'editor con la timeline dei segmenti." },
-  { kind: "still", id: "poster-preview", platform: "ios", captureSource: IOS_REC, screen: "preview playback",
-    file: "ios/posters/preview.png", width: 720, height: 1558, capturedAt: CLIPS, footage: ITTF,
-    alt: "Danamus su iPhone: l'anteprima della partita montata." },
-  { kind: "still", id: "poster-macos-editor", platform: "macos", captureSource: MAC, screen: "editor",
-    file: "macos/posters/editor.png", width: 1280, height: 800, capturedAt: "2026-11-16", footage: ITTF_DEMO,
-    alt: "Danamus su Mac: l'editor della partita Kim Kum Yong contro Christina Kallberg, con i 19 scambi sulla timeline." },
-  { kind: "clip", id: "clip-analysis", platform: "ios", captureSource: IOS_REC, screen: "analysis in progress",
-    file: "analysis.mp4", poster: "poster-analysis", durationSeconds: 12, width: 720, height: 1558,
-    capturedAt: CLIPS, footage: NOFOOTAGE,
-    alt: "Video: l'analisi della partita avanza sul telefono, dall'1 al 9 per cento." },
-  { kind: "clip", id: "clip-editing", platform: "ios", captureSource: IOS_REC, screen: "editor",
-    file: "editing.mp4", poster: "poster-editing", durationSeconds: 10, width: 720, height: 1558,
-    capturedAt: CLIPS, footage: ITTF,
-    alt: "Video: nell'editor si seleziona uno scambio sulla timeline e se ne allunga la fine." },
-  { kind: "clip", id: "clip-preview", platform: "ios", captureSource: IOS_REC, screen: "preview playback",
-    file: "preview.mp4", poster: "poster-preview", durationSeconds: 15, width: 720, height: 1558,
-    capturedAt: CLIPS, footage: ITTF,
-    alt: "Video: l'anteprima riproduce la partita saltando da uno scambio all'altro, senza i tempi morti." },
-  { kind: "clip", id: "clip-macos-editor", platform: "macos", captureSource: MAC, screen: "editor",
-    file: "macos-editor.mp4", poster: "poster-macos-editor", durationSeconds: 15, width: 1280, height: 800,
-    capturedAt: "2026-11-16", footage: ITTF_DEMO,
-    alt: "Video: nell'editor su Mac la partita scorre sul primo scambio, poi si sceglie il terzo dalla lista dei segmenti." },
-  { kind: "still", id: "demo-poster", platform: "ios", captureSource: DEMO, screen: "editor demo",
-    file: "demo/poster.jpg", width: 640, height: 360, capturedAt: "2026-11-16", footage: ITTF_DEMO,
-    alt: "La partita Kim Kum Yong contro Christina Kallberg durante uno scambio." },
-  { kind: "clip", id: "demo-match", platform: "ios", captureSource: DEMO, screen: "editor demo",
-    file: "demo-match.mp4", poster: "demo-poster", role: "demo", durationSeconds: 140, width: 640, height: 360,
-    capturedAt: "2026-11-16", footage: ITTF_DEMO,
-    alt: "Video della partita Kim Kum Yong contro Christina Kallberg, nell'editor dimostrativo." },
+  { kind: "still", id: "ios-picker", platform: "ios", captureSource: APP, screen: "video picker",
+    file: "ios/picker.png", width: 1179, height: 2556, capturedAt: DAY, footage: BENVSBEN,
+    alt: "Danamus su iPhone: la schermata per scegliere il video della partita." },
+  { kind: "still", id: "ios-analysis", platform: "ios", captureSource: APP, screen: "analysis in progress",
+    file: "ios/analysis.png", width: 1179, height: 2556, capturedAt: DAY, footage: BENVSBEN,
+    alt: "Danamus su iPhone: l'analisi della partita in corso." },
+  { kind: "still", id: "ios-editor", platform: "ios", captureSource: APP, screen: "editor",
+    file: "ios/editor.png", width: 1179, height: 2556, capturedAt: DAY, footage: BENVSBEN,
+    alt: "Danamus su iPhone: l'editor con gli scambi sulla timeline e il pulsante Esporta." },
+  { kind: "still", id: "match-poster", platform: "ios", captureSource: PREVIEW, screen: "match",
+    file: "match/poster.jpg", width: 792, height: 436, capturedAt: DAY, footage: BENVSBEN,
+    alt: "Uno scambio di una partita di ping pong tra due giocatori in palestra." },
+  { kind: "still", id: "rally-9", platform: "ios", captureSource: PREVIEW, screen: "match",
+    file: "match/rally-9.jpg", width: 792, height: 436, capturedAt: DAY, footage: BENVSBEN,
+    alt: "Fotogramma di uno scambio." },
+  { kind: "still", id: "rally-16", platform: "ios", captureSource: PREVIEW, screen: "match",
+    file: "match/rally-16.jpg", width: 792, height: 436, capturedAt: DAY, footage: BENVSBEN,
+    alt: "Fotogramma di uno scambio." },
+  { kind: "still", id: "rally-23", platform: "ios", captureSource: PREVIEW, screen: "match",
+    file: "match/rally-23.jpg", width: 792, height: 436, capturedAt: DAY, footage: BENVSBEN,
+    alt: "Fotogramma di uno scambio." },
+  { kind: "clip", id: "match", platform: "ios", captureSource: PREVIEW, screen: "match",
+    file: "match.mp4", poster: "match-poster", role: "demo", durationSeconds: 29, width: 792, height: 436,
+    capturedAt: DAY, footage: BENVSBEN,
+    alt: "Video di una partita di ping pong senza pause tra uno scambio e l'altro." },
 ] as const;
 
 export const media: MediaEntry[] = z.array(Entry).parse(raw);
@@ -142,7 +98,7 @@ export const media: MediaEntry[] = z.array(Entry).parse(raw);
 // Only what the site shows is required (spec: product-media). Other manifest
 // entries (older walkthrough captures) stay available but optional.
 export const requiredMedia = [
-  "demo-match", "demo-poster", "clip-macos-editor", "poster-macos-editor", "ios-editor", "ios-fullscreen",
+  "match", "match-poster", "rally-9", "rally-16", "rally-23", "ios-picker", "ios-analysis", "ios-editor",
 ] as const;
 export type MediaId = (typeof requiredMedia)[number];
 

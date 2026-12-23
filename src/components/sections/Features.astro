@@ -1,0 +1,109 @@
+---
+/**
+ * What you can do with the match (spec: landing-page). The star buttons are a
+ * small try-it of favorites; the vertical card is an example of the 9:16
+ * export (the whole picture in the middle, blurred copies above and below).
+ */
+import { getImage } from "astro:assets";
+import Icon from "../Icon.astro";
+import { getClip, getStill } from "../../data/media";
+import { withBase } from "../../site.config";
+import { localeOf, messages } from "../../i18n";
+
+const locale = localeOf(Astro.url);
+const m = messages(locale);
+const t = m.features;
+const thumb = (id: "rally-9" | "rally-16" | "rally-23") => getImage({ src: getStill(id, locale).image, width: 240, format: "webp" });
+const rallies = [
+  { img: await thumb("rally-9"), time: "00:12", on: true },
+  { img: await thumb("rally-16"), time: "02:47", on: false },
+  { img: await thumb("rally-23"), time: "05:31", on: true },
+];
+const clip = getClip("match", locale);
+const blur = await getImage({ src: clip.posterStill.image, width: 120, format: "webp", quality: 50 });
+---
+<section id="cosa-fai" class="mt-[var(--section-gap)]" aria-labelledby="features-title">
+  <div class="container-site">
+    <h2 id="features-title" class="text-section-sm mx-auto max-w-[18ch] text-center text-balance">{t.title}</h2>
+    <p class="text-center mt-4"><span class="badge-beta">{t.freeInBeta}</span></p>
+
+    <div class="mt-12 grid gap-5 lg:grid-cols-2">
+      <article class="card rise">
+        <h3 class="text-step">{t.favorites.title}</h3>
+        <p class="text-soft mt-2 max-w-[34ch]">{t.favorites.text}</p>
+        <ul class="mt-8 grid gap-3" role="list">
+          {rallies.map((r, i) => (
+            <li class="rally">
+              <img src={r.img.src} width="240" height="132" alt="" loading="lazy" />
+              <span class="tabular font-medium whitespace-nowrap">{t.favorites.rally} {i + 1}</span>
+              <span class="tabular text-muted text-caption">{r.time}</span>
+              <button type="button" class="star" aria-pressed={String(r.on)} aria-label={`${t.favorites.star} ${i + 1}`} data-star>
+                <Icon name="star" size={22} />
+              </button>
+            </li>
+          ))}
+        </ul>
+      </article>
+
+      <article class="card rise" style="--rise:64px">
+        <h3 class="text-step">{t.vertical.title}</h3>
+        <p class="text-soft mt-2 max-w-[34ch]">{t.vertical.text}</p>
+        <figure class="mt-8 flex flex-col items-center gap-3">
+          <div class="v">
+            <img class="v__blur" src={blur.src} width="120" height="66" alt="" loading="lazy" />
+            <div class="v__video">
+              <video muted loop playsinline preload="none" width="792" height="436" poster={blur.src} aria-label={clip.alt} data-src={withBase(`media/${clip.file}`)} data-autoplay></video>
+            </div>
+          </div>
+          <figcaption class="text-caption text-muted">{t.vertical.example}</figcaption>
+        </figure>
+      </article>
+    </div>
+
+    <ul class="mt-8 flex flex-wrap justify-center gap-3" role="list">
+      {t.more.map((x) => (
+        <li class="chip"><span class="text-accent"><Icon name="check" size={16} /></span>{x}</li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<script is:inline>
+  document.querySelectorAll("[data-star]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true"));
+    });
+  });
+</script>
+
+<style>
+  .card { padding: clamp(24px, 3vw, 40px); border-radius: 24px; background: var(--card); box-shadow: 0 0 0 1px var(--border); }
+  .rally {
+    display: grid; grid-template-columns: 88px 1fr auto 44px; align-items: center; gap: 14px; padding: 8px;
+    border-radius: 14px; box-shadow: inset 0 0 0 1px var(--border);
+    transition: background-color var(--duration-quick) var(--ease-smooth-out);
+  }
+  .rally:hover { background: var(--hover); }
+  @media (max-width: 420px) { .rally { grid-template-columns: 64px 1fr auto 44px; gap: 10px; } .rally img { width: 64px; height: 40px; } }
+  .rally img { width: 88px; height: 50px; object-fit: cover; border-radius: 8px; }
+  .star { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; color: var(--muted); cursor: pointer; }
+  .star :global(svg) { transition: scale var(--duration-fast) cubic-bezier(0.34, 1.8, 0.6, 1), fill var(--duration-quick); fill: transparent; }
+  .star[aria-pressed="true"] { color: var(--accent); }
+  .star[aria-pressed="true"] :global(svg) { fill: currentColor; scale: 1.15; }
+  .star:active :global(svg) { scale: 0.85; }
+  .v { position: relative; width: min(230px, 66vw); aspect-ratio: 9 / 16; overflow: hidden; border-radius: 22px; background: #000; }
+  .v__blur { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(14px) brightness(0.55); scale: 1.2; }
+  .v__video { position: absolute; left: 0; right: 0; top: 50%; translate: 0 -50%; aspect-ratio: 5 / 4; overflow: hidden; }
+  .v__video video { width: 100%; height: 100%; object-fit: cover; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 999px;
+    font-size: var(--text-caption); font-weight: 500; box-shadow: inset 0 0 0 1px var(--border);
+  }
+  /* The picture zooms in on the players while the card scrolls into view. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .v__video { animation: follow linear both; animation-timeline: view(); animation-range: entry 20% cover 55%; }
+    }
+  }
+  @keyframes follow { from { aspect-ratio: 16 / 9; } to { aspect-ratio: 5 / 4; } }
+</style>

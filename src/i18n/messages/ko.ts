@@ -2,9 +2,8 @@ import type { Messages } from "./it";
 
 const ko: Messages = {
   meta: {
-    title: "Danamus · 탁구 경기에서 플레이만 다시 보세요",
-    description:
-      "휴대폰으로 경기를 촬영하면 Danamus가 랠리를 찾아 쉬는 시간을 잘라 냅니다. 분석은 사용자의 기기에서 이루어집니다. Mac과 Windows용 무료 베타, iPhone 버전 출시 예정.",
+    "title": "Danamus · 탁구 영상의 쉬는 시간을 무료로 잘라내기",
+    "description": "Danamus는 탁구 경기 영상에서 랠리를 찾아 쉬는 시간을 없앱니다. 분석은 무료이며 내 기기에서 실행되고 업로드가 없습니다. Mac과 Windows 지원."
   },
   common: {
     skipToContent: "본문으로 건너뛰기",
@@ -13,179 +12,180 @@ const ko: Messages = {
     space: " ",
   },
   nav: {
-    label: "주 메뉴",
-    howItWorks: "사용 방법",
-    audience: "추천 대상",
-    pricing: "요금",
-    download: "다운로드",
-    homeTop: "Danamus, 맨 위로",
-    home: "Danamus, 홈페이지",
+    "label": "주 메뉴",
+    "howItWorks": "사용 방법",
+    "features": "할 수 있는 것",
+    "faq": "자주 묻는 질문",
+    "pricing": "요금",
+    "homeTop": "Danamus, 맨 위로",
+    "home": "Danamus, 홈페이지"
   },
   footer: {
-    label: "정보",
-    faq: "자주 묻는 질문",
-    pricing: "요금",
-    privacy: "개인정보",
-    terms: "이용약관",
-    language: "언어",
+    "label": "정보",
+    "download": "다운로드",
+    "faq": "자주 묻는 질문",
+    "pricing": "요금",
+    "privacy": "개인정보",
+    "terms": "이용약관",
+    "language": "언어",
+    "footage": "사용 영상(자르고 편집함):"
   },
   cta: {
-    otherVersions: "다른 버전",
-    allVersions: "모든 버전",
-    mac: "Mac용 다운로드",
-    windows: "Windows용 다운로드",
-    iphone: "iPhone용 다운로드",
+    "short": "다운로드",
+    "generic": "무료 다운로드",
+    "mac": "Mac용 무료 다운로드",
+    "windows": "Windows용 무료 다운로드",
+    "macNote": "Apple 칩 Mac",
+    "other": "다른 플랫폼",
+    "send": "컴퓨터로 링크 보내기",
+    "copied": "링크를 복사했습니다"
   },
   hero: {
-    headline: ["플레이만", "다시", "보세요."],
-    nowrapFrom: 1,
-    lead: "휴대폰을 삼각대에 세우고 경기를 촬영하세요. Danamus가 랠리를 찾아 쉬는 시간을 잘라 내니, 실제로 플레이한 포인트만 다시 볼 수 있습니다.",
-    note: "Mac과 Windows용 무료 베타. iPhone 버전 출시 예정.",
-  },
-  problem: {
-    eyebrow: "왜 Danamus인가",
-    title: "20분짜리 영상에 플레이는 5분.",
-    figures: [
-      { value: "20분", label: "일반적인 경기 영상 길이" },
-      { value: "5분", label: "실제로 플레이하는 시간" },
-      { value: "약 1시간", label: "직접 편집하는 데 걸리는 시간" },
+    "title": "쉬는 시간 없는 나의 탁구 경기.",
+    "lead": "Danamus가 빈 시간을 알아서 잘라 냅니다. 좋은 득점만 남겨 공유하세요.",
+    "facts": [
+      "무료 분석",
+      "영상은 내 기기에만",
+      "업로드 없음"
     ],
-    body: "자신의 경기를 다시 보는 것은 내 플레이를 이해하는 가장 빠른 방법입니다. 서브가 어디서 흔들리는지, 언제 테이블에서 너무 멀리 서 있는지 알 수 있죠. 문제는 그 밖의 시간입니다. 랠리는 평균 3~4초에 불과하고, 포인트 사이에는 공 줍기, 휴식, 코트 교체가 있습니다. 녹화본 전체를 다시 보려면 5분을 보기 위해 15분을 기다려야 합니다.",
-  },
-  timeline: {
-    duration: (m: number, s: number) => `${m}분 ${s}초`,
-    figure: (match: string, total: string, play: string) =>
-      `실제 경기, ${match}: 영상 ${total}, 플레이 ${play}. 나머지는 모두 쉬는 시간입니다.`,
-    recording: "전체 녹화",
-    playOnly: "플레이만",
-    removed: (time: string) => `쉬는 시간 −${time}`,
-    rallies: "랠리",
-    pauses: "쉬는 시간",
-    replay: "다시 보기",
-    caption: (match: string) => `실제 경기: ${match}. 일반적인 경기처럼 플레이는 영상의 약 4분의 1입니다.`,
+    "typical": "일반적인 경기: 영상 20분 중 플레이 5분.",
+    "removed": "쉬는 시간 −15분"
   },
   how: {
-    eyebrow: "사용 방법",
-    title: "전체 영상에서 플레이만.",
-    lead: "Danamus가 거의 모든 것을 알아서 처리합니다. 완벽한 결과를 원한다면 편집기에서 세부 사항을 다듬으면 됩니다.",
-    steps: [
-      { title: "영상 선택", text: "휴대폰이나 컴퓨터에서 녹화 영상을 엽니다. 파일은 원래 위치에 그대로 있습니다." },
-      { title: "테이블 표시", text: "테이블 주위로 모서리를 끌어 놓으면 분석이 그 영역만 보고 나머지 공간은 무시합니다." },
+    "title": "편집 없이 세 단계.",
+    "steps": [
       {
-        title: "Danamus가 랠리를 찾습니다",
-        text: "모델이 프레임마다 공을 추적해 플레이와 쉬는 시간을 구분합니다. 그동안 다른 프로젝트 작업을 할 수 있습니다.",
-        note: "분석은 사용자의 기기에서 이루어지므로 속도는 기기 성능에 따라 달라집니다.",
+        "title": "영상 선택",
+        "text": "휴대폰으로 촬영한 영상을 고릅니다."
       },
-      { title: "직접 다듬기", text: "각 랠리는 타임라인의 세그먼트입니다. 너무 일찍 잘렸다면 늘리고, 쉬는 시간이라면 제외하세요. 편집기는 탁구 경기를 위해 만들어졌습니다." },
-      { title: "내보내기", text: "랠리만 담긴 영상을 사진 앱이나 디스크에 저장해 다시 보거나 친구에게 보낼 수 있습니다." },
+      {
+        "title": "랠리 자동 검출",
+        "text": "탁구대만 표시하면 나머지는 분석이 합니다."
+      },
+      {
+        "title": "다듬고 내보내기",
+        "text": "플레이만 담긴 영상이 완성됩니다."
+      }
     ],
-    timesButton: "예상 분석 시간",
-    timesTitle: "분석에 걸리는 시간",
-    timesNote: "예상 시간이며, 영상의 길이와 해상도에 따라서도 달라집니다.",
+    "shots": "iPhone 앱 화면입니다(출시 예정).",
+    "timesButton": "예상 분석 시간",
+    "timesTitle": "분석에 걸리는 시간",
+    "timesNote": "예상 시간이며, 영상의 길이와 해상도에 따라서도 달라집니다."
   },
   analysisTimes: [
     { device: "iPhone 13", time: "영상 길이의 약 절반" },
     { device: "Mac mini M4", time: "영상 길이의 약 3분의 1" },
     { device: "NVIDIA GTX 1660 Super 탑재 Windows PC", time: "영상 길이의 절반 미만" },
   ],
-  audience: {
-    eyebrow: "추천 대상",
-    title: "휴대폰, 삼각대, 그리고 경기.",
-    groups: [
-      { title: "크리에이터", text: "편집에 저녁 시간을 쓰지 않고도 랠리로 채운 영상으로 탁구를 SNS에 소개하세요." },
-      { title: "훈련하는 사람", text: "자신을 촬영해 포인트만 다시 보고, 다음 훈련 전에 무엇을 바꿔야 할지 파악하세요." },
-      { title: "경기를 다시 보고 싶은 사람", text: "친구들과 한 경기의 베스트 포인트를 찾아 그날 저녁 바로 보내 주세요." },
+  features: {
+    "title": "좋은 득점은 남기고, 멋진 장면만 공유하세요.",
+    "freeInBeta": "베타 기간 무료",
+    "favorites": {
+      "title": "즐겨찾기 저장",
+      "text": "멋진 랠리에 별을 달면 한 페이지에 모입니다.",
+      "rally": "랠리",
+      "star": "즐겨찾기, 랠리"
+    },
+    "vertical": {
+      "title": "SNS용 세로 영상",
+      "text": "9:16 화면이 선수를 따라가 바로 올릴 수 있습니다.",
+      "example": "세로 내보내기 예시."
+    },
+    "more": [
+      "랠리별 조정",
+      "부드러운 전환",
+      "내보내는 동안에도 앱 사용",
+      "라이트·다크 테마"
+    ]
+  },
+  free: {
+    "title": "무료. 영상은 내 곁에.",
+    "points": [
+      {
+        "title": "무료 분석",
+        "text": "원하는 만큼. 분 단위 구매가 없습니다."
+      },
+      {
+        "title": "업로드 없음",
+        "text": "영상은 당사 서버를 거치지 않습니다."
+      },
+      {
+        "title": "내 기기에서",
+        "text": "Mac과 Windows 지원. iPhone 출시 예정."
+      }
     ],
-  },
-  privacy: {
-    eyebrow: "내 기기에서",
-    title: "경기는 온전히 당신의 것.",
-    lead: "무료 요금제에서도 분석은 사용자의 휴대폰이나 컴퓨터에서 이루어집니다. 영상은 저희 서버를 거치지 않으며, 공유하기로 결정할 때만 기기 밖으로 나갑니다.",
-    figure: "도식: 영상, 분석, 잘라 낸 영상이 모두 사용자의 휴대폰이나 컴퓨터에 남습니다. 서버에는 아무것도 업로드되지 않습니다.",
-    device: "내 휴대폰 또는 컴퓨터",
-    flow: ["영상", "분석", "잘라 낸 영상"],
-    server: "서버",
-    noUpload: "업로드 없음",
-  },
-  platforms: {
-    title: "휴대폰에서도, 컴퓨터에서도.",
-    lead: "촬영부터 내보내기까지 모두 휴대폰에서 할 수 있습니다. 큰 화면이 좋다면 Danamus는 Mac과 Windows에서도 사용할 수 있습니다.",
+    "plans": "요금제 비교"
   },
   comparison: {
-    eyebrow: "비교",
-    title: "내 기기에서 분석해야 하는 이유.",
-    caption: "Danamus와 온라인 분석 서비스 비교",
-    others: "온라인 분석 서비스",
-    rows: [
-      { label: "분석", danamus: "무제한 무료", others: "영상 분량에 따라 유료" },
-      { label: "업로드", danamus: "없음: 영상은 기기에 그대로", others: "영상 전체를 업로드해야 함" },
-      { label: "분석 위치", danamus: "내 휴대폰 또는 컴퓨터", others: "서비스 업체의 서버" },
-      { label: "대기", danamus: "바로 시작", others: "업로드 후 대기열" },
-      { label: "편집기", danamus: "내장, 탁구 전용 설계", others: "범용이거나 없음" },
-    ],
-  },
-  pricingTeaser: {
-    eyebrow: "요금",
-    title: "내 경기를 다시 보는 데는 무료.",
-    lead: "무제한 분석, 편집기, 전체 영상 내보내기까지 모두 무료입니다. 자주 촬영하고 게시하는 분들을 위한 Pro 요금제도 곧 출시됩니다.",
-    compare: "요금제 비교",
+    "title": "온라인에 올리지 않는 이유.",
+    "caption": "Danamus와 온라인 분석 서비스 비교",
+    "others": "일반적인 온라인 서비스",
+    "rows": [
+      {
+        "label": "분석 비용",
+        "danamus": "무료, 제한 없음",
+        "others": "유료, 주로 분 단위"
+      },
+      {
+        "label": "내 영상",
+        "danamus": "내 기기에 남음",
+        "others": "업로드해야 함"
+      },
+      {
+        "label": "분석 위치",
+        "danamus": "내 휴대폰 또는 컴퓨터",
+        "others": "업체 서버"
+      },
+      {
+        "label": "시작하기 전",
+        "danamus": "업로드 없음",
+        "others": "업로드를 기다림"
+      }
+    ]
   },
   faq: {
-    eyebrow: "자주 묻는 질문",
-    title: "간단히 답해 드립니다.",
+    title: "자주 묻는 질문",
     items: (times: string) => [
       {
-        q: "Danamus는 얼마인가요?",
-        a: "Danamus는 무료이며 분석도 무제한입니다. 원하는 만큼 경기를 분석하고 다듬고 내보낼 수 있습니다. 앞으로 추가 기능이 있는 Pro 요금제가 나오지만 무료 요금제는 그대로 유지됩니다.",
+        q: "Danamus는 유료인가요?",
+        a: "분석은 무료이며 제한이 없습니다. 추가 기능이 있는 Pro 요금제가 나올 예정이며 무료 요금제는 유지됩니다.",
+      },
+      {
+        q: "영상이 업로드되나요?",
+        a: "아니요. 분석은 내 기기에서 이루어지며, 공유하지 않는 한 영상은 나가지 않습니다.",
+      },
+      {
+        q: "어떤 기기에서 되나요?",
+        a: "Apple 칩 Mac과 Windows입니다. iPhone은 곧 출시되며 Android는 그 이후 예정입니다. 촬영은 어떤 휴대폰이든 됩니다.",
       },
       {
         q: "분석은 얼마나 걸리나요?",
-        a: `분석은 사용자의 기기에서 이루어지므로 속도는 기기 성능에 따라 달라집니다. 예상 시간: ${times}.`,
+        a: "기기에 따라 다릅니다. 대략: {times}.".replace("{times}", times),
       },
       {
-        q: "처음 실행할 때 앱이 열리지 않아요. 어떻게 하나요?",
-        a: "Mac에서는 Danamus가 Apple의 서명을 받아 경고 없이 열립니다. Windows에서는 베타가 아직 Microsoft의 서명을 받지 않아 시스템이 경고를 표시합니다. 'Windows의 PC 보호' 경고에서 '추가 정보'를 선택한 뒤 '실행'을 선택하세요.",
-      },
-      {
-        q: "Danamus를 iPhone과 Android에서도 쓸 수 있나요?",
-        a: "iPhone 버전은 곧 출시됩니다. Android 버전은 iPhone 버전 이후로 계획되어 있습니다. 지금은 어떤 휴대폰으로든 경기를 촬영해 Mac이나 Windows에서 분석할 수 있습니다.",
+        q: "Windows 경고가 뜨면?",
+        a: "Windows 베타는 아직 서명되지 않았습니다. \"추가 정보\"를 누른 뒤 \"실행\"을 선택하세요.",
       },
     ],
   },
   finalCta: {
-    title: "다음 경기는 쉬는 시간 없이 다시 보세요.",
-    lead: "Mac과 Windows용 Danamus, 무료. iPhone 버전 출시 예정.",
+    "title": "다음 경기는 쉬는 시간 없이 보세요.",
+    "lead": "Mac과 Windows에서 무료."
   },
-  editorDemo: {
-    label: "Danamus 편집기 데모: 실제 경기에서 찾은 랠리가 초록색으로 표시됩니다. 일시 정지하거나 타임라인을 스크롤할 수 있습니다.",
-    status: "오늘 · 완료",
-    play: "재생",
-    pause: "일시 정지",
-    export: "내보내기",
-    segment: "세그먼트 {i}/{n}",
-    segmentInText: "세그먼트 {i}/{n}",
-    pauseInText: "쉬는 시간",
-    timeline: "경기 타임라인",
-    position: "{time} / {length}, {where}",
-    startHere: "여기서 시작",
-    endHere: "여기서 끝",
-  },
-  clip: { play: "영상 재생" },
+  clip: { play: "영상 재생", pause: "영상 일시정지" },
   media: {
     placeholder: "임시 이미지이며 실제 캡처로 교체될 예정입니다.",
     alt: {
-      "demo-match": "데모 편집기에 표시된 김금용 대 크리스티나 칼베리 경기 영상.",
-      "demo-poster": "랠리 중인 김금용 대 크리스티나 칼베리 경기.",
-      "clip-macos-editor": "영상: Mac 편집기에서 첫 번째 랠리가 재생된 뒤 세그먼트 목록에서 세 번째 랠리를 선택합니다.",
-      "poster-macos-editor": "Mac용 Danamus: 김금용 대 크리스티나 칼베리 경기의 편집기, 타임라인에 19개의 랠리.",
-      "ios-editor": "iPhone용 Danamus: 경기 영상, 타임라인, 세그먼트 1/11이 표시된 편집기.",
-      "ios-fullscreen": "iPhone용 Danamus: 경기의 전체 화면 미리보기.",
+      "match": "랠리 사이의 쉬는 시간이 없는 탁구 경기 영상.",
+      "match-poster": "탁구 경기의 랠리.",
+      "ios-picker": "iPhone의 Danamus: 영상 선택.",
+      "ios-analysis": "iPhone의 Danamus: 분석 중.",
+      "ios-editor": "iPhone의 Danamus: 타임라인에 랠리가 표시된 편집기."
     },
   },
   pricing: {
     title: "요금 · Danamus",
     description: "Danamus는 무료입니다. 분석, 편집기, 전체 영상 내보내기를 사용할 수 있습니다. Pro 요금제는 출시 예정입니다.",
-    eyebrow: "요금",
     heading: "요금제를 선택하세요.",
     lead: "내 경기를 다시 보는 데는 Free 요금제로 충분합니다. Pro는 많이 촬영하고 게시하는 분들을 위한 도구를 더합니다.",
     download: "Danamus 다운로드",
@@ -199,6 +199,7 @@ const ko: Messages = {
           "랠리 자동 감지",
           "랠리별로 다듬을 수 있는 편집기",
           "모든 랠리를 담은 영상 내보내기",
+          "즐겨찾기와 세로 내보내기(베타 기간 무료)",
         ],
       },
       pro: {
@@ -238,6 +239,12 @@ const ko: Messages = {
       "'실행'을 선택하고 설치를 진행합니다.",
     ],
     home: "홈으로 돌아가기",
+  },
+  downloadAll: {
+    "title": "Danamus 다운로드 · Mac, Windows",
+    "description": "Mac과 Windows용 Danamus를 무료로 받으세요. iPhone 출시 예정.",
+    "heading": "Danamus 다운로드",
+    "lead": "사용하는 시스템을 고르세요."
   },
 };
 

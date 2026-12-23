@@ -2,28 +2,43 @@
 import Base from "../layouts/Base.astro";
 import Nav from "../components/Nav.astro";
 import Hero from "../components/sections/Hero.astro";
-import Problem from "../components/sections/Problem.astro";
 import HowItWorks from "../components/sections/HowItWorks.astro";
-import Audience from "../components/sections/Audience.astro";
-import Privacy from "../components/sections/Privacy.astro";
-import Platforms from "../components/sections/Platforms.astro";
-import PricingTeaser from "../components/sections/PricingTeaser.astro";
-import FinalCta from "../components/sections/FinalCta.astro";
+import Features from "../components/sections/Features.astro";
+import Free from "../components/sections/Free.astro";
 import Comparison from "../components/sections/Comparison.astro";
 import Faq from "../components/sections/Faq.astro";
+import FinalCta from "../components/sections/FinalCta.astro";
 import Footer from "../components/Footer.astro";
+import { site } from "../site.config";
+import { localeInfo, localeOf, messages } from "../i18n";
+
+// site-publishing: structured data, without ratings or invented numbers.
+const locale = localeOf(Astro.url);
+const m = messages(locale);
+const home = new URL(Astro.url.pathname, Astro.site).href;
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: site.name,
+  url: home,
+  description: m.meta.description,
+  inLanguage: localeInfo[locale].tag,
+  applicationCategory: "MultimediaApplication",
+  operatingSystem: "macOS, Windows",
+  offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
+  downloadUrl: new URL("download/", home).href,
+  image: new URL("/og.jpg", Astro.site).href,
+};
 ---
 <Base>
+  <script is:inline type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd).replace(/</g, "\\u003c")} />
   <Nav />
   <main id="main">
     <Hero />
-    <Problem />
     <HowItWorks />
-    <Audience />
-    <Privacy />
-    <Platforms />
+    <Features />
+    <Free />
     <Comparison />
-    <PricingTeaser />
     <Faq />
     <FinalCta />
   </main>
