@@ -97,7 +97,7 @@ const fr: Messages = {
     "points": [
       {
         "title": "Analyse gratuite",
-        "text": "Pendant la bêta, autant de matchs que vous voulez, sans minutes à acheter."
+        "text": "Autant de matchs que vous voulez, sans minutes à acheter."
       },
       {
         "title": "Aucun envoi",
@@ -117,7 +117,7 @@ const fr: Messages = {
     "rows": [
       {
         "label": "Coût de l'analyse",
-        "danamus": "Gratuite et sans limite en bêta",
+        "danamus": "Gratuite, sans limite",
         "others": "Payante, souvent à la minute"
       },
       {
@@ -142,7 +142,7 @@ const fr: Messages = {
     items: (times: string) => [
       {
         q: "Combien coûte Danamus ?",
-        a: "Pendant la bêta, l'analyse est gratuite et illimitée. Une offre Pro arrivera : l'offre gratuite restera, mais pourra avoir des limites.",
+        a: "L'analyse est gratuite et illimitée. Une offre Pro avec des fonctions en plus arrivera, l'offre gratuite restera.",
       },
       {
         q: "Ma vidéo est-elle envoyée en ligne ?",
@@ -192,7 +192,7 @@ const fr: Messages = {
   },
   pricing: {
     title: "Tarifs · Danamus",
-    description: "Pendant la bêta, Danamus est gratuit : analyse, éditeur et export de la vidéo complète. L'offre Pro arrive bientôt.",
+    description: "Danamus est gratuit : analyse, éditeur et export de la vidéo complète. L'offre Pro arrive bientôt.",
     heading: "Choisissez votre offre.",
     lead: "L'offre Free suffit pour revoir vos matchs. Pro ajoute des outils pour ceux qui filment et publient beaucoup.",
     download: "Télécharger Danamus",
@@ -202,7 +202,7 @@ const fr: Messages = {
       free: {
         intro: null,
         features: [
-          "Analyses illimitées pendant la bêta",
+          "Analyses illimitées",
           "Détection automatique des échanges",
           "Éditeur pour peaufiner chaque échange",
           "Export de la vidéo avec tous les échanges",

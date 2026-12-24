@@ -1,12 +1,12 @@
 ## Why
 
-The app can now limit optional features remotely (app change `limit-features-remotely`). The site has to publish the rules file and disclose it before the app version that reads it is released.
+The app reads a configuration file from the site (app change `limit-features-remotely`). The site has to publish it and describe the request in the privacy notice before that app version is released.
 
 ## What Changes
 
 - Publish `/app/policy-v1.json` with no rules.
-- Privacy notice: the rules check. Terms: every feature, analysis and export included, may later be limited.
-- "Unlimited" is said only of the beta (free section, comparison, FAQ, pricing).
+- Privacy notice: the request the app makes.
+- No change to pricing, the free-analysis claims or the terms (Marco's choice).
 
 ## Capabilities
 
@@ -16,5 +16,4 @@ The app can now limit optional features remotely (app change `limit-features-rem
 
 ### Modified Capabilities
 
-- `legal-pages`: privacy notice and terms describe the rules.
-- `landing-page`: unlimited use is tied to the beta.
+- `legal-pages`: the privacy notice describes the request.

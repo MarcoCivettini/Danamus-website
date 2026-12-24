@@ -97,7 +97,7 @@ const de: Messages = {
     "points": [
       {
         "title": "Kostenlose Analyse",
-        "text": "Während der Beta so viele Matches, wie du willst, ohne Minutenpakete."
+        "text": "So viele Matches, wie du willst, ohne Minutenpakete."
       },
       {
         "title": "Kein Upload",
@@ -117,7 +117,7 @@ const de: Messages = {
     "rows": [
       {
         "label": "Kosten der Analyse",
-        "danamus": "In der Beta kostenlos und ohne Limit",
+        "danamus": "Kostenlos, ohne Limit",
         "others": "Kostenpflichtig, oft nach Minuten"
       },
       {
@@ -142,7 +142,7 @@ const de: Messages = {
     items: (times: string) => [
       {
         q: "Was kostet Danamus?",
-        a: "Während der Beta ist die Analyse kostenlos und unbegrenzt. Später kommt ein Pro-Tarif: Der kostenlose bleibt, kann aber Limits bekommen.",
+        a: "Die Analyse ist kostenlos und unbegrenzt. Später kommt ein Pro-Tarif mit Extras, der kostenlose bleibt.",
       },
       {
         q: "Wird mein Video hochgeladen?",
@@ -192,7 +192,7 @@ const de: Messages = {
   },
   pricing: {
     title: "Preise · Danamus",
-    description: "Während der Beta ist Danamus kostenlos: Analyse, Editor und Export des ganzen Videos. Der Pro-Tarif folgt bald.",
+    description: "Danamus ist kostenlos: Analyse, Editor und Export des ganzen Videos. Der Pro-Tarif folgt bald.",
     heading: "Wähle deinen Tarif.",
     lead: "Der Free-Tarif reicht, um deine Matches nochmal zu sehen. Pro bietet zusätzliche Werkzeuge für alle, die viel aufnehmen und veröffentlichen.",
     download: "Danamus herunterladen",
@@ -202,7 +202,7 @@ const de: Messages = {
       free: {
         intro: null,
         features: [
-          "Unbegrenzte Analysen während der Beta",
+          "Unbegrenzte Analysen",
           "Automatische Erkennung der Ballwechsel",
           "Editor zum Nachbessern jedes Ballwechsels",
           "Export des Videos mit allen Ballwechseln",

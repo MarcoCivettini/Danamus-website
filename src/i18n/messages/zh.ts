@@ -97,7 +97,7 @@ const zh: Messages = {
     "points": [
       {
         "title": "分析免费",
-        "text": "测试期间想分析多少场都行，无需购买分钟数。"
+        "text": "想分析多少场都行，无需购买分钟数。"
       },
       {
         "title": "无需上传",
@@ -117,7 +117,7 @@ const zh: Messages = {
     "rows": [
       {
         "label": "分析费用",
-        "danamus": "测试期间免费、不限量",
+        "danamus": "免费，不限量",
         "others": "收费，常按分钟计"
       },
       {
@@ -142,7 +142,7 @@ const zh: Messages = {
     items: (times: string) => [
       {
         q: "Danamus 收费吗？",
-        a: "测试期间分析免费且不限量。以后会推出 Pro 方案：免费方案保留，但可能设有限制。",
+        a: "分析免费且不限量。以后会推出功能更多的 Pro 方案，免费方案保留。",
       },
       {
         q: "我的视频会上传吗？",
@@ -192,7 +192,7 @@ const zh: Messages = {
   },
   pricing: {
     title: "价格 · Danamus",
-    description: "测试期间 Danamus 免费：分析、编辑器和完整视频导出。Pro 方案即将推出。",
+    description: "Danamus 免费：分析、编辑器和完整视频导出。Pro 方案即将推出。",
     heading: "选择你的方案。",
     lead: "回看自己的比赛，Free 方案就足够了。Pro 为经常录制和发布视频的用户增加了更多工具。",
     download: "下载 Danamus",
@@ -202,7 +202,7 @@ const zh: Messages = {
       free: {
         intro: null,
         features: [
-          "无限次分析（测试期间）",
+          "无限次分析",
           "自动识别回合",
           "可逐个微调回合的编辑器",
           "导出包含所有回合的视频",

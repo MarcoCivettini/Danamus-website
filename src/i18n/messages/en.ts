@@ -97,7 +97,7 @@ const en: Messages = {
     "points": [
       {
         "title": "Free analysis",
-        "text": "During the beta, as many matches as you like, no minutes to buy."
+        "text": "As many matches as you like, no minutes to buy."
       },
       {
         "title": "No upload",
@@ -117,7 +117,7 @@ const en: Messages = {
     "rows": [
       {
         "label": "Cost of analysis",
-        "danamus": "Free and unlimited in beta",
+        "danamus": "Free, no limits",
         "others": "Paid, often by the minute"
       },
       {
@@ -142,7 +142,7 @@ const en: Messages = {
     items: (times: string) => [
       {
         q: "How much does Danamus cost?",
-        a: "During the beta, analysis is free and unlimited. A Pro plan will come later: the free plan stays, but it may have limits.",
+        a: "Analysis is free and unlimited. A Pro plan with extra features will come later; the free one stays.",
       },
       {
         q: "Is my video uploaded?",
@@ -192,7 +192,7 @@ const en: Messages = {
   },
   pricing: {
     title: "Pricing · Danamus",
-    description: "Danamus is free during the beta: analysis, editor and export of the full video. The Pro plan is coming soon.",
+    description: "Danamus is free: analysis, editor and export of the full video. The Pro plan is coming soon.",
     heading: "Choose your plan.",
     lead: "The Free plan is all you need to watch your matches again. Pro adds tools for people who record and publish a lot.",
     download: "Download Danamus",
@@ -202,7 +202,7 @@ const en: Messages = {
       free: {
         intro: null,
         features: [
-          "Unlimited analyses during the beta",
+          "Unlimited analyses",
           "Automatic rally detection",
           "Editor to fine-tune every rally",
           "Export of the video with all the rallies",

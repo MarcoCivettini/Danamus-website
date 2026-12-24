@@ -1,3 +1,3 @@
 - [x] 1.1 Add `public/app/policy-v1.json` with no rules
-- [x] 1.2 Privacy and terms in 10 languages, legal date
+- [x] 1.2 Privacy notice in 10 languages, legal date
 - [x] 1.3 Build

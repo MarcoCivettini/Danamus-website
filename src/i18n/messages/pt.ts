@@ -97,7 +97,7 @@ const pt: Messages = {
     "points": [
       {
         "title": "Análise grátis",
-        "text": "Durante o beta, quantas partidas quiser, sem comprar minutos."
+        "text": "Quantas partidas quiser, sem comprar minutos."
       },
       {
         "title": "Sem upload",
@@ -117,7 +117,7 @@ const pt: Messages = {
     "rows": [
       {
         "label": "Custo da análise",
-        "danamus": "Grátis e sem limites no beta",
+        "danamus": "Grátis, sem limites",
         "others": "Paga, muitas vezes por minuto"
       },
       {
@@ -142,7 +142,7 @@ const pt: Messages = {
     items: (times: string) => [
       {
         q: "Quanto custa o Danamus?",
-        a: "Durante o beta, a análise é grátis e ilimitada. No futuro haverá um plano Pro: o gratuito continua, mas poderá ter limites.",
+        a: "A análise é grátis e ilimitada. No futuro haverá um plano Pro com recursos extras; o gratuito continua.",
       },
       {
         q: "Meu vídeo é enviado para a internet?",
@@ -192,7 +192,7 @@ const pt: Messages = {
   },
   pricing: {
     title: "Preços · Danamus",
-    description: "Durante o beta o Danamus é grátis: análise, editor e exportação do vídeo completo. O plano Pro chega em breve.",
+    description: "O Danamus é grátis: análise, editor e exportação do vídeo completo. O plano Pro chega em breve.",
     heading: "Escolha seu plano.",
     lead: "O plano Free basta para rever suas partidas. O Pro adiciona ferramentas para quem grava e publica muito.",
     download: "Baixar o Danamus",
@@ -202,7 +202,7 @@ const pt: Messages = {
       free: {
         intro: null,
         features: [
-          "Análises ilimitadas durante o beta",
+          "Análises ilimitadas",
           "Detecção automática das trocas de bola",
           "Editor para ajustar cada troca de bola",
           "Exportação do vídeo com todas as trocas de bola",
