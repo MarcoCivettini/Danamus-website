@@ -74,3 +74,10 @@ The site SHALL support HTTP redirects (status 301 or 302) from a path on `danamu
 #### Scenario: Adding a redirect
 - **WHEN** a redirect from `/prova-redirect` to `https://danamus.com/prezzi/` is declared in that file and deployed
 - **THEN** a request to `https://danamus.com/prova-redirect` answers with an HTTP redirect to `https://danamus.com/prezzi/`
+
+### Requirement: Search engines get the site's structure
+The site SHALL serve a `robots.txt`, a `sitemap.xml` listing every indexed page with its language alternates, a `404.html` for unknown URLs, and `SoftwareApplication` structured data on the landing page without ratings.
+
+#### Scenario: Unknown URL
+- **WHEN** a visitor requests a URL that does not exist
+- **THEN** the response is the not-found page with status 404

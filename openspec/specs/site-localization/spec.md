@@ -74,3 +74,10 @@ Prices and dates on the site SHALL be formatted for the page language.
 #### Scenario: Price in English
 - **WHEN** the English pricing page shows the Free plan
 - **THEN** the price is written in English format (for example "€0")
+
+### Requirement: The default language version is English for search engines
+The `x-default` alternate of every indexed page SHALL point to the English version.
+
+#### Scenario: Unsupported language
+- **WHEN** a search engine reads the alternates of a page
+- **THEN** `x-default` is the `/en/` URL

@@ -4,7 +4,8 @@
  * requested after the page has loaded; with motion allowed it autoplays muted
  * while the hero is in view, and never resumes on its own after a manual pause.
  */
-type Segment = { start: number; end: number };
+/** start/end: place on the match timeline; v: where the rally starts in the video, which holds the rallies only. */
+type Segment = { start: number; end: number; v: number };
 
 const MOTION = window.matchMedia("(prefers-reduced-motion: no-preference)");
 
@@ -57,22 +58,19 @@ function setup(root: HTMLElement) {
     }
   }
 
-  // Playback shows only the valid segments: at the end of one (or from a
-  // pause) it jumps to the start of the next, after the last back to the first.
-  const EDGE = 0.04;
-  const nextStart = (s: number) => (segments.find((g) => g.start > s + EDGE - 0.001) ?? segments[0]).start;
-  const skipPauses = () => {
-    if (video.seeking) return;
-    const now = video.currentTime;
-    const i = segmentAt(now);
-    if (i >= 0 && now < segments[i].end - EDGE) return;
-    t = nextStart(i >= 0 ? segments[i].end : now);
-    video.currentTime = t;
+  // The video holds the rallies back to back, so playback jumps over the
+  // pauses by itself; these two map between video time and timeline time.
+  const videoTime = (s: number) => {
+    const g = segments.find((x) => s < x.end) ?? segments[0];
+    return g.v + Math.max(s - g.start, 0);
+  };
+  const timelineTime = (v: number) => {
+    const g = segments.findLast((x) => v >= x.v - 0.001) ?? segments[0];
+    return Math.min(g.start + v - g.v, g.end - 0.01);
   };
 
   const tick = () => {
-    skipPauses();
-    if (!video.seeking) t = video.currentTime;
+    if (!video.seeking) t = timelineTime(video.currentTime);
     render();
     raf = requestAnimationFrame(tick);
   };
@@ -93,14 +91,14 @@ function setup(root: HTMLElement) {
     attached = true;
     video.muted = true;
     video.src = root.dataset.src!;
-    video.currentTime = t;
+    video.currentTime = videoTime(t);
   }
   async function start() {
     attach();
     try {
       // Starting from a pause: begin at the next segment.
-      if (segmentAt(t) < 0) t = nextStart(t);
-      if (Math.abs(video.currentTime - t) > 0.05) video.currentTime = t;
+      if (segmentAt(t) < 0) t = (segments.find((g) => g.start > t) ?? segments[0]).start;
+      if (Math.abs(video.currentTime - videoTime(t)) > 0.05) video.currentTime = videoTime(t);
       render(true);
       await video.play();
     } catch {
@@ -112,8 +110,8 @@ function setup(root: HTMLElement) {
     t = clamp(s);
     if (attached) {
       const v = video as HTMLVideoElement & { fastSeek?: (s: number) => void };
-      if (v.fastSeek && !announce) v.fastSeek(t);
-      else video.currentTime = t;
+      if (v.fastSeek && !announce) v.fastSeek(videoTime(t));
+      else video.currentTime = videoTime(t);
     }
     render(announce);
   }

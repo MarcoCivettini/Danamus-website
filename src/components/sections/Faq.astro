@@ -6,15 +6,10 @@ const m = messages(localeOf(Astro.url));
 const times = m.analysisTimes.map((t) => `${t.device}: ${t.time}`).join("; ");
 const faqs = m.faq.items(times);
 ---
-<section id="faq" class="mt-[var(--section-gap)]" aria-labelledby="faq-title">
+<section id="faq" class="section" aria-labelledby="faq-title">
   <div class="container-site">
-    <header class="text-center">
-      <p class="eyebrow" data-reveal>{m.faq.eyebrow}</p>
-      <h2 id="faq-title" class="text-section-sm mx-auto mt-4 max-w-[18ch] text-balance" data-split>
-        {m.faq.title}
-      </h2>
-    </header>
-    <div class="faq mt-12 lg:mt-16" data-reveal style="--reveal-index:1">
+    <h2 id="faq-title" class="section-title">{m.faq.title}</h2>
+    <div class="faq">
       {faqs.map((f) => (
         <details class="faq__item">
           <summary>
@@ -37,7 +32,7 @@ const faqs = m.faq.items(times);
     font-weight: 600; font-size: var(--text-body);
   }
   summary::-webkit-details-marker { display: none; }
-  summary:hover { color: var(--soft); }
+  summary:hover { color: var(--accent); }
   .faq__chevron { flex: none; color: var(--soft); transition: rotate var(--duration-fast) var(--ease-smooth-out); }
   .faq__item[open] .faq__chevron { rotate: 180deg; }
   .faq__answer { padding: 0 0.25rem 1.25rem; max-width: 62ch; }

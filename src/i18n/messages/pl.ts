@@ -2,9 +2,8 @@ import type { Messages } from "./it";
 
 const pl: Messages = {
   meta: {
-    title: "Danamus · Oglądaj tylko grę ze swoich meczów tenisa stołowego",
-    description:
-      "Nagrywasz mecz telefonem, a Danamus znajduje wymiany i wycina przerwy. Analiza odbywa się na twoim urządzeniu. Darmowa beta na Maca i Windows, iPhone wkrótce.",
+    "title": "Danamus · Za darmo wytnij przerwy z nagrań tenisa stołowego",
+    "description": "Danamus znajduje wymiany w nagraniu meczu tenisa stołowego (ping ponga) i usuwa przerwy. Darmowa analiza na twoim urządzeniu, bez wysyłania. Na Maca i Windows."
   },
   common: {
     skipToContent: "Przejdź do treści",
@@ -13,149 +12,159 @@ const pl: Messages = {
     space: " ",
   },
   nav: {
-    label: "Główna",
-    howItWorks: "Jak to działa",
-    audience: "Dla kogo",
-    pricing: "Cennik",
-    download: "Pobierz",
-    homeTop: "Danamus, wróć na górę",
-    home: "Danamus, strona główna",
+    "label": "Główna",
+    "howItWorks": "Jak to działa",
+    "features": "Co możesz zrobić",
+    "faq": "Pytania",
+    "pricing": "Cennik",
+    "homeTop": "Danamus, wróć na górę",
+    "home": "Danamus, strona główna"
   },
   footer: {
-    label: "Informacje",
-    faq: "Najczęstsze pytania",
-    pricing: "Cennik",
-    privacy: "Prywatność",
-    terms: "Regulamin",
-    language: "Język",
+    "label": "Informacje",
+    "download": "Pobierz",
+    "faq": "Najczęstsze pytania",
+    "pricing": "Cennik",
+    "privacy": "Prywatność",
+    "terms": "Regulamin",
+    "language": "Język",
+    "footage": "Nagranie, przycięte i wykadrowane:"
   },
   cta: {
-    otherVersions: "Inne wersje",
-    allVersions: "Wszystkie wersje",
-    mac: "Pobierz na Maca",
-    windows: "Pobierz na Windows",
-    iphone: "Pobierz na iPhone'a",
+    "short": "Pobierz",
+    "generic": "Pobierz za darmo",
+    "mac": "Pobierz za darmo na Maca",
+    "windows": "Pobierz za darmo na Windows",
+    "macNote": "Mac z układem Apple",
+    "other": "Inne platformy",
+    "send": "Wyślij link na komputer",
+    "copied": "Link skopiowany"
   },
   hero: {
-    headline: ["Oglądaj", "tylko", "samą", "grę."],
-    nowrapFrom: 2,
-    lead: "Postaw telefon na statywie i nagraj mecz. Danamus znajduje wymiany i wycina przerwy, więc oglądasz tylko rozegrane punkty.",
-    note: "Darmowa beta na Maca i Windows. iPhone wkrótce.",
-  },
-  problem: {
-    eyebrow: "Dlaczego Danamus",
-    title: "Dwadzieścia minut nagrania, pięć minut gry.",
-    figures: [
-      { value: "20 min", label: "nagranie typowego meczu" },
-      { value: "5 min", label: "czas faktycznej gry" },
-      { value: "1 godz.", label: "mniej więcej, żeby je przyciąć ręcznie" },
-    ],
-    body: "Oglądanie siebie to najszybszy sposób, żeby zrozumieć, jak grasz: gdzie psujesz serwis, kiedy stoisz za daleko od stołu. Problemem jest cała reszta. Wymiana trwa średnio 3 lub 4 sekundy, a między punktami trzeba zbierać piłeczki, są przerwy i zmiany stron. Oglądanie całego nagrania oznacza czekanie piętnastu minut, żeby zobaczyć pięć.",
-  },
-  timeline: {
-    duration: (m: number, s: number) =>
-      `${m} ${m === 1 ? "minuta" : m % 10 >= 2 && m % 10 <= 4 && (m % 100 < 12 || m % 100 > 14) ? "minuty" : "minut"} i ${s} s`,
-    figure: (match: string, total: string, play: string) =>
-      `Prawdziwy mecz, ${match}: ${total} nagrania, ${play} gry. Reszta to przerwy.`,
-    recording: "Nagranie",
-    playOnly: "Tylko gra",
-    removed: (time: string) => `−${time} przerw`,
-    rallies: "Wymiany",
-    pauses: "Przerwy",
-    replay: "Odtwórz ponownie",
-    caption: (match: string) => `Prawdziwy mecz: ${match}. Gra to około jednej czwartej nagrania, jak w typowym meczu.`,
+    title: "Sama gra. Zero przerw.",
+    lead: "Twój ping pong montowany automatycznie. Za darmo, na twoim urządzeniu.",
+    try: "Wypróbuj: przesuń oś czasu.",
   },
   how: {
-    eyebrow: "Jak to działa",
-    title: "Od całego nagrania do samej gry.",
-    lead: "Danamus robi prawie wszystko sam. Jeśli chcesz idealnego efektu, dopracowujesz szczegóły w edytorze.",
-    steps: [
-      { title: "Wybierz nagranie", text: "Otwórz nagranie na telefonie lub komputerze. Plik zostaje tam, gdzie jest." },
-      { title: "Zaznacz stół", text: "Przeciągasz narożniki wokół stołu, dzięki czemu analiza patrzy tylko tam i pomija resztę sali." },
+    "title": "Trzy kroki, bez montażu.",
+    "steps": [
       {
-        title: "Danamus znajduje wymiany",
-        text: "Model śledzi piłeczkę klatka po klatce i oddziela grę od przerw. W tym czasie możesz pracować nad innymi projektami.",
-        note: "Analiza odbywa się na twoim urządzeniu: jej szybkość zależy od jego mocy.",
+        "title": "Wybierz nagranie",
+        "text": "To nagrane telefonem."
       },
-      { title: "Popraw ręcznie", text: "Każda wymiana to segment na osi czasu. Wydłużasz go, jeśli został ucięty za wcześnie, albo odrzucasz, jeśli to przerwa. Edytor jest stworzony z myślą o meczach tenisa stołowego." },
-      { title: "Eksportuj", text: "Zapisujesz nagranie z samymi wymianami, w Zdjęciach lub na dysku, gotowe do obejrzenia albo wysłania znajomym." },
+      {
+        "title": "Danamus znajduje wymiany",
+        "text": "Zaznaczasz stół, resztę robi analiza."
+      },
+      {
+        "title": "Popraw i wyeksportuj",
+        "text": "Film z samą grą, gotowy do obejrzenia."
+      }
     ],
-    timesButton: "Orientacyjne czasy analizy",
-    timesTitle: "Ile trwa analiza",
-    timesNote: "Czasy orientacyjne: zależą też od długości i rozdzielczości nagrania.",
+    "shots": "Ekrany aplikacji na iPhonie, wkrótce.",
+    "timesButton": "Orientacyjne czasy analizy",
+    "timesTitle": "Ile trwa analiza",
+    "timesNote": "Czasy orientacyjne: zależą też od długości i rozdzielczości nagrania."
   },
   analysisTimes: [
     { device: "iPhone 13", time: "około połowy długości nagrania" },
     { device: "Mac mini M4", time: "około jednej trzeciej długości nagrania" },
     { device: "PC z Windows i NVIDIA GTX 1660 Super", time: "mniej niż połowa długości nagrania" },
   ],
-  audience: {
-    eyebrow: "Dla kogo",
-    title: "Telefon, statyw i mecz.",
-    groups: [
-      { title: "Twórcy", text: "Pokazujesz tenis stołowy w mediach społecznościowych nagraniami złożonymi z wymian, bez spędzania wieczoru na montażu." },
-      { title: "Trenujący", text: "Nagrywasz się, oglądasz tylko punkty i wiesz, co zmienić przed następnym treningiem." },
-      { title: "Ci, którzy chcą się obejrzeć", text: "Znajdujesz najlepsze punkty meczu ze znajomymi i wysyłasz im je jeszcze tego samego wieczoru." },
+  features: {
+    "title": "Zachowaj najlepsze punkty, pokaż to, co najlepsze.",
+    "freeInBeta": "Za darmo w becie",
+    "favorites": {
+      "title": "Zapisuj ulubione",
+      "text": "Gwiazdka przy dobrych wymianach i masz je wszystkie na jednej stronie.",
+      "rally": "Wymiana",
+      "star": "Ulubiona, wymiana"
+    },
+    "vertical": {
+      "title": "Pionowe filmy do social mediów",
+      "text": "Format 9:16 podąża za graczami, gotowy do publikacji.",
+      "example": "Przykład pionowego eksportu."
+    },
+    "more": [
+      "Poprawiasz każdą wymianę",
+      "Płynne przejścia",
+      "Korzystasz z aplikacji podczas eksportu",
+      "Jasny i ciemny motyw"
+    ]
+  },
+  free: {
+    "title": "Za darmo. A nagranie zostaje u ciebie.",
+    "points": [
+      {
+        "title": "Darmowa analiza",
+        "text": "Tyle meczów, ile chcesz, bez kupowania minut."
+      },
+      {
+        "title": "Bez wysyłania",
+        "text": "Nagranie nie przechodzi przez nasze serwery."
+      },
+      {
+        "title": "Na twoim urządzeniu",
+        "text": "Na Macu i Windows. iPhone wkrótce."
+      }
     ],
-  },
-  privacy: {
-    eyebrow: "Na twoim urządzeniu",
-    title: "Mecz zostaje twój.",
-    lead: "Analiza odbywa się na twoim telefonie lub komputerze, także w darmowym planie. Nagranie nie przechodzi przez nasze serwery i opuszcza urządzenie tylko wtedy, gdy zdecydujesz się je udostępnić.",
-    figure: "Schemat: nagranie, analiza i przycięte nagranie zostają na twoim telefonie lub komputerze. Nic nie jest wysyłane na serwer.",
-    device: "Twój telefon lub komputer",
-    flow: ["Nagranie", "Analiza", "Przycięte nagranie"],
-    server: "Serwer",
-    noUpload: "Bez wysyłania",
-  },
-  platforms: {
-    title: "Na telefonie lub na komputerze.",
-    lead: "Wszystko zrobisz na telefonie, od nagrania po eksport. Jeśli wolisz duży ekran, Danamus działa też na Macu i Windows.",
+    "plans": "Porównaj plany"
   },
   comparison: {
-    eyebrow: "Porównanie",
-    title: "Dlaczego analizować na swoim urządzeniu.",
-    caption: "Danamus w porównaniu z usługami analizy online",
-    others: "Usługi analizy online",
-    rows: [
-      { label: "Analizy", danamus: "Bez limitu i za darmo", others: "Płatne, zależnie od minut nagrania" },
-      { label: "Wysyłanie", danamus: "Żadnego: nagranie zostaje na urządzeniu", others: "Musisz wysłać całe nagranie" },
-      { label: "Gdzie odbywa się analiza", danamus: "Na twoim telefonie lub komputerze", others: "Na ich serwerach" },
-      { label: "Czekanie", danamus: "Startuje od razu", others: "Najpierw wysyłanie, potem kolejka" },
-      { label: "Edytor", danamus: "Wbudowany, stworzony dla tenisa stołowego", others: "Ogólny albo brak" },
-    ],
-  },
-  pricingTeaser: {
-    eyebrow: "Cennik",
-    title: "Za darmo, żeby oglądać swoje mecze.",
-    lead: "Analizy bez limitu, edytor i eksport całego nagrania, wszystko za darmo. Dla tych, którzy często nagrywają i publikują, pojawi się plan Pro.",
-    compare: "Porównaj plany",
+    "title": "Danamus czy usługa online?",
+    "caption": "Danamus w porównaniu z usługami analizy online",
+    "others": "Usługi online",
+    "rows": [
+      {
+        "label": "Koszt analizy",
+        "danamus": "Za darmo, bez limitów",
+        "others": "Płatna, często za minuty"
+      },
+      {
+        "label": "Twoje nagranie",
+        "danamus": "Zostaje na urządzeniu",
+        "others": "Trzeba je wysłać"
+      },
+      {
+        "label": "Gdzie jest analiza",
+        "danamus": "Na telefonie lub komputerze",
+        "others": "Na ich serwerach"
+      },
+      {
+        "label": "Zanim ruszy",
+        "danamus": "Bez wysyłania",
+        "others": "Czekasz na wysłanie"
+      }
+    ]
   },
   faq: {
-    eyebrow: "Najczęstsze pytania",
-    title: "Odpowiedzi w skrócie.",
+    title: "Częste pytania",
     items: (times: string) => [
       {
         q: "Ile kosztuje Danamus?",
-        a: "Danamus jest darmowy, z analizami bez limitu: możesz analizować, poprawiać i eksportować dowolnie wiele meczów. W przyszłości pojawi się plan Pro z dodatkowymi funkcjami, a darmowy plan zostanie.",
+        a: "Analiza jest darmowa i bez limitów. W przyszłości pojawi się plan Pro z dodatkami, darmowy zostaje.",
+      },
+      {
+        q: "Czy moje nagranie trafia do sieci?",
+        a: "Nie. Analiza odbywa się na twoim urządzeniu, a nagranie opuszcza je tylko, gdy je udostępnisz.",
+      },
+      {
+        q: "Na jakich urządzeniach działa?",
+        a: "Mac z układem Apple i Windows. iPhone wkrótce, Android planowany później. Nagrywać możesz dowolnym telefonem.",
       },
       {
         q: "Ile trwa analiza?",
-        a: `Analiza odbywa się na twoim urządzeniu, więc jej szybkość zależy od jego mocy. Czasy orientacyjne: ${times}.`,
+        a: "Zależy od urządzenia. Orientacyjnie: {times}.".replace("{times}", times),
       },
       {
-        q: "Aplikacja nie otwiera się przy pierwszym uruchomieniu: co robić?",
-        a: "Na Macu Danamus jest podpisany przez Apple i otwiera się bez ostrzeżeń. W Windows beta nie jest jeszcze podpisana przez Microsoft, więc system wyświetla ostrzeżenie: przy ostrzeżeniu „System Windows ochronił ten komputer” wybierz „Więcej informacji”, a potem „Uruchom mimo to”.",
-      },
-      {
-        q: "Czy Danamus jest dostępny na iPhone'a i Androida?",
-        a: "Wersja na iPhone'a pojawi się wkrótce. Wersja na Androida jest planowana po iPhonie. Na razie możesz nagrać mecz dowolnym telefonem i przeanalizować go na Macu lub Windows.",
+        q: "Windows pokazuje ostrzeżenie: co robić?",
+        a: "Beta dla Windows nie jest jeszcze podpisana. Wybierz „Więcej informacji”, a potem „Uruchom mimo to”.",
       },
     ],
   },
   finalCta: {
-    title: "Następny mecz obejrzyj bez przerw.",
-    lead: "Danamus na Maca i Windows, za darmo. iPhone wkrótce.",
+    "title": "Obejrzyj następny mecz bez przerw.",
+    "lead": "Za darmo na Maca i Windows."
   },
   editorDemo: {
     label: "Demo edytora Danamus: prawdziwy mecz ze znalezionymi wymianami zaznaczonymi na zielono. Możesz zatrzymać odtwarzanie i przewijać oś czasu.",
@@ -171,22 +180,19 @@ const pl: Messages = {
     startHere: "Zacznij tutaj",
     endHere: "Zakończ tutaj",
   },
-  clip: { play: "Odtwórz nagranie" },
+  clip: { play: "Odtwórz nagranie", pause: "Wstrzymaj nagranie" },
   media: {
     placeholder: "Obraz zastępczy, do czasu prawdziwego zrzutu.",
     alt: {
-      "demo-match": "Nagranie meczu Kim Kum Yong kontra Christina Kallberg w demonstracyjnym edytorze.",
-      "demo-poster": "Mecz Kim Kum Yong kontra Christina Kallberg podczas wymiany.",
-      "clip-macos-editor": "Nagranie: w edytorze na Macu mecz przewija się przez pierwszą wymianę, a potem z listy segmentów wybierana jest trzecia.",
-      "poster-macos-editor": "Danamus na Macu: edytor meczu Kim Kum Yong kontra Christina Kallberg z 19 wymianami na osi czasu.",
-      "ios-editor": "Danamus na iPhonie: edytor z nagraniem meczu, osią czasu i segmentem 1 z 11.",
-      "ios-fullscreen": "Danamus na iPhonie: podgląd meczu na pełnym ekranie.",
+      "match": "Nagranie meczu tenisa stołowego bez przerw między wymianami.",
+      "how": "Danamus na iPhonie: od wyboru nagrania do wymian.",
+      "how-poster": "Danamus na iPhonie: od wyboru nagrania do wymian.",
+      "match-poster": "Wymiana w meczu tenisa stołowego.",
     },
   },
   pricing: {
     title: "Cennik · Danamus",
     description: "Danamus jest darmowy: analiza, edytor i eksport całego nagrania. Plan Pro pojawi się wkrótce.",
-    eyebrow: "Cennik",
     heading: "Wybierz plan.",
     lead: "Plan Free wystarczy, żeby oglądać swoje mecze. Pro dodaje narzędzia dla tych, którzy dużo nagrywają i publikują.",
     download: "Pobierz Danamus",
@@ -200,6 +206,7 @@ const pl: Messages = {
           "Automatyczne wykrywanie wymian",
           "Edytor do dopracowania każdej wymiany",
           "Eksport nagrania ze wszystkimi wymianami",
+          "Ulubione i pionowy eksport, za darmo w becie",
         ],
       },
       pro: {
@@ -239,6 +246,12 @@ const pl: Messages = {
       "Wybierz „Uruchom mimo to” i postępuj zgodnie z instalatorem.",
     ],
     home: "Wróć na stronę główną",
+  },
+  downloadAll: {
+    "title": "Pobierz Danamus · Mac i Windows",
+    "description": "Pobierz Danamus za darmo na Maca i Windows. iPhone wkrótce.",
+    "heading": "Pobierz Danamus",
+    "lead": "Wybierz swój system."
   },
 };
 

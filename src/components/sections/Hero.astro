@@ -1,49 +1,48 @@
 ---
+/**
+ * Hero (spec: landing-page): a short promise, the download button and the
+ * interactive editor demo (spec: hero-editor-demo).
+ */
+import DownloadButton from "../DownloadButton.astro";
 import DeviceFrame from "../DeviceFrame.astro";
 import EditorDemo from "../EditorDemo.astro";
-import Cta from "../Cta.astro";
 import { localeOf, messages } from "../../i18n";
 
-// The hero intro runs in CSS, so no JS is on the critical path. The headline is
-// split into words at build time (a static port of React Bits "Split Text");
-// the last words ("il gioco.") stay on one line.
 const m = messages(localeOf(Astro.url));
-const words = m.hero.headline;
-const space = m.common.space;
-const headline = words.join(space);
-const nowrapFrom = m.hero.nowrapFrom;
+const t = m.hero;
 ---
-<section id="top" class="relative pt-28 sm:pt-36" aria-labelledby="hero-title">
-  <div class="container-site text-center">
-    <h1 id="hero-title" class="text-hero mx-auto max-w-[14ch] text-balance" aria-label={headline}>
-      <span aria-hidden="true">
-        {words.slice(0, nowrapFrom).map((word, i) => (
-          <><span class="intro-mask"><span class="intro-word" style={`--w:${i}`}>{word}</span></span>{space}</>
-        ))}
-        <span class="whitespace-nowrap">
-          {words.slice(nowrapFrom).map((word, i) => (
-            <>{i > 0 && space}<span class="intro-mask"><span class="intro-word" style={`--w:${nowrapFrom + i}`}>{word}</span></span></>
-          ))}
-        </span>
-      </span>
-    </h1>
-    <p class="text-lead text-soft mx-auto mt-6 max-w-[38ch] text-pretty" data-intro style="--intro-index:5">
-      {m.hero.lead}
-    </p>
-    <div class="mt-9 flex flex-col items-center gap-4" data-intro style="--intro-index:6">
-      <Cta />
-      <p class="text-caption text-muted">{m.hero.note}</p>
+<section id="top" class="pt-24 lg:pt-28" aria-labelledby="hero-title">
+  <div class="container-site hero">
+    <div class="hero__text">
+      <h1 id="hero-title" class="hero__title font-display text-balance">{t.title}</h1>
+      <p class="text-lead text-soft mt-4 text-balance">{t.lead}</p>
+      <DownloadButton class="hero__cta mt-8" />
     </div>
-  </div>
-  <div class="container-site mt-14 sm:mt-20">
-    <div class="hero-phone mx-auto" data-scroll-zoom>
-      <DeviceFrame variant="phone" width={720} height={1558}>
-        <EditorDemo />
-      </DeviceFrame>
-    </div>
+    <figure class="hero__demo">
+      <div class="hero__phone">
+        <DeviceFrame variant="phone" width={720} height={1558}>
+          <EditorDemo />
+        </DeviceFrame>
+      </div>
+      <figcaption class="text-caption text-muted mt-3 text-center">{t.try}</figcaption>
+    </figure>
   </div>
 </section>
 
 <style>
-  .hero-phone { width: min(340px, 78vw); }
+  .hero { display: grid; justify-items: center; gap: 40px; text-align: center; }
+  .hero__title { font-size: clamp(3.25rem, 2rem + 6vw, 6.5rem); line-height: 0.95; font-weight: 700; font-style: italic; text-transform: uppercase; }
+  /* CJK has no condensed italic face: upright, with room between lines. */
+  :global(:root:lang(ja)) .hero__title, :global(:root:lang(zh)) .hero__title, :global(:root:lang(ko)) .hero__title {
+    font-style: normal; line-height: 1.2; font-size: clamp(2.25rem, 1.4rem + 4vw, 4.5rem); word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .hero__demo { margin: 0; }
+  .hero__phone { width: min(300px, 76vw); margin-inline: auto; }
+  @media (min-width: 1024px) {
+    .hero { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); align-items: center; justify-items: start; text-align: left; }
+    .hero__demo { justify-self: center; }
+    .hero__phone { width: min(320px, calc((100vh - 170px) * 0.47)); min-width: 260px; }
+    .hero :global(.hero__cta) { align-items: flex-start; }
+    .hero :global(.hero__cta p) { justify-content: flex-start; }
+  }
 </style>

@@ -1,0 +1,17 @@
+---
+import { withBase } from "../site.config";
+
+// site-visual-identity: the official file for the system's colour scheme.
+interface Props {
+  variant: "horizontal" | "symbol";
+  width: number;
+  height: number;
+  alt?: string;
+  class?: string;
+}
+const { variant, width, height, alt = "", class: className } = Astro.props;
+---
+<picture>
+  <source srcset={withBase(`brand/danamus-${variant}-reversed.svg`)} media="(prefers-color-scheme: dark)" />
+  <img src={withBase(`brand/danamus-${variant}.svg`)} alt={alt} width={width} height={height} class={className} />
+</picture>

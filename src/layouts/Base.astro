@@ -1,8 +1,7 @@
 ---
 import "../styles/global.css";
 import { site, withBase } from "../site.config";
-import { getImage } from "astro:assets";
-import { getStill, validateMedia } from "../data/media";
+import { validateMedia } from "../data/media";
 import { alternates, defaultLocale, localeInfo, localeOf, locales, messages, pagePath, LOCALE_STORAGE_KEY } from "../i18n";
 
 interface Props {
@@ -21,16 +20,15 @@ const m = messages(locale);
 const { title = m.meta.title, description = m.meta.description } = Astro.props;
 const path = pagePath(Astro.url);
 const versions = alternates(path);
-const italianHref = versions.find((v) => v.locale === defaultLocale)!.href;
+// site-localization: search engines send unsupported languages to English.
+const defaultHref = versions.find((v) => v.locale === "en")!.href;
 // site-localization: language prefixes for the first-visit redirect (Italian pages only).
 const redirectConfig = {
   key: LOCALE_STORAGE_KEY,
   locales: locales.filter((l) => l !== defaultLocale),
   base: import.meta.env.BASE_URL.replace(/\/$/, ""),
 };
-const ogImage =
-  Astro.props.ogImage ??
-  (await getImage({ src: getStill("ios-fullscreen").image, width: 1200, height: 630, fit: "cover", format: "jpg" })).src;
+const ogImage = Astro.props.ogImage ?? withBase("og.jpg");
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogUrl = new URL(ogImage, Astro.site).href;
 // Cloudflare Web Analytics only on the production build of main (site-analytics).
@@ -76,11 +74,12 @@ const isProductionBuild = process.env.CF_PAGES_BRANCH === "main";
     {!Astro.props.noindex && versions.map((v) => (
       <link rel="alternate" hreflang={localeInfo[v.locale].tag} href={new URL(v.href, Astro.site).href} />
     ))}
-    {!Astro.props.noindex && <link rel="alternate" hreflang="x-default" href={new URL(italianHref, Astro.site).href} />}
+    {!Astro.props.noindex && <link rel="alternate" hreflang="x-default" href={new URL(defaultHref, Astro.site).href} />}
     {Astro.props.noindex && <meta name="robots" content="noindex" />}
     <slot name="head" />
-    <meta name="theme-color" content="#0f0f0f" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0f0f0f" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="color-scheme" content="light dark" />
 
     <link rel="icon" href={withBase("favicon.ico")} sizes="48x48" />
     <link rel="icon" href={withBase("favicon.svg")} type="image/svg+xml" />
@@ -105,13 +104,7 @@ const isProductionBuild = process.env.CF_PAGES_BRANCH === "main";
         var h = document.documentElement;
         h.classList.remove("no-js");
         h.classList.add("js");
-        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          h.classList.add("motion-ok");
-          // Safety net: if the motion script never runs, show everything.
-          setTimeout(function () {
-            if (!window.__motionReady) h.classList.remove("motion-ok");
-          }, 3000);
-        }
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) h.classList.add("motion-ok");
       })();
     </script>
 
@@ -125,11 +118,7 @@ const isProductionBuild = process.env.CF_PAGES_BRANCH === "main";
     )}
   </head>
   <body>
-    <div class="cursor-glow" aria-hidden="true"></div>
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] btn-primary">{m.common.skipToContent}</a>
     <slot />
-    <script>
-      import "../scripts/boot.ts";
-    </script>
   </body>
 </html>

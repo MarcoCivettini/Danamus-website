@@ -25,11 +25,11 @@ const signed = site.downloads.signed[os];
 <Base title={t.title(download.name)} description={t.description(download.name)} noindex>
   <meta slot="head" http-equiv="refresh" content={`1;url=${file}`} />
   <Nav />
-  <main id="main" class="pt-28 sm:pt-36">
+  <main id="main" class="pt-28 pb-24 sm:pt-36">
     <article class="container-site">
       <div class="mx-auto max-w-[40rem]">
         {site.downloads.beta && <p class="badge-beta">{beta}</p>}
-        <h1 class="mt-3 text-section text-balance">{t.heading}</h1>
+        <h1 class="mt-3 text-section font-display tracking-normal text-balance">{t.heading}</h1>
         <p class="mt-4 text-soft text-pretty">
           {t.started(download.name)} <a href={file} class="text-fg underline underline-offset-4">{t.retry}</a>.
         </p>

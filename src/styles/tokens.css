@@ -16,6 +16,10 @@
   --border: #2e2e2e;
   --accent: #00c573;
   --accent-soft: #3cc789;
+  --card: #171717;
+  --brand: #00c573;
+  --elevation: rgb(0 0 0 / 0.5);
+  --hover: rgb(255 255 255 / 0.06);
   --radius: 0.5rem;
 
   /* Glass (DESIGN.md) */
@@ -26,7 +30,8 @@
   /* Layout */
   --container: 1200px;
   --gutter: clamp(16px, 5vw, 40px);
-  --section-gap: clamp(112px, 16vw, 200px);
+  --section-gap: clamp(64px, 8vw, 112px);
+  --section-pad: clamp(56px, 7vw, 96px);
 
   /* Motion (transitions.dev) */
   --duration-stagger: 40ms;
@@ -43,4 +48,24 @@
   --scale-large: 0.96;
   --blur-small: 2px;
   --blur-medium: 3px;
+}
+
+/* Light theme, following the system (app: globals.css light values). */
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #ffffff;
+    --surface: #f5f6f6;
+    --surface-2: #ffffff;
+    --card: #ffffff;
+    --fg: #0f0f0f;
+    --muted: #666666;
+    --soft: #4a4a4a;
+    --border: #e2e2e2;
+    --accent: #007a47;
+    --accent-soft: #00663b;
+    --elevation: rgb(0 0 0 / 0.14);
+    --hover: rgb(0 0 0 / 0.05);
+    --glass-bg: rgb(255 255 255 / 0.78);
+    --glass-border: rgb(0 0 0 / 0.08);
+  }
 }

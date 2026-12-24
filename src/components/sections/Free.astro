@@ -1,0 +1,36 @@
+---
+import Icon, { type IconName } from "../Icon.astro";
+import { localeOf, localePath, messages } from "../../i18n";
+
+const locale = localeOf(Astro.url);
+const m = messages(locale);
+const t = m.free;
+const icons: IconName[] = ["analysis", "server", "smartphone"];
+---
+<section id="privacy" class="band section" aria-labelledby="free-title">
+  <div class="container-site text-center">
+    <h2 id="free-title" class="section-title">{t.title}</h2>
+    <ul class="grid gap-10 sm:grid-cols-3 sm:gap-6" role="list">
+      {t.points.map((p, i) => (
+        <li class="rise flex flex-col items-center" style={`--rise:${20 + i * 20}px`}>
+          <span class="point__icon"><Icon name={icons[i]} size={28} /></span>
+          <h3 class="font-display mt-4 text-[1.75rem] leading-tight font-bold">{p.title}</h3>
+          <p class="text-soft mt-1 max-w-[28ch] text-pretty">{p.text}</p>
+        </li>
+      ))}
+    </ul>
+    <p class="mt-10">
+      <a href={localePath(locale, "/prezzi/")} class="link">{t.plans} <span class="link__arrow" aria-hidden="true">→</span></a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .point__icon {
+    display: grid; place-items: center; width: 60px; height: 60px; border-radius: 18px;
+    color: var(--accent); background: color-mix(in oklch, var(--accent) 12%, transparent);
+  }
+  .link { display: inline-flex; min-height: 44px; align-items: center; gap: 8px; font-weight: 500; color: var(--accent); }
+  .link__arrow { transition: translate var(--duration-fast) var(--ease-smooth-out); }
+  .link:hover .link__arrow { translate: 4px 0; }
+</style>

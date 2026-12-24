@@ -1,0 +1,20 @@
+---
+// site-publishing: unknown URLs get a real 404 instead of the home page.
+import Base from "../layouts/Base.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+---
+<Base title="Pagina non trovata · Danamus" noindex>
+  <Nav />
+  <main id="main" class="pt-28 pb-24 sm:pt-36">
+    <div class="container-site text-center">
+      <h1 class="section-title !mb-0">Pagina non trovata</h1>
+      <p class="text-soft mt-4" lang="en">This page does not exist.</p>
+      <p class="mt-8 flex flex-wrap justify-center gap-3">
+        <a href="/" class="btn-primary">Vai alla home</a>
+        <a href="/en/" class="btn-soon !cursor-pointer" lang="en">English home</a>
+      </p>
+    </div>
+  </main>
+  <Footer />
+</Base>
