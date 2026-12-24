@@ -4,7 +4,7 @@ The app reads a configuration file from the site (app change `limit-features-rem
 
 ## What Changes
 
-- Publish `/app/policy-v1.json` with no rules.
+- Publish `/app/policy-v1.json`, signed, with no rules, and sign it again twice a month (GitHub Actions).
 - Privacy notice: the request the app makes.
 - No change to pricing, the free-analysis claims or the terms (Marco's choice).
 

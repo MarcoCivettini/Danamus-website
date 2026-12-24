@@ -1,3 +1,4 @@
-- [x] 1.1 Add `public/app/policy-v1.json` with no rules
+- [x] 1.1 Signed `public/app/policy-v1.json` with no rules: key, sign, workflow scripts
 - [x] 1.2 Privacy notice in 10 languages, legal date
 - [x] 1.3 Build
+- [ ] 2.1 Owner: create the keys, set the `POLICY_SIGNING_KEY` secret, commit `policy/public-keys.json` and the app public keys
