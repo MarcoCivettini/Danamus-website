@@ -7,38 +7,15 @@ Defines how a visitor downloads the desktop beta from the site: one recommended 
 ## Requirements
 
 ### Requirement: The download button recommends the visitor's system
-The download button SHALL recommend the installer that matches the visitor's operating system: "Scarica per Mac" (Apple silicon) on macOS and "Scarica per Windows" on Windows. On any other system (iPhone, iPad, Android, Linux, unknown) it SHALL show no recommendation and SHALL offer the full list of versions instead.
+On macOS and Windows the button SHALL name that system and start its download through `/download/<id>/`, and SHALL NOT suggest other platforms beyond one link to `/download/`. On an unknown system or without JavaScript it SHALL link to `/download/`. On phones and tablets it SHALL offer to send the site link to a computer (share sheet, or copy to clipboard), collecting no data.
 
-#### Scenario: Visitor on a Mac
-- **WHEN** a visitor opens the page in Safari on macOS
-- **THEN** the primary button reads "Scarica per Mac" and links to the Apple silicon installer
+#### Scenario: Windows visitor
+- **WHEN** a visitor on Windows presses the button
+- **THEN** the Windows download starts and no other platform is offered next to the button except one link
 
-#### Scenario: Visitor on Windows
-- **WHEN** a visitor opens the page in Edge on Windows
-- **THEN** the primary button reads "Scarica per Windows" and links to the Windows installer
-
-#### Scenario: Visitor on an iPhone
-- **WHEN** a visitor opens the page on an iPhone
-- **THEN** the page lists the Mac and Windows downloads without a recommended one, and iPhone reads "In arrivo"
-
-### Requirement: Every version is reachable from a dropdown
-Next to the primary button a dropdown SHALL list all desktop versions: "macOS (Apple silicon)" and "Windows". It SHALL open with a click or the keyboard, close with Escape or a click outside, and be announced as a menu to screen readers. Without JavaScript the links SHALL be visible as plain links. The site SHALL NOT offer or announce an Intel Mac version.
-
-#### Scenario: Windows from a Mac
-- **WHEN** a visitor on a Mac opens the dropdown and picks "Windows"
-- **THEN** the Windows installer downloads
-
-#### Scenario: Intel Mac
-- **WHEN** the home page is searched for "Intel"
-- **THEN** no download or "In arrivo" entry for Intel Macs is found
-
-#### Scenario: Keyboard
-- **WHEN** a keyboard user focuses the dropdown toggle and presses Enter, then Escape
-- **THEN** the list opens, then closes with focus back on the toggle
-
-#### Scenario: No JavaScript
-- **WHEN** the page loads with JavaScript disabled
-- **THEN** the download links are visible and work
+#### Scenario: Phone visitor
+- **WHEN** a visitor on a phone presses the button
+- **THEN** the share sheet opens, or the link is copied and the button confirms it
 
 ### Requirement: Download links are stable across releases
 Download buttons SHALL link to `/download/macos-arm64` and `/download/windows-x64` on the site, which SHALL redirect (HTTP 302) to the latest installers on `downloads.danamus.com`. Publishing a new app version SHALL NOT require a change to the site.
@@ -55,5 +32,12 @@ While the installer of a system is not signed, its download page SHALL start the
 - **THEN** the download starts and the page shows no first-launch warning or steps
 
 #### Scenario: Unsigned Windows build
-- **WHEN** a visitor picks "Windows" from the dropdown while the Windows installer is unsigned
+- **WHEN** a visitor picks "Windows" on the `/download/` page while the Windows installer is unsigned
 - **THEN** the download starts and the page shows the SmartScreen steps and says the warning comes from the beta not being signed yet by Microsoft
+
+### Requirement: A page lists every platform
+`/download/` SHALL list macOS (Apple silicon), Windows and iPhone ("In arrivo"), in every language, and SHALL be indexable.
+
+#### Scenario: Other platforms
+- **WHEN** a visitor follows the "other platforms" link
+- **THEN** the page lists the three platforms
