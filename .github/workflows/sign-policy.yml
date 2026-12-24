@@ -1,0 +1,48 @@
+# app-feature-rules: installed apps count 180 days from the signing date, so the
+# file is signed again twice a month, also when the rules do not change. Those
+# commits also keep GitHub from suspending the schedule of an idle public repo.
+name: Sign feature rules
+
+on:
+  push:
+    branches: [main]
+    paths: [policy/**, scripts/policy/sign.mjs, .github/workflows/sign-policy.yml]
+  schedule:
+    - cron: "17 6 1,15 * *"
+  workflow_dispatch:
+
+concurrency: sign-policy
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  sign:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    # Holds the secret; restricted to main in the repository settings.
+    environment: policy-signing
+    steps:
+      - uses: actions/checkout@v4
+      - run: node scripts/policy/sign.mjs
+        env:
+          POLICY_SIGNING_KEY: ${{ secrets.POLICY_SIGNING_KEY }}
+      - name: Commit the signed file
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/app/policy-v1.json
+          git commit -m "chore: sign feature rules"
+          git pull --rebase
+          git push
+      - name: Open an issue
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: "Signing the feature rules failed"
+        run: |
+          if [ -z "$(gh issue list --state open --search "\"$TITLE\" in:title" --json number --jq '.[0].number')" ]; then
+            gh issue create --title "$TITLE" \
+              --body "Installed Mac and Windows apps pause 180 days after the last signature. See the run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          fi
