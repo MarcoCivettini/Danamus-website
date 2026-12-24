@@ -5,7 +5,8 @@ The app can now limit optional features remotely (app change `limit-features-rem
 ## What Changes
 
 - Publish `/app/policy-v1.json` with no rules.
-- Privacy notice: the rules check. Terms: the extras free during the beta may later be limited.
+- Privacy notice: the rules check. Terms: every feature, analysis and export included, may later be limited.
+- "Unlimited" is said only of the beta (free section, comparison, FAQ, pricing).
 
 ## Capabilities
 
@@ -16,3 +17,4 @@ The app can now limit optional features remotely (app change `limit-features-rem
 ### Modified Capabilities
 
 - `legal-pages`: privacy notice and terms describe the rules.
+- `landing-page`: unlimited use is tied to the beta.

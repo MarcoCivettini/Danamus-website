@@ -100,7 +100,7 @@ const it = {
     "points": [
       {
         "title": "Analisi gratis",
-        "text": "Tutte le partite che vuoi, senza minuti da comprare."
+        "text": "Durante la beta, tutte le partite che vuoi, senza minuti da comprare."
       },
       {
         "title": "Niente upload",
@@ -120,7 +120,7 @@ const it = {
     "rows": [
       {
         "label": "Costo dell'analisi",
-        "danamus": "Gratis, senza limiti",
+        "danamus": "Gratis e senza limiti in beta",
         "others": "A pagamento, spesso a minuti"
       },
       {
@@ -145,7 +145,7 @@ const it = {
     items: (times: string) => [
       {
         q: "Quanto costa Danamus?",
-        a: "L'analisi è gratis e senza limiti. In futuro arriverà un piano Pro con funzioni in più, quello gratuito resta.",
+        a: "Durante la beta l'analisi è gratis e senza limiti. In futuro arriverà un piano Pro: quello gratuito resta, ma potrà avere dei limiti.",
       },
       {
         q: "Il mio video viene caricato online?",
@@ -198,7 +198,7 @@ const it = {
   },
   pricing: {
     title: "Prezzi · Danamus",
-    description: "Danamus è gratis: analisi, editor ed export del video completo. Il piano Pro è in arrivo.",
+    description: "Durante la beta Danamus è gratis: analisi, editor ed export del video completo. Il piano Pro è in arrivo.",
     heading: "Scegli il piano.",
     lead: "Il piano Free basta per rivedere le tue partite. Pro aggiunge strumenti per chi registra e pubblica tanto.",
     download: "Scarica Danamus",
@@ -208,7 +208,7 @@ const it = {
       free: {
         intro: null as string | null,
         features: [
-          "Analisi illimitate",
+          "Analisi illimitate durante la beta",
           "Analisi automatica degli scambi",
           "Editor per rifinire ogni scambio",
           "Esportazione del video con tutti gli scambi",

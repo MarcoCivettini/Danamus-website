@@ -97,7 +97,7 @@ const es: Messages = {
     "points": [
       {
         "title": "Análisis gratis",
-        "text": "Todos los partidos que quieras, sin comprar minutos."
+        "text": "Durante la beta, todos los partidos que quieras, sin comprar minutos."
       },
       {
         "title": "Sin subidas",
@@ -117,7 +117,7 @@ const es: Messages = {
     "rows": [
       {
         "label": "Coste del análisis",
-        "danamus": "Gratis, sin límites",
+        "danamus": "Gratis y sin límites en beta",
         "others": "De pago, a menudo por minutos"
       },
       {
@@ -142,7 +142,7 @@ const es: Messages = {
     items: (times: string) => [
       {
         q: "¿Cuánto cuesta Danamus?",
-        a: "El análisis es gratis e ilimitado. Más adelante habrá un plan Pro con funciones extra; el gratuito se mantiene.",
+        a: "Durante la beta el análisis es gratis e ilimitado. Más adelante habrá un plan Pro: el gratuito se mantiene, pero podrá tener límites.",
       },
       {
         q: "¿Se sube mi vídeo a internet?",
@@ -192,7 +192,7 @@ const es: Messages = {
   },
   pricing: {
     title: "Precios · Danamus",
-    description: "Danamus es gratis: análisis, editor y exportación del vídeo completo. El plan Pro llegará muy pronto.",
+    description: "Durante la beta Danamus es gratis: análisis, editor y exportación del vídeo completo. El plan Pro llegará muy pronto.",
     heading: "Elige tu plan.",
     lead: "El plan Free basta para volver a ver tus partidos. Pro añade herramientas para quien graba y publica mucho.",
     download: "Descargar Danamus",
@@ -202,7 +202,7 @@ const es: Messages = {
       free: {
         intro: null,
         features: [
-          "Análisis ilimitados",
+          "Análisis ilimitados durante la beta",
           "Detección automática de los peloteos",
           "Editor para retocar cada peloteo",
           "Exportación del vídeo con todos los peloteos",

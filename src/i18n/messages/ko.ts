@@ -97,7 +97,7 @@ const ko: Messages = {
     "points": [
       {
         "title": "무료 분석",
-        "text": "원하는 만큼. 분 단위 구매가 없습니다."
+        "text": "베타 기간에는 원하는 만큼. 분 단위 구매가 없습니다."
       },
       {
         "title": "업로드 없음",
@@ -117,7 +117,7 @@ const ko: Messages = {
     "rows": [
       {
         "label": "분석 비용",
-        "danamus": "무료, 제한 없음",
+        "danamus": "베타 기간 무료, 제한 없음",
         "others": "유료, 주로 분 단위"
       },
       {
@@ -142,7 +142,7 @@ const ko: Messages = {
     items: (times: string) => [
       {
         q: "Danamus는 유료인가요?",
-        a: "분석은 무료이며 제한이 없습니다. 추가 기능이 있는 Pro 요금제가 나올 예정이며 무료 요금제는 유지됩니다.",
+        a: "베타 기간에는 분석이 무료이며 제한이 없습니다. 이후 Pro 요금제가 나올 예정입니다. 무료 요금제는 유지되지만 제한이 생길 수 있습니다.",
       },
       {
         q: "영상이 업로드되나요?",
@@ -192,7 +192,7 @@ const ko: Messages = {
   },
   pricing: {
     title: "요금 · Danamus",
-    description: "Danamus는 무료입니다. 분석, 편집기, 전체 영상 내보내기를 사용할 수 있습니다. Pro 요금제는 출시 예정입니다.",
+    description: "베타 기간에 Danamus는 무료입니다. 분석, 편집기, 전체 영상 내보내기를 사용할 수 있습니다. Pro 요금제는 출시 예정입니다.",
     heading: "요금제를 선택하세요.",
     lead: "내 경기를 다시 보는 데는 Free 요금제로 충분합니다. Pro는 많이 촬영하고 게시하는 분들을 위한 도구를 더합니다.",
     download: "Danamus 다운로드",
@@ -202,7 +202,7 @@ const ko: Messages = {
       free: {
         intro: null,
         features: [
-          "무제한 분석",
+          "무제한 분석(베타 기간)",
           "랠리 자동 감지",
           "랠리별로 다듬을 수 있는 편집기",
           "모든 랠리를 담은 영상 내보내기",

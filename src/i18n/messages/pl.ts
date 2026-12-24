@@ -97,7 +97,7 @@ const pl: Messages = {
     "points": [
       {
         "title": "Darmowa analiza",
-        "text": "Tyle meczów, ile chcesz, bez kupowania minut."
+        "text": "W becie tyle meczów, ile chcesz, bez kupowania minut."
       },
       {
         "title": "Bez wysyłania",
@@ -117,7 +117,7 @@ const pl: Messages = {
     "rows": [
       {
         "label": "Koszt analizy",
-        "danamus": "Za darmo, bez limitów",
+        "danamus": "W becie za darmo i bez limitów",
         "others": "Płatna, często za minuty"
       },
       {
@@ -142,7 +142,7 @@ const pl: Messages = {
     items: (times: string) => [
       {
         q: "Ile kosztuje Danamus?",
-        a: "Analiza jest darmowa i bez limitów. W przyszłości pojawi się plan Pro z dodatkami, darmowy zostaje.",
+        a: "W okresie beta analiza jest darmowa i bez limitów. W przyszłości pojawi się plan Pro: darmowy zostaje, ale może mieć limity.",
       },
       {
         q: "Czy moje nagranie trafia do sieci?",
@@ -192,7 +192,7 @@ const pl: Messages = {
   },
   pricing: {
     title: "Cennik · Danamus",
-    description: "Danamus jest darmowy: analiza, edytor i eksport całego nagrania. Plan Pro pojawi się wkrótce.",
+    description: "W okresie beta Danamus jest darmowy: analiza, edytor i eksport całego nagrania. Plan Pro pojawi się wkrótce.",
     heading: "Wybierz plan.",
     lead: "Plan Free wystarczy, żeby oglądać swoje mecze. Pro dodaje narzędzia dla tych, którzy dużo nagrywają i publikują.",
     download: "Pobierz Danamus",
@@ -202,7 +202,7 @@ const pl: Messages = {
       free: {
         intro: null,
         features: [
-          "Analizy bez limitu",
+          "Analizy bez limitu w becie",
           "Automatyczne wykrywanie wymian",
           "Edytor do dopracowania każdej wymiany",
           "Eksport nagrania ze wszystkimi wymianami",
