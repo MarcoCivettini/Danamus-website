@@ -71,7 +71,7 @@ export const site = {
     email: "privacy@danamus.com",
     vat: "",
     /** Date of the last update of the legal texts (YYYY-MM-DD), formatted per language. */
-    updated: "2026-12-01",
+    updated: "2026-12-24",
   },
   /**
    * Cloudflare Web Analytics (site-analytics). The token is public by design:
