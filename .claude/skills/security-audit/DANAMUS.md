@@ -8,8 +8,9 @@ lives in both repositories: keep the two copies identical.
 
 Product constraint that shapes the threat model: video analysis runs only on the
 user's device. No video, frame, file name or path may leave the device. The only
-outbound traffic is the update check, consent-based anonymous analytics and
-anonymous feedback.
+outbound traffic is the update check, the read of the public feature rules
+(`https://danamus.com/app/policy-v1.json`), consent-based anonymous analytics
+and anonymous feedback.
 
 ## Surfaces and the invariant each one must hold
 
@@ -30,6 +31,7 @@ anonymous feedback.
 | Webview hardening | `src-tauri/tauri.conf.json` (`app.security.csp`, `withGlobalTauri`), `src-tauri/capabilities/*.json` | `connect-src` lists only `self`, IPC, `https://danamus.com` and the local `danvideo` scheme; opener limited to `https://danamus.com/*`; no `fs` plugin permissions granted to the webview. `script-src 'unsafe-inline'` plus `withGlobalTauri` means any HTML injection becomes full IPC access: never render untrusted HTML (`dangerouslySetInnerHTML`, `innerHTML`). |
 | `danvideo` URI scheme | `src-tauri/src/lib.rs` (`danvideo_response`) | Serves any absolute path the webview asks for, by design (videos live anywhere on disk). It is safe only while the webview runs no untrusted script; treat it as the file-read primitive an XSS would use. |
 | Tauri commands taking paths | `src-tauri/src/lib.rs`, `desktop.rs`, `export.rs`, `analysis/` | Same-principal by design (the user picks the files); flag them only together with a way for untrusted content to drive them. |
+| Feature rules | app `src-tauri/src/access.rs`, `src/lib/access/access.ts`; website `policy/`, `scripts/policy/sign.mjs`, `.github/workflows/sign-policy.yml` | Ed25519-signed; the app verifies every read and refuses an older `serial` or date; the private key is only the `POLICY_SIGNING_KEY` secret (environment restricted to `main`) and the owner's copy; data only; never blocks opening or deleting what exists; no identifier is sent. |
 | Updater | `tauri.conf.json` `plugins.updater`, `src/lib/desktop/appUpdate.ts`, `.github/workflows/release.yml`, `scripts/release/make-latest-json.mjs` | HTTPS manifest at `downloads.danamus.com/desktop/latest.json`; every update verified against the minisign public key in `tauri.conf.json`; the private key exists only as the `TAURI_SIGNING_PRIVATE_KEY` secret of the release job. |
 | Build inputs | `scripts/setup-ffmpeg.mjs`, `scripts/setup-ort-ep.mjs`, `pnpm-workspace.yaml`, `Cargo.lock` | Every downloaded binary pinned by SHA-256; git dependencies pinned in `Cargo.lock`; install scripts allowed only for listed packages. |
 | Release pipeline | `.github/workflows/release.yml` | Jobs that run third-party code (install, build) should hold the least token permissions; secrets (signing key, Apple, R2) reach only the steps that use them. |
