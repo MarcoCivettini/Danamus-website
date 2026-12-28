@@ -108,3 +108,18 @@ The privacy notice and the terms in languages other than Italian SHALL state at 
 #### Scenario: English terms
 - **WHEN** a visitor opens `/en/termini/`
 - **THEN** the page states that it is a translation and links to the Italian terms, which prevail
+
+### Requirement: The notice lists what usage statistics contain
+The privacy notice SHALL say, in every language, that the optional statistics include the type of device (model, not an identifier), how imports, analyses, edits and exports go, and a range of the number of analyses completed on the device; that edit counts stay on the device until sent; and that codes identifying the device are never sent.
+
+#### Scenario: Reading the notice
+- **WHEN** a visitor opens the privacy notice in any supported language
+- **THEN** it lists these data and states that no code identifying the device is sent
+
+### Requirement: Configuration request disclosed
+
+The privacy notice SHALL describe the app's read of the configuration file and what is processed.
+
+#### Scenario: Reader of the privacy notice
+- **WHEN** a visitor opens the privacy notice in any site language
+- **THEN** it describes what is sent with the request
